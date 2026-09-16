@@ -6,8 +6,36 @@
     <description>Recent content in Tags on 缥缈夏鸢</description>
     <generator>Hugo -- 0.138.0</generator>
     <language>en-us</language>
-    <lastBuildDate>Mon, 24 Aug 2026 17:38:24 +0800</lastBuildDate>
+    <lastBuildDate>Wed, 16 Sep 2026 17:56:42 +0800</lastBuildDate>
     <atom:link href="/tags/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Agent</title>
+      <link>/tags/agent/</link>
+      <pubDate>Wed, 16 Sep 2026 17:56:42 +0800</pubDate>
+      <guid>/tags/agent/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>AI测试</title>
+      <link>/tags/ai%E6%B5%8B%E8%AF%95/</link>
+      <pubDate>Wed, 16 Sep 2026 17:56:42 +0800</pubDate>
+      <guid>/tags/ai%E6%B5%8B%E8%AF%95/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>测试架构</title>
+      <link>/tags/%E6%B5%8B%E8%AF%95%E6%9E%B6%E6%9E%84/</link>
+      <pubDate>Wed, 16 Sep 2026 17:56:42 +0800</pubDate>
+      <guid>/tags/%E6%B5%8B%E8%AF%95%E6%9E%B6%E6%9E%84/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>自动化测试</title>
+      <link>/tags/%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B5%8B%E8%AF%95/</link>
+      <pubDate>Wed, 16 Sep 2026 17:56:42 +0800</pubDate>
+      <guid>/tags/%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B5%8B%E8%AF%95/</guid>
+      <description></description>
+    </item>
     <item>
       <title>Android</title>
       <link>/tags/android/</link>
@@ -135,13 +163,6 @@
       <description></description>
     </item>
     <item>
-      <title>Agent</title>
-      <link>/tags/agent/</link>
-      <pubDate>Tue, 30 Jun 2026 10:58:09 +0800</pubDate>
-      <guid>/tags/agent/</guid>
-      <description></description>
-    </item>
-    <item>
       <title>AI工程</title>
       <link>/tags/ai%E5%B7%A5%E7%A8%8B/</link>
       <pubDate>Tue, 30 Jun 2026 10:58:09 +0800</pubDate>
@@ -160,13 +181,6 @@
       <link>/tags/compose/</link>
       <pubDate>Tue, 30 Jun 2026 10:58:09 +0800</pubDate>
       <guid>/tags/compose/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>自动化测试</title>
-      <link>/tags/%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B5%8B%E8%AF%95/</link>
-      <pubDate>Tue, 30 Jun 2026 10:58:09 +0800</pubDate>
-      <guid>/tags/%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B5%8B%E8%AF%95/</guid>
       <description></description>
     </item>
     <item>
