@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="auto">
+<html lang="zh-cn" dir="auto">
 
 <head>
 	<meta name="generator" content="Hugo 0.138.0"><meta charset="utf-8">
@@ -11,8 +11,6 @@
 <meta name="description" content="Android 开发工程师，持续探索 Agent 应用开发，长期关注全栈能力建设。">
 <meta name="author" content="夏天的小西瓜">
 <link rel="canonical" href="/">
-<meta name="google-site-verification" content="XYZabc">
-<meta name="msvalidate.01" content="XYZabc">
 <link crossorigin="anonymous" href="/assets/css/stylesheet.44278f16c6e7e77192a15a0565fb5b0f220c56128442fcfa6937b4d84456ecf0.css" integrity="sha256-RCePFsbn53GSoVoFZftbDyIMVhKEQvz6aTe02ERW7PA=" rel="preload stylesheet" as="style">
 <link rel="icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -23,7 +21,7 @@
 <meta name="msapplication-TileColor" content="#2e2e33">
 <link rel="alternate" type="application/rss+xml" href="/index.xml">
 <link rel="alternate" type="application/json" href="/index.json">
-<link rel="alternate" hreflang="en" href="/">
+<link rel="alternate" hreflang="zh-cn" href="/">
 <noscript>
     <style>
         #theme-toggle,
@@ -60,11 +58,11 @@
         }
 
     </style>
-</noscript><script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+</noscript><script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
 <script>
 
 const config = {
-    startOnLoad: true,
+    startOnLoad: false,
     theme: "base",
     themeVariables: {
         primaryColor: "#f8fafc",
@@ -90,17 +88,17 @@ const config = {
     }
 };
 mermaid.initialize(config);
-
-
-window.onload = () => {
-    window.mermaid.init(undefined, document.querySelectorAll('.language-mermaid'));
-}
+document.addEventListener('DOMContentLoaded', () => {
+    if (window.mermaid) {
+        window.mermaid.run({ querySelector: '.mermaid' });
+    }
+});
 </script>
 <meta property="og:url" content="/">
   <meta property="og:site_name" content="缥缈夏鸢">
   <meta property="og:title" content="缥缈夏鸢">
   <meta property="og:description" content="Android 开发工程师，持续探索 Agent 应用开发，长期关注全栈能力建设。">
-  <meta property="og:locale" content="en-us">
+  <meta property="og:locale" content="zh-cn">
   <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="缥缈夏鸢">
@@ -237,18 +235,7 @@ window.onload = () => {
     </h2>
   </header>
   <div class="entry-content">
-    <p>自动化测试过去解决的主要问题是“如何让机器重复执行测试步骤”。AI 进入测试领域后，问题开始发生变化：系统不仅要执行步骤，还要理解需求、识别风险、组织用例、分析证据，并对下一步行动给出建议。
-这意味着，AI 驱动自动化测试并不是在原有脚本外面增加一个自然语言入口，也不是让大模型代替测试人员操作界面。它更像一次测试体系的重新分层：
-AI 负责理解、规划和解释。 确定性程序负责约束、执行和判定。 证据系统负责记录真实发生了什么。 人负责确认业务契约和高风险结论。 真正值得期待的方向，不是“测试脚本全部由 AI 生成”，而是把测试从执行自动化推进到质量决策自动化。
-从实践中重新认识自动化测试 1. 自动执行不等于自动判定 在一次复杂业务自动化实践中，我们遇到了几类很典型的问题：
-操作链路已经结束，但业务目标没有真正完成。 返回结果看起来正常，实际没有产生任何有效动作。 执行端报告成功，目标端却没有观察到结果。 测试等待超时，但无法确认动作是否已经发生。 环境没有准备好，却被统计成业务失败。 重试解决了表面问题，同时产生了重复副作用。 AI 能解释日志，却可能把推测描述成已确认根因。 这些问题说明，自动化测试至少包含三件不同的事：
-执行了什么 观察到了什么 应该如何判定 传统脚本经常把三者写在同一个流程里。脚本点击按钮，然后检查某段文字，最后返回成功或失败。对于稳定、封闭的系统，这种方式足够有效。
-但当测试对象涉及异步任务、跨系统链路、动态界面、外部状态和真实副作用时，执行者不能同时充当唯一观察者和裁判。
-AI 的加入进一步放大了这个问题。模型擅长根据有限信息给出合理解释，却不天然具备事实完整性。如果没有清晰的系统边界，AI 很容易根据局部日志生成一个听起来正确、实际缺少证据的结论。
-2. AI 驱动测试首先是一种架构，而不是一种工具 AI 驱动测试更适合被理解为三个平面的协作。
-平面 主要职责 关键要求 智能平面 理解需求、识别风险、生成计划、辅助诊断 允许不确定，但必须说明依据 控制平面 校验计划、调度执行、控制权限、处理恢复 行为确定、边界明确、可以复现 证据平面 采集状态、事件、结果和原始产物 来源可信、关联准确、可追溯 三个平面形成完整闭环：
-flowchart LR A[&#34;需求与变更&#34;] --&gt; B[&#34;AI理解与风险分析&#34;] B --&gt; C[&#34;结构化测试计划&#34;] C --&gt; D[&#34;规则与安全校验&#34;] D --&gt; E[&#34;受控执行&#34;] E --&gt; F[&#34;独立证据采集&#34;] F --&gt; G[&#34;确定性判定&#34;] G --&gt; H[&#34;AI辅助诊断&#34;] H --&gt; I[&#34;人工复核与知识沉淀&#34;] I --&gt; B 其中最重要的设计不是如何调用模型，而是如何保证模型不会绕过控制平面直接影响事实和结论。
-...</p>
+    <p>从执行自动化到质量决策闭环：AI 驱动自动化测试的架构边界、设计原则与落地路径。</p>
   </div>
   <footer class="entry-footer"><span title='2026-09-16 17:56:42 +0800 CST'>September 16, 2026</span>&nbsp;·&nbsp;3 min&nbsp;·&nbsp;512 words&nbsp;·&nbsp;夏天的小西瓜</footer>
   <a class="entry-link" aria-label="post link to AI驱动自动化测试前瞻：从执行自动化到质量决策闭环" href="/posts/ai/ai_driven_automation_testing_methodology/"></a>
@@ -260,12 +247,7 @@ flowchart LR A[&#34;需求与变更&#34;] --&gt; B[&#34;AI理解与风险分析&
     </h2>
   </header>
   <div class="entry-content">
-    <p>对 Android 开发者来说，接手 Objective-C 存量项目的难点通常不是业务逻辑，而是三套陌生表达同时出现：
-Objective-C 的消息发送语法 UIKit 的页面与事件模型 Xcode 的工程、依赖和签名体系 最有效的入门方式不是从 C 语言重新学起，而是先建立 Android 与 iOS 的概念映射，再用 Java 语法经验理解 Objective-C，最后通过一个可运行的 UIKit 小项目把知识串起来。
-本文的目标不是全面讲解 Objective-C，而是帮助 Android 开发者尽快做到：
-看懂常见 Objective-C 业务代码 找到 iOS 应用入口和页面入口 修改一个 UIKit 列表页面 理解 delegate、Block 和 ARC 避开接手老项目时的常见坑 先建立平台映射 Android 和 iOS 的框架不能完全等价，但下面的映射可以帮助建立第一印象。
-Android iOS存量项目 说明 Application AppDelegate、SceneDelegate 应用和场景生命周期 Activity、Fragment UIViewController 页面控制器，不能完全等价 View、ViewGroup UIView UI 基础对象 XML Layout Storyboard、XIB 可视化页面文件 ConstraintLayout Auto Layout 约束布局 RecyclerView UITableView、UICollectionView 列表和网格 RecyclerView.Adapter UITableViewDataSource 提供列表数据 OnClickListener target-action、delegate、Block 事件回调 interface protocol 能力约束 lambda Block 可传递的代码块 AndroidManifest.xml Info.plist、Entitlements 配置和权限声明 applicationId Bundle Identifier 应用唯一标识 Gradle Module Xcode Target 构建单元，语义并不完全相同 Handler主线程调度 Main Queue 主线程任务调度 这些概念只适合粗略类比。例如 UIViewController 同时参与视图管理、页面生命周期和导航协作，不能简单看作另一个 Activity。
-...</p>
+    <p>面向 Android 开发者的 Objective-C 存量项目入门：语法对照、UIKit 页面、待办列表实战与 ARC。</p>
   </div>
   <footer class="entry-footer"><span title='2026-08-24 17:38:24 +0800 CST'>August 24, 2026</span>&nbsp;·&nbsp;10 min&nbsp;·&nbsp;1922 words&nbsp;·&nbsp;夏天的小西瓜</footer>
   <a class="entry-link" aria-label="post link to Android开发者接手iOS存量项目：Objective-C快速入门" href="/posts/ios/objective_c_for_android_developers/"></a>
@@ -277,20 +259,9 @@ Android iOS存量项目 说明 Application AppDelegate、SceneDelegate 应用和
     </h2>
   </header>
   <div class="entry-content">
-    <p>上一篇 SwiftUI 文章重点讲“状态驱动界面”。这篇继续往实际页面推进，聚焦两个最常见的能力：列表和导航。
-大多数 App 都离不开这类页面：展示一组数据，点击某一项进入详情页。SwiftUI 中对应的核心组件是 List、ForEach、NavigationStack 和 NavigationLink。
-这篇文章的目标不是罗列所有 API，而是写清楚一条常见数据流：
-ViewModel 加载数据 -&gt; View 根据状态切换 UI -&gt; List 渲染数据 -&gt; NavigationLink 进入详情 数据模型与稳定 id 列表页面首先需要一个数据模型。比如文章列表：
-struct Article: Identifiable, Hashable { let id: UUID let title: String let summary: String let author: String } 这里同时遵守了两个协议：
-Identifiable：让 List 能识别每一项 Hashable：后面做基于值的导航时会用到 Identifiable 很重要。SwiftUI 需要通过稳定的 id 判断哪些行被新增、删除或更新。
-如果数据来自服务端，通常应该直接使用服务端返回的业务 id：
-struct Article: Identifiable, Hashable { let id: String let title: String let summary: String } 不要随手用数组下标当作长期稳定 id。插入、删除、排序后，下标会变化，容易导致列表刷新异常。
-用 List 展示集合数据 一个最小列表可以这样写：
-struct ArticleListView: View { let articles: [Article] var body: some View { List(articles) { article in Text(article.title) } } } 这段代码表达的是：对 articles 中的每个元素生成一行 View。
-如果列表结构很简单，List(items) { item in ... } 就够了。
-...</p>
+    <p>SwiftUI 列表与导航基础：List、状态页面、NavigationStack、NavigationLink 与 NavigationPath。</p>
   </div>
-  <footer class="entry-footer"><span title='2026-07-08 14:20:30 +0800 CST'>July 8, 2026</span>&nbsp;·&nbsp;5 min&nbsp;·&nbsp;1060 words&nbsp;·&nbsp;夏天的小西瓜</footer>
+  <footer class="entry-footer"><span title='2026-07-08 14:20:30 +0800 CST'>July 8, 2026</span>&nbsp;·&nbsp;5 min&nbsp;·&nbsp;1056 words&nbsp;·&nbsp;夏天的小西瓜</footer>
   <a class="entry-link" aria-label="post link to SwiftUI列表与导航基础" href="/posts/ios/swiftui_list_navigation_basic/"></a>
 </article>
 
@@ -300,16 +271,9 @@ struct ArticleListView: View { let articles: [Article] var body: some View { Lis
     </h2>
   </header>
   <div class="entry-content">
-    <p>SwiftUI 是 Apple 提供的声明式 UI 框架。和 UIKit 里手动创建控件、修改属性、维护页面层级不同，SwiftUI 更强调“界面是状态的函数”：状态变了，界面自动重新计算并刷新。
-如果已经有 Kotlin、Android 或 Compose 经验，可以把 SwiftUI 先理解为 Apple 平台上的声明式 UI 方案。它和 Jetpack Compose 很像，都不是简单的 XML 或 View 替代品，而是一套围绕状态、组合和数据流设计的 UI 编程模型。
-SwiftUI 解决什么问题 在 UIKit 中，常见写法是先拿到控件，再手动更新控件状态。
-label.text = user.name button.isEnabled = !isLoading loadingView.isHidden = !isLoading 这种方式本身没有问题，但页面复杂后，状态和 UI 很容易分散在多个地方。比如加载中、加载成功、加载失败、空列表、按钮是否可点，都需要开发者手动维护。
-SwiftUI 的思路是反过来：先描述不同状态下界面应该长什么样，然后让框架根据状态变化刷新界面。
-struct ContentView: View { @State private var isLoading = false var body: some View { VStack { if isLoading { ProgressView() } else { Text(&#34;加载完成&#34;) } Button(&#34;加载&#34;) { isLoading = true } } } } 这里没有手动隐藏 ProgressView，也没有手动修改 Text。只要 isLoading 变化，body 会重新计算，界面会随之更新。
-View 是什么 SwiftUI 中的页面和组件通常是一个 struct，并且遵守 View 协议。
-...</p>
+    <p>SwiftUI 基础入门：从状态驱动界面出发，理解 View、布局、Modifier 与 @State/@Binding/ViewModel。</p>
   </div>
-  <footer class="entry-footer"><span title='2026-07-08 14:16:54 +0800 CST'>July 8, 2026</span>&nbsp;·&nbsp;4 min&nbsp;·&nbsp;799 words&nbsp;·&nbsp;夏天的小西瓜</footer>
+  <footer class="entry-footer"><span title='2026-07-08 14:16:54 +0800 CST'>July 8, 2026</span>&nbsp;·&nbsp;4 min&nbsp;·&nbsp;823 words&nbsp;·&nbsp;夏天的小西瓜</footer>
   <a class="entry-link" aria-label="post link to SwiftUI基础入门：从状态驱动界面开始" href="/posts/ios/swiftui_state_driven_ui/"></a>
 </article>
 
@@ -319,15 +283,7 @@ View 是什么 SwiftUI 中的页面和组件通常是一个 struct，并且遵�
     </h2>
   </header>
   <div class="entry-content">
-    <p>Swift 是 Apple 平台开发的主要语言，常用于 iOS、macOS、watchOS 和 visionOS 应用开发。对已经熟悉 Kotlin 的开发者来说，Swift 的入门难点通常不在“变量、函数、条件判断”这些基础语法，而在几组容易误判的概念：Optional、值类型、协议、闭包、错误处理和并发模型。
-这篇文章不按零基础教程展开，而是从 Kotlin 开发者的视角，梳理 Swift 中最值得优先掌握的基础能力。
-为什么 Kotlin 开发者学 Swift 不难 Kotlin 和 Swift 都是现代静态类型语言，很多设计目标相似：
-都支持类型推断 都强调空值安全 都有 lambda / closure 都支持泛型 都有扩展能力 都适合写简洁的业务代码 例如，Kotlin 中的 val、var：
-val name = &#34;Tom&#34; var age = 18 age = 19 Swift 中对应的是 let、var：
-let name = &#34;Tom&#34; var age = 18 age = 19 从语法观感上看，两者差异不大。但 Swift 更强调值类型、协议组合和编译期约束，这些地方需要单独适应。
-语法对照速查 下面这张表可以作为初学 Swift 时的快速参照。
-Kotlin Swift 说明 val let 不可重新赋值 var var 可以重新赋值 String? String? 可空 / 可选值 null nil 空值 ?: ?? 空值默认值 fun func 函数声明 interface protocol 能力约束 class class 引用类型 data class struct 只能粗略类比，语义不同 lambda closure 可传递代码块 suspend async 异步函数 try/catch do/try/catch 错误处理 Dispatchers.Main MainActor 只能类比，机制不同 这张表只能帮助建立直觉，不能完全等价迁移。Swift 中有些概念和 Kotlin 看起来相似，但底层语义不同。
-...</p>
+    <p>从 Kotlin 开发者视角梳理 Swift 基础：Optional、值语义、协议、闭包、错误处理与并发。</p>
   </div>
   <footer class="entry-footer"><span title='2026-07-08 11:58:58 +0800 CST'>July 8, 2026</span>&nbsp;·&nbsp;6 min&nbsp;·&nbsp;1149 words&nbsp;·&nbsp;夏天的小西瓜</footer>
   <a class="entry-link" aria-label="post link to 面向Kotlin开发者的Swift基础入门" href="/posts/ios/swift_basic_for_kotlin_developers/"></a>
@@ -339,17 +295,7 @@ Kotlin Swift 说明 val let 不可重新赋值 var var 可以重新赋值 String
     </h2>
   </header>
   <div class="entry-content">
-    <p>iOS 开发入门最容易遇到的问题，不是某一个 API 难，而是知识点分散：Swift、SwiftUI、UIKit、Xcode、网络、数据存储、调试、签名、上架，每一块都能展开很深。
-如果没有路线，很容易在语法、UI 框架和工程配置之间来回跳，学了很多零散概念，却迟迟做不出一个完整 App。
-这篇文章先做总览，目标是回答四个问题：
-iOS 开发主要由哪些部分组成 初学者应该按什么顺序学习 每个阶段应该做到什么程度再进入下一步 最适合入门的练习项目应该怎么安排 iOS 开发包括什么 iOS 开发不是只会 Swift 语法就够了。一个可运行、可维护的 App，通常会涉及下面几类能力。
-1. 语言基础 Swift 是当前 Apple 平台开发的主要语言。入门阶段需要优先掌握：
-let、var 和基础类型 Optional 和空值处理 struct 与 class 函数、闭包、协议、泛型 错误处理 async/await、Task、MainActor 如果已经有 Kotlin、Java 或 TypeScript 经验，可以重点关注 Swift 和这些语言在空值、值类型、协议和并发上的差异，而不是从变量和条件判断重新学起。
-2. UI 框架 iOS UI 开发主要会遇到两套框架：
-SwiftUI：声明式 UI 框架，适合新项目和入门学习 UIKit：传统命令式 UI 框架，大量存量项目仍在使用 建议入门阶段优先学习 SwiftUI。SwiftUI 更容易帮助初学者理解“状态驱动界面”：状态变化后，界面自动根据状态重新计算。
-但 UIKit 不能完全跳过。实际工作中，经常会遇到 UIKit 项目、UIKit 组件，或者 SwiftUI 与 UIKit 混用的场景。
-3. 工程工具 Xcode 是 iOS 开发的主要 IDE。至少需要熟悉：
-...</p>
+    <p>iOS 开发入门总览：知识构成、学习顺序、阶段完成标准、练习项目与常见误区。</p>
   </div>
   <footer class="entry-footer"><span title='2026-07-07 14:37:51 +0800 CST'>July 7, 2026</span>&nbsp;·&nbsp;4 min&nbsp;·&nbsp;668 words&nbsp;·&nbsp;夏天的小西瓜</footer>
   <a class="entry-link" aria-label="post link to iOS开发入门总览：开发与学习路线" href="/posts/ios/ios_development_learning_route/"></a>
@@ -361,14 +307,7 @@ SwiftUI：声明式 UI 框架，适合新项目和入门学习 UIKit：传统命
     </h2>
   </header>
   <div class="entry-content">
-    <p>概述 iTerm2 是 macOS 上常用的终端工具。相比系统自带 Terminal，它在分屏、标签页、搜索、复制粘贴、Profile 配置和会话体验上更适合长期开发使用。
-日常使用时，可以把终端工作流拆成三层：
-iTerm2：负责窗口、标签页、分屏、快捷键、复制、搜索等界面能力 Shell：负责命令解释，例如 zsh、bash tmux：负责终端会话复用，让远程任务和本地窗口解耦 结论很简单：本地临时任务优先用 iTerm2，远程和长期任务优先用 tmux。iTerm2 管入口和操作体验，tmux 管现场和恢复能力。
-基础使用 1. 标签页和窗口 标签页适合按项目或任务隔离上下文，不建议在同一个窗口里反复 cd 来回切换。
-快捷键 作用 Command &#43; T 新建标签页 Command &#43; W 关闭当前标签页或窗口 Command &#43; N 新建窗口 Command &#43; 数字 切换到指定标签页 Command &#43; Shift &#43; [ 切换到上一个标签页 Command &#43; Shift &#43; ] 切换到下一个标签页 Command &#43; Enter 全屏切换 常见标签页组织方式：
-api：后端服务 web：前端工程 log：日志观察 db：数据库命令 scratch：临时命令 2. 分屏 iTerm2 分屏适合短时间同时观察多个命令输出，例如一边运行服务，一边查看日志。
-快捷键 作用 Command &#43; D 垂直分屏 Command &#43; Shift &#43; D 水平分屏 Command &#43; [ 切换到上一个分屏 Command &#43; ] 切换到下一个分屏 示例：
-...</p>
+    <p>Mac 环境下 iTerm2 使用指南：标签分屏、快捷键、Profile、Hotkey Window 以及 tmux 配合使用。</p>
   </div>
   <footer class="entry-footer"><span title='2026-06-30 16:08:33 +0800 CST'>June 30, 2026</span>&nbsp;·&nbsp;4 min&nbsp;·&nbsp;793 words&nbsp;·&nbsp;夏天的小西瓜</footer>
   <a class="entry-link" aria-label="post link to Mac环境下iTerm2使用指南" href="/posts/tools/iterm2_on_mac/"></a>
@@ -380,13 +319,9 @@ api：后端服务 web：前端工程 log：日志观察 db：数据库命令 sc
     </h2>
   </header>
   <div class="entry-content">
-    <p>Android CLI 的重点不是“又多了一个 adb 替代品”，而是 Google 正在把 Android 工程能力整理成更适合 AI Agent 调用的命令入口。它把 SDK 管理、项目模板、模拟器、部署、UI 观察、截图定位、官方文档检索、Android skills、Android Studio 语义能力放到统一的 android 命令下。
-如果只做手工开发，Android Studio、Gradle 和 adb 已经能覆盖绝大多数工作。但 AI 工程的核心问题不是“人能不能做”，而是“Agent 能不能稳定观察、执行、验证，并留下可复盘证据”。Android CLI 的价值就在这里：它把原本分散在 IDE、终端、设备和文档里的动作，收敛成一组更清晰的命令协议。
-Android CLI 可以按下面这几层理解。表格比关系图更适合放在文章开头，读者可以先建立全局印象，再按后文逐段展开。
-层级 能力 常用命令 Agent 拿到什么 环境与 SDK 确认 CLI、SDK 和工具链状态 android info、android sdk list/install/update 当前 SDK 路径、可用平台包、工具链是否完整 工程创建与理解 创建模板工程，分析现有项目 android create、android describe、./gradlew tasks module、构建目标、APK 产物路径 设备与运行 管理模拟器并部署应用 android emulator list/start/stop/create、android run 可用设备、安装结果、运行入口 观察与验证 读取 UI 树、截图、定位坐标 android layout、android screen capture/resolve、adb input 页面结构、可点击元素、视觉证据、交互坐标 知识与实践 查询官方资料，安装任务技能 android docs search/fetch、android skills 最新 API 建议、迁移指引、任务级操作规范 IDE 语义能力 复用 Android Studio 索引和预览 android studio analyze-file/find-usages/render-compose-preview 声明位置、引用点、静态分析、Compose Preview 结果 工具边界 1. Android CLI 不是什么 Android CLI 不是要替代所有 Android 工具。更准确地说，它是 Agent 友好的编排入口。
-...</p>
+    <p>面向 AI Agent 的 Google Android CLI 工程化实战：安装、SDK 管理、部署、UI 观察与脚本化工作流。</p>
   </div>
-  <footer class="entry-footer"><span title='2026-06-30 10:58:09 +0800 CST'>June 30, 2026</span>&nbsp;·&nbsp;7 min&nbsp;·&nbsp;1361 words&nbsp;·&nbsp;夏天的小西瓜</footer>
+  <footer class="entry-footer"><span title='2026-06-30 10:58:09 +0800 CST'>June 30, 2026</span>&nbsp;·&nbsp;7 min&nbsp;·&nbsp;1362 words&nbsp;·&nbsp;夏天的小西瓜</footer>
   <a class="entry-link" aria-label="post link to 把 Android 交给 Agent：Google Android CLI 工程化实战指南" href="/posts/android/android_cli_agent_deep_dive/"></a>
 </article>
 
@@ -396,15 +331,9 @@ Android CLI 可以按下面这几层理解。表格比关系图更适合放在�
     </h2>
   </header>
   <div class="entry-content">
-    <p>概述 OpenSpec 是一个面向 AI 编程助手的 SDD（Spec-Driven Development，规格驱动开发）工具。它解决的问题不是“让 AI 更快写代码”，而是让一次需求变更先沉淀为可检查、可追踪、可归档的规格资产，再进入实现。
-本文基于本机验证的 OpenSpec CLI 1.11.0（截至 2026-09-01 的最新稳定版），包名为 @fission-ai/openspec。当前默认 schema 是 spec-driven，核心产物链路是：
-proposal -&gt; specs -&gt; design -&gt; tasks -&gt; apply -&gt; archive 可以把它理解成一条轻量级需求流水线：
-proposal.md：为什么做、做什么、影响什么 specs/：系统应该表现出什么行为 design.md：准备怎么实现，关键技术取舍是什么 tasks.md：可执行、可勾选、可验证的任务清单 archive：实现完成后，把变更合并回主规格 解决什么问题 只靠聊天记录驱动 AI 写代码，常见问题是需求散落、上下文漂移、实现和预期不一致。OpenSpec 用仓库内的 openspec/ 目录把需求、规格、设计和任务固定下来，让人和 AI 都围绕同一组文件工作。
-初始化后的核心目录如下：
-openspec/ config.yaml changes/ archive/ 2026-09-01-add-dark-mode/ add-dark-mode/ .openspec.yaml proposal.md specs/ ui-theme/ spec.md design.md tasks.md specs/ ui-theme/ spec.md 其中 openspec/config.yaml 保存项目上下文和 artifact 规则，openspec/changes/ 存放进行中的变更，openspec/specs/ 存放已经生效的主规格，openspec/changes/archive/ 存放带日期前缀的历史变更。
-...</p>
+    <p>OpenSpec SDD 开发套件使用指南：安装初始化、日常工作流、规格写法约束、CLI 与团队落地建议。</p>
   </div>
-  <footer class="entry-footer"><span title='2026-06-11 15:15:50 +0800 CST'>June 11, 2026</span>&nbsp;·&nbsp;7 min&nbsp;·&nbsp;1480 words&nbsp;·&nbsp;夏天的小西瓜</footer>
+  <footer class="entry-footer"><span title='2026-06-11 15:15:50 +0800 CST'>June 11, 2026</span>&nbsp;·&nbsp;7 min&nbsp;·&nbsp;1483 words&nbsp;·&nbsp;夏天的小西瓜</footer>
   <a class="entry-link" aria-label="post link to OpenSpec SDD 开发套件使用指南" href="/posts/sdd/openspec_sdd_guide/"></a>
 </article>
 
@@ -414,22 +343,14 @@ openspec/ config.yaml changes/ archive/ 2026-09-01-add-dark-mode/ add-dark-mode/
     </h2>
   </header>
   <div class="entry-content">
-    <p>Android 音频输入输出的核心不是“播放一个声音”或“录一段声音”这么简单，而是系统需要根据场景选择合适的输入设备、输出设备、音频模式、音频焦点和音量类型。
-例如音乐播放通常走扬声器、耳机或蓝牙 A2DP；语音通话通常走听筒、免提、蓝牙通话链路或 USB 耳机；录音则需要选择内置麦克风、耳机麦克风或 USB 麦克风。理解这些概念后，再看 AudioTrack、AudioRecord、MediaPlayer、MediaRecorder 才不会混乱。
-基本概念 1. 输入和输出 在 Android 音频系统中，设备通常可以分成两类：
-输入设备：给系统提供音频数据，例如内置麦克风、蓝牙耳机麦克风、USB 麦克风。 输出设备：接收系统播放的音频数据，例如扬声器、听筒、有线耳机、蓝牙耳机、HDMI。 AudioDeviceInfo 用 isSource() 和 isSink() 表示设备方向：
-isSource() == true：音频输入设备。 isSink() == true：音频输出设备。 一个物理设备可能同时包含输入和输出能力。例如带麦克风的有线耳机，耳机部分是输出，麦克风部分是输入。
-2. 常用 API 常见入口是 AudioManager：
-AudioManager audioManager = getSystemService(AudioManager.class); // 查询当前连接的输出设备 AudioDeviceInfo[] outputs = audioManager.getDevices(AudioManager.GET_DEVICES_OUTPUTS); // 查询当前连接的输入设备 AudioDeviceInfo[] inputs = audioManager.getDevices(AudioManager.GET_DEVICES_INPUTS); getDevices() 返回的是当前系统已连接、符合条件的设备列表，不代表设备一定适合当前业务场景。比如蓝牙耳机可能支持媒体播放，但通话场景还要看是否可作为通信设备使用。
-音频设备类型 1. 常见输出设备 类型 说明 典型场景 TYPE_BUILTIN_SPEAKER 内置扬声器 外放音乐、免提 TYPE_BUILTIN_EARPIECE 听筒 电话、语音通话 TYPE_WIRED_HEADPHONES 不带麦克风的有线耳机 媒体播放 TYPE_WIRED_HEADSET 带麦克风的有线耳机 通话、录音、播放 TYPE_BLUETOOTH_A2DP 蓝牙媒体音频 音乐、视频 TYPE_BLUETOOTH_SCO 蓝牙通话音频 电话、VoIP TYPE_BLE_HEADSET BLE 音频耳机 新版蓝牙音频播放或通话 TYPE_BLE_SPEAKER BLE 音频音箱 外放播放 TYPE_USB_DEVICE USB 音频设备 外接声卡、USB DAC TYPE_USB_HEADSET USB 耳机 通话、播放、录音 TYPE_HDMI / TYPE_HDMI_ARC / TYPE_HDMI_EARC HDMI 音频输出 电视、功放、家庭影院 2. 常见输入设备 类型 说明 典型场景 TYPE_BUILTIN_MIC 内置麦克风 录音、语音识别、通话 TYPE_WIRED_HEADSET 有线耳机麦克风 通话、录音 TYPE_BLUETOOTH_SCO 蓝牙通话麦克风 电话、VoIP TYPE_USB_DEVICE / TYPE_USB_HEADSET USB 输入设备 外接麦克风、USB 耳机 TYPE_TELEPHONY 电话链路相关设备 系统电话场景 TYPE_REMOTE_SUBMIX 远端或虚拟混音设备 投屏、录屏、系统级混音 设备类型只是描述“这是什么设备”。实际能不能被当前应用使用，还取决于 Android 版本、权限、当前音频模式、设备连接状态和厂商实现。
-...</p>
+    <p>梳理 Android 音频路由的核心概念：设备类型、音频模式、通信设备选择、音频焦点与音量控制。</p>
   </div>
   <footer class="entry-footer"><span title='2026-06-11 12:02:24 +0800 CST'>June 11, 2026</span>&nbsp;·&nbsp;3 min&nbsp;·&nbsp;614 words&nbsp;·&nbsp;夏天的小西瓜</footer>
   <a class="entry-link" aria-label="post link to Android音频路由入门：设备、模式、焦点与音量" href="/posts/android/android_audio_io_basic/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">
-    <a class="next" href="/page/2/">Next&nbsp;&nbsp;»
+    <a class="next" href="/page/2/">&nbsp;&nbsp;»
     </a>
   </nav>
 </footer>

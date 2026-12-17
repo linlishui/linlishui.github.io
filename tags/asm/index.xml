@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>ASM on 缥缈夏鸢</title>
+    <link>/tags/asm/</link>
+    <description>Recent content in ASM on 缥缈夏鸢</description>
+    <generator>Hugo -- 0.138.0</generator>
+    <language>zh-cn</language>
+    <lastBuildDate>Thu, 15 Jan 2026 14:41:00 +0800</lastBuildDate>
+    <atom:link href="/tags/asm/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>字节码技术入门</title>
+      <link>/posts/jvm/bytecode_guide/</link>
+      <pubDate>Thu, 15 Jan 2026 14:41:00 +0800</pubDate>
+      <guid>/posts/jvm/bytecode_guide/</guid>
+      <description>Android 字节码技术入门：class 文件结构、Javassist 与 ASM 使用、插桩实践与常见问题。</description>
+    </item>
+  </channel>
+</rss>

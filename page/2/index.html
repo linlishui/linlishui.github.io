@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="auto">
+<html lang="zh-cn" dir="auto">
 
 <head>
 	<meta name="generator" content="Hugo 0.138.0"><meta charset="utf-8">
@@ -11,8 +11,6 @@
 <meta name="description" content="Android 开发工程师，持续探索 Agent 应用开发，长期关注全栈能力建设。">
 <meta name="author" content="夏天的小西瓜">
 <link rel="canonical" href="/">
-<meta name="google-site-verification" content="XYZabc">
-<meta name="msvalidate.01" content="XYZabc">
 <link crossorigin="anonymous" href="/assets/css/stylesheet.44278f16c6e7e77192a15a0565fb5b0f220c56128442fcfa6937b4d84456ecf0.css" integrity="sha256-RCePFsbn53GSoVoFZftbDyIMVhKEQvz6aTe02ERW7PA=" rel="preload stylesheet" as="style">
 <link rel="icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -23,7 +21,7 @@
 <meta name="msapplication-TileColor" content="#2e2e33">
 <link rel="alternate" type="application/rss+xml" href="/index.xml">
 <link rel="alternate" type="application/json" href="/index.json">
-<link rel="alternate" hreflang="en" href="/">
+<link rel="alternate" hreflang="zh-cn" href="/">
 <noscript>
     <style>
         #theme-toggle,
@@ -60,11 +58,11 @@
         }
 
     </style>
-</noscript><script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+</noscript><script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
 <script>
 
 const config = {
-    startOnLoad: true,
+    startOnLoad: false,
     theme: "base",
     themeVariables: {
         primaryColor: "#f8fafc",
@@ -90,17 +88,17 @@ const config = {
     }
 };
 mermaid.initialize(config);
-
-
-window.onload = () => {
-    window.mermaid.init(undefined, document.querySelectorAll('.language-mermaid'));
-}
+document.addEventListener('DOMContentLoaded', () => {
+    if (window.mermaid) {
+        window.mermaid.run({ querySelector: '.mermaid' });
+    }
+});
 </script>
 <meta property="og:url" content="/">
   <meta property="og:site_name" content="缥缈夏鸢">
   <meta property="og:title" content="缥缈夏鸢">
   <meta property="og:description" content="Android 开发工程师，持续探索 Agent 应用开发，长期关注全栈能力建设。">
-  <meta property="og:locale" content="en-us">
+  <meta property="og:locale" content="zh-cn">
   <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="缥缈夏鸢">
@@ -207,20 +205,9 @@ window.onload = () => {
     </h2>
   </header>
   <div class="entry-content">
-    <p>概述 如果你已经有一定工程经验，Docker 最有价值的点，不是“会几个命令”，而是把项目运行环境、依赖和服务编排变成一套可重复执行的工程描述。
-这篇文章不打算把 Docker 的全部概念讲一遍，而是围绕一个完整的本地项目场景，串起从入门到实践最常用的部分：
-用 Docker 跑一个 Nginx 静态站点 用 Docker 构建一个 Node.js 或 Python/FastAPI 应用 用 Docker Compose 编排 MySQL &#43; Redis &#43; App 理解镜像、容器、端口、卷、网络这些真正会影响日常开发的核心概念 先说结论：
-镜像是“运行模板”，容器是“运行中的实例” docker run 适合单服务验证，docker compose 更适合真实项目 真正落地时，最容易出问题的不是“命令不会写”，而是端口、卷、网络、启动顺序和环境变量 对工程项目来说，Compose 文件和 Dockerfile 本身就是运行文档 Docker 到底解决什么问题 对有基础的工程师来说，Docker 的价值主要有三点：
-1. 环境一致性 本地能跑、测试能跑、线上也能跑，依赖的是同一套镜像和配置，而不是“我电脑上正好装过”。
-2. 服务隔离 MySQL、Redis、App 不需要都直接装在宿主机上。每个服务跑在自己的容器里，依赖边界更清晰。
-3. 低成本复现 拉代码、执行命令、启动编排，整个项目环境就能快速恢复。对多人协作、本地调试、临时排障都很有用。
-先理解 4 个最核心概念 1. 镜像 镜像可以理解为容器的只读模板，里面包含应用代码、运行时、依赖和启动命令。
-常见操作：
-docker pull nginx:latest docker images 2. 容器 容器是镜像启动后的运行实例。一个镜像可以启动多个容器。
-常见操作：
-...</p>
+    <p>Docker 从入门到实践：核心概念、Dockerfile、Compose 编排 MySQL/Redis/FastAPI 与常见坑点。</p>
   </div>
-  <footer class="entry-footer"><span title='2026-04-13 20:34:03 +0800 CST'>April 13, 2026</span>&nbsp;·&nbsp;4 min&nbsp;·&nbsp;669 words&nbsp;·&nbsp;夏天的小西瓜</footer>
+  <footer class="entry-footer"><span title='2026-04-13 20:34:03 +0800 CST'>April 13, 2026</span>&nbsp;·&nbsp;4 min&nbsp;·&nbsp;672 words&nbsp;·&nbsp;夏天的小西瓜</footer>
   <a class="entry-link" aria-label="post link to Docker 从入门到实践" href="/posts/tools/docker_intro_to_practice/"></a>
 </article>
 
@@ -230,15 +217,7 @@ docker pull nginx:latest docker images 2. 容器 容器是镜像启动后的运�
     </h2>
   </header>
   <div class="entry-content">
-    <p>概述 在 Mac 上跑 Docker，很多人第一反应还是 Docker Desktop。但如果你的诉求主要是本地容器开发，而不是完整的桌面管理功能，OrbStack 通常是更轻量的一种选择。
-结论先说在前面：
-OrbStack 本质上提供的是一套兼容 Docker CLI 的运行环境 日常使用时，docker、docker compose、镜像构建、端口映射这些命令基本不用改 真正需要关注的是 Docker context、已有 Docker Desktop 的并存关系，以及卷挂载和网络行为 本文只讨论在 Mac 环境下，如何把 OrbStack 当成 Docker 运行时来使用。
-为什么在 Mac 上用 OrbStack Mac 不能像 Linux 一样直接原生运行 Docker Engine，通常都要借助虚拟化层。Docker Desktop 和 OrbStack 都是在解决这个问题，只是侧重点不同。
-OrbStack 更适合下面这类场景：
-主要需求是本地开发、调试和运行容器 希望启动速度更快，常驻资源占用更小 希望继续保留熟悉的 Docker 命令行工作流 经常使用 docker compose 启多个本地服务 如果你的团队脚本、Makefile、CI 辅助命令已经大量使用 docker，那么迁移到 OrbStack 的成本通常比较低，因为多数命令不用改。
-安装 OrbStack 在 Mac 上更推荐直接用 Homebrew 安装：
-brew install --cask orbstack 安装完成后启动 OrbStack，按提示完成初始化即可。
-...</p>
+    <p>在 Mac 环境下使用 OrbStack 运行 Docker：安装验证、常用命令、Compose 与常见坑点。</p>
   </div>
   <footer class="entry-footer"><span title='2026-04-13 19:48:36 +0800 CST'>April 13, 2026</span>&nbsp;·&nbsp;2 min&nbsp;·&nbsp;308 words&nbsp;·&nbsp;夏天的小西瓜</footer>
   <a class="entry-link" aria-label="post link to Mac 环境下使用 OrbStack 运行 Docker" href="/posts/tools/orbstack_docker_on_mac/"></a>
@@ -250,18 +229,9 @@ brew install --cask orbstack 安装完成后启动 OrbStack，按提示完成初
     </h2>
   </header>
   <div class="entry-content">
-    <p>如果你现在学 Python 后端，目标多半不是做传统服务端页面，而是写接口、接数据库、加中间件，给前端或 AI 服务提供 API。这个方向下，FastAPI 比 Flask 更贴近现代开发习惯。
-这篇文章不展开讲框架历史，重点只放在实战入门：
-写第一个 REST API 理解中间件和数据库接入入口 搞清楚状态码和接口命名规范 先跑起来 安装依赖：
-pip install fastapi uvicorn 新建 main.py：
-from fastapi import FastAPI app = FastAPI() @app.get(&#34;/&#34;) def read_root(): return {&#34;message&#34;: &#34;hello&#34;} 运行：
-uvicorn main:app --reload 启动后访问：
-http://127.0.0.1:8000/ http://127.0.0.1:8000/docs /docs 是 FastAPI 很实用的一点。接口定义完，文档就能直接看和调试。
-写第一个 REST API 先用一个 items 资源做例子：
-from fastapi import FastAPI, HTTPException, status from pydantic import BaseModel app = FastAPI() # 用内存字典模拟数据库，方便先理解接口结构 items_db = { 1: {&#34;id&#34;: 1, &#34;name&#34;: &#34;keyboard&#34;, &#34;price&#34;: 199.0} } class ItemIn(BaseModel): name: str price: float @app.get(&#34;/items&#34;) def list_items(): # 查询资源列表 return list(items_db.values()) @app.get(&#34;/items/{item_id}&#34;) def get_item(item_id: int): # 按资源 ID 查询单个对象 item = items_db.get(item_id) if item is None: raise HTTPException(status_code=404, detail=&#34;item not found&#34;) return item @app.post(&#34;/items&#34;, status_code=status.HTTP_201_CREATED) def create_item(item: ItemIn): # 创建资源时生成新 ID，并返回 201 new_id = max(items_db.keys(), default=0) &#43; 1 new_item = {&#34;id&#34;: new_id, **item.model_dump()} items_db[new_id] = new_item return new_item @app.put(&#34;/items/{item_id}&#34;) def update_item(item_id: int, item: ItemIn): # PUT 表示整体更新，目标资源不存在时返回 404 if item_id not in items_db: raise HTTPException(status_code=404, detail=&#34;item not found&#34;) items_db[item_id] = {&#34;id&#34;: item_id, **item.model_dump()} return items_db[item_id] @app.delete(&#34;/items/{item_id}&#34;, status_code=status.HTTP_204_NO_CONTENT) def delete_item(item_id: int): # 删除成功时返回 204，一般不再返回响应体 if item_id not in items_db: raise HTTPException(status_code=404, detail=&#34;item not found&#34;) del items_db[item_id] 这段代码已经覆盖了最常见的 REST 操作：
-...</p>
+    <p>FastAPI 快速入门：第一个 REST API、状态码、接口命名、中间件与数据库接入思路。</p>
   </div>
-  <footer class="entry-footer"><span title='2026-04-13 16:30:00 +0800 CST'>April 13, 2026</span>&nbsp;·&nbsp;2 min&nbsp;·&nbsp;375 words&nbsp;·&nbsp;夏天的小西瓜</footer>
+  <footer class="entry-footer"><span title='2026-04-13 16:30:00 +0800 CST'>April 13, 2026</span>&nbsp;·&nbsp;2 min&nbsp;·&nbsp;385 words&nbsp;·&nbsp;夏天的小西瓜</footer>
   <a class="entry-link" aria-label="post link to FastAPI快速入门：写第一个REST API" href="/posts/python/fastapi_quick_start/"></a>
 </article>
 
@@ -271,20 +241,9 @@ from fastapi import FastAPI, HTTPException, status from pydantic import BaseMode
     </h2>
   </header>
   <div class="entry-content">
-    <p>这篇文章适合已经接触过 Python、但想快速把异步概念捡起来的读者。目标很简单：用最少的内容讲清楚 Python 异步是干什么的、怎么写、哪里最容易出错。
-异步是为了解决什么问题 Python 异步主要解决的是 I/O 等待，比如：
-同时请求多个接口 同时查多个远程服务 Web 服务在等数据库或网络返回时，不想把线程一直卡住 它不擅长解决 CPU 密集型计算问题。比如大量图片处理、复杂计算，这类任务通常不靠异步提速。
-可以先记住一句话：
-异步的重点不是“更快执行一段代码”，而是“等待的时候别闲着”。
-最核心的三个点 1. async def 定义协程函数 async def fetch_data(): return &#34;ok&#34; 这不是普通函数。调用它时，不会立刻执行，而是先得到一个协程对象。
-2. await 表示“先等一下，同时让出执行权” import asyncio async def main(): await asyncio.sleep(1) print(&#34;done&#34;) asyncio.run(main()) 这里的 await asyncio.sleep(1) 不等于“整个程序卡住 1 秒”，而是“当前任务先暂停，事件循环可以先去执行别的任务”。
-3. asyncio.run() 是常见入口 asyncio.run(main()) 可以把它理解成：启动事件循环，把协程跑起来。
-最常见的写法区别 很多人刚写异步时，问题不在语法，而在“看起来是异步，其实还是串行”。
-串行写法 import asyncio async def work(name, delay): await asyncio.sleep(delay) return f&#34;{name} done&#34; async def main(): r1 = await work(&#34;task1&#34;, 1) r2 = await work(&#34;task2&#34;, 2) print(r1, r2) asyncio.run(main()) 这段代码会一个接一个执行，总耗时大约是 3 秒。
-并发写法 import asyncio async def work(name, delay): await asyncio.sleep(delay) return f&#34;{name} done&#34; async def main(): r1, r2 = await asyncio.gather( work(&#34;task1&#34;, 1), work(&#34;task2&#34;, 2), ) print(r1, r2) asyncio.run(main()) 这里两个任务会一起调度，总耗时大约是 2 秒。
-...</p>
+    <p>Python 异步回顾：事件循环、async/await、并发写法、常见坑点与取消/超时/异常处理。</p>
   </div>
-  <footer class="entry-footer"><span title='2026-04-13 00:10:01 +0800 CST'>April 13, 2026</span>&nbsp;·&nbsp;2 min&nbsp;·&nbsp;277 words&nbsp;·&nbsp;夏天的小西瓜</footer>
+  <footer class="entry-footer"><span title='2026-04-13 00:10:01 +0800 CST'>April 13, 2026</span>&nbsp;·&nbsp;2 min&nbsp;·&nbsp;279 words&nbsp;·&nbsp;夏天的小西瓜</footer>
   <a class="entry-link" aria-label="post link to Python异步回顾" href="/posts/python/python_async_review/"></a>
 </article>
 
@@ -294,20 +253,7 @@ from fastapi import FastAPI, HTTPException, status from pydantic import BaseMode
     </h2>
   </header>
   <div class="entry-content">
-    <p>这篇文章主要整理 Python 里常见的模块导入方式、日常脚本开发中经常会用到的标准库，以及常见网络库的基础用法。
-模块导入 Python 代码通常会拆到不同文件中，拆分后的代码会通过导入来组织和复用。
-1. 同目录下导入整个模块 假设有一个 tools.py 文件：
-# 定义一个简单函数 def add(a, b): return a &#43; b 在另一个文件中这样使用：
-# 导入整个 tools 模块 import tools # 通过 模块名.函数名 调用 print(tools.add(1, 2)) 这种写法比较直接，适合区分“函数来自哪个模块”。
-2. 同目录下导入指定内容 也可以只导入需要的函数：
-# 只导入 add 函数 from tools import add # 直接调用函数名 print(add(1, 2)) 这种写法更简洁，但项目变大后，如果导入太多同名函数，代码可读性会差一点。
-3. 包内导入 当代码放进目录结构里时，通常会按包来导入。
-例如目录结构：
-project/ app/ main.py utils.py main.py 中可以这样写：
-# 从 app 包中的 utils 模块导入 add from app.utils import add 这种写法更适合项目代码。模块不在当前文件同目录下时，也优先通过包路径导入，而不是手动改 sys.path。只有在临时脚本场景下，才会看到 sys.path 相关写法，但这类方式不适合作为常规项目结构。
-4. 相对导入 在包内部，也会看到相对导入写法。
-例如：
-...</p>
+    <p>Python 常用模块与网络请求：模块导入、标准库（os/pathlib/json 等）以及 requests/urllib 用法。</p>
   </div>
   <footer class="entry-footer"><span title='2026-04-12 23:14:08 +0800 CST'>April 12, 2026</span>&nbsp;·&nbsp;3 min&nbsp;·&nbsp;468 words&nbsp;·&nbsp;夏天的小西瓜</footer>
   <a class="entry-link" aria-label="post link to Python常用模块与网络请求" href="/posts/python/python_modules_network/"></a>
@@ -319,15 +265,7 @@ project/ app/ main.py utils.py main.py 中可以这样写：
     </h2>
   </header>
   <div class="entry-content">
-    <p>这篇文章主要整理 Python 环境相关的常用概念和配置方式，包括 python 与 python3、pip 与 pip3、虚拟环境 venv、以及安装独立工具时常见的 pipx。
-Python、python3、pip 与 pip3 在日常使用里，这几个命令很容易混淆：
-python：启动 Python 解释器 python3：明确使用 Python 3 解释器 pip：Python 包管理工具 pip3：通常表示给 Python 3 安装包 更实用的理解方式是：python3 和 pip3 往往是一组，尽量配套使用。
-例如：
-# 查看 Python 3 版本 python3 --version # 查看 pip3 对应的版本与安装位置 pip3 --version 如果机器上同时存在多个 Python 版本，优先使用 python3 和 pip3，歧义更少。
-1. 怎么确认当前命令对应的是哪个环境 环境问题里最常见的坑，不是命令不会用，而是命令实际指向的解释器和包安装位置不一致。
-常见检查方式：
-# 查看 python3 的实际路径 which python3 # 查看 pip3 的实际路径 which pip3 # 查看 pip3 安装到了哪个 Python 环境 pip3 --version 如果 python3 和 pip3 指向的环境不一致，安装完包后就可能出现“命令执行了，但代码里还是导入失败”的问题。
-...</p>
+    <p>Python 环境设置：python3/pip3、pipx、虚拟环境 venv 的创建、激活与依赖管理流程。</p>
   </div>
   <footer class="entry-footer"><span title='2026-04-12 23:14:08 +0800 CST'>April 12, 2026</span>&nbsp;·&nbsp;2 min&nbsp;·&nbsp;305 words&nbsp;·&nbsp;夏天的小西瓜</footer>
   <a class="entry-link" aria-label="post link to Python环境设置" href="/posts/python/python_setup/"></a>
@@ -339,19 +277,7 @@ python：启动 Python 解释器 python3：明确使用 Python 3 解释器 pip�
     </h2>
   </header>
   <div class="entry-content">
-    <p>Python 是常用的动态类型脚本语言，这篇文章面向已经用过 Python、但想快速回顾常用基础写法的读者。
-变量与基础类型 Python 变量不需要先声明类型，直接赋值即可。
-name = &#34;Tom&#34; age = 18 price = 19.9 passed = True 常见基础类型有：
-str：字符串 int：整数 float：小数 bool：布尔值 NoneType：空值类型，对应 None 常见基础数据结构有：
-list：列表，有顺序、可修改 tuple：元组，有顺序、不可修改 set：集合，无序、不重复 dict：字典，键值对结构 如果想看变量类型，可以直接用 type()：
-name = &#34;Tom&#34; age = 18 # 查看变量运行时的实际类型 print(type(name)) print(type(age)) 实际开发里，大多数时候不用刻意写类型判断，但在调试阶段它很有用。
-1. Python 是动态类型语言 Python 是动态类型语言。
-变量本身不固定类型，类型跟当前保存的值有关。
-value = 10 # 当前是 int print(type(value)) value = &#34;hello&#34; # 同一个变量现在变成了 str print(type(value)) 同一个变量先保存整数、后保存字符串，在 Python 里是允许的。
-2. 变量可以是空值，也可能未定义 变量未定义时，直接访问会报错：
-print(name) # NameError 变量已经定义但当前没有值时，一般用 None 表示：
-name = None print(name) nickname = None # 用 is None 判断空值 if nickname is None: print(&#34;nickname is empty&#34;) None 就表示“现在没有值”。
-...</p>
+    <p>Python 常用基础回顾：变量与类型、列表字典、流程控制、函数、文件读写与异常处理。</p>
   </div>
   <footer class="entry-footer"><span title='2026-04-11 00:40:23 +0800 CST'>April 11, 2026</span>&nbsp;·&nbsp;4 min&nbsp;·&nbsp;724 words&nbsp;·&nbsp;夏天的小西瓜</footer>
   <a class="entry-link" aria-label="post link to Python常用基础回顾" href="/posts/python/python_intro/"></a>
@@ -363,20 +289,7 @@ name = None print(name) nickname = None # 用 is None 判断空值 if nickname i
     </h2>
   </header>
   <div class="entry-content">
-    <p>概述 Redis 是常见的内存数据库，通常用来做缓存、计数、排行榜、分布式锁等高频读写场景。
-这篇文章聚焦最基础也最常用的内容，包括连接 Redis、常见数据类型、基本读写操作、过期时间，以及实战里常见的使用坑点。
-连接 Redis 最常见的方式是使用命令行客户端：
-redis-cli 如果要连接指定主机和端口：
-redis-cli -h 127.0.0.1 -p 6379 如果服务设置了密码：
-redis-cli -h 127.0.0.1 -p 6379 -a your_password 连接成功后，可以先做一个简单检查：
-PING 返回 PONG 说明 Redis 服务可用。
-基本概念 Redis 的数据以 key -&gt; value 的形式存储。和关系型数据库不同，它没有表结构，重点是根据业务场景选择合适的数据类型。
-开发里最常见的几类数据：
-String：最常用，适合缓存字符串、数字、JSON Hash：适合存对象结构 List：适合消息队列、按顺序保存数据 Set：适合去重 ZSet：适合排行榜 String 常用操作 String 是 Redis 使用最频繁的数据类型。
-1. 写入和读取 SET user:1001:name &#34;alice&#34; GET user:1001:name 2. 覆盖写入 SET user:1001:name &#34;bob&#34; SET 会直接覆盖旧值，这一点要特别注意。
-3. 数字自增 SET page:view 100 INCR page:view INCRBY page:view 10 这类操作适合做访问量、点赞数、库存计数等场景。
-4. 删除 key DEL user:1001:name Hash 常用操作 Hash 适合存一组相关字段，比如用户信息。
-...</p>
+    <p>Redis 基础用法：常见数据类型、读写命令、过期时间、key 设计与常见坑点。</p>
   </div>
   <footer class="entry-footer"><span title='2026-04-10 17:29:36 +0800 CST'>April 10, 2026</span>&nbsp;·&nbsp;2 min&nbsp;·&nbsp;368 words&nbsp;·&nbsp;夏天的小西瓜</footer>
   <a class="entry-link" aria-label="post link to Redis 基础用法" href="/posts/database/redis_basic/"></a>
@@ -388,21 +301,9 @@ String：最常用，适合缓存字符串、数字、JSON Hash：适合存对�
     </h2>
   </header>
   <div class="entry-content">
-    <p>概述 MySQL 是常见的关系型数据库，主要用来存储和查询结构化数据。
-这篇文章聚焦最基础也最常用的内容，包括连接数据库、建库建表、表结构修改、基本 CRUD，以及主键、索引、事务和常见坑点。
-连接数据库 最常见的进入方式是命令行连接：
-mysql -u root -p 如果是连接指定主机和端口：
-mysql -h 127.0.0.1 -P 3306 -u root -p 连接成功后，可以先看有哪些数据库：
-SHOW DATABASES; 退出客户端：
-exit 建库建表 创建一个测试库：
-CREATE DATABASE demo_db; 切换到这个库：
-USE demo_db; 查看当前库里的表：
-SHOW TABLES; 下面建一张最简单的用户表：
-CREATE TABLE users ( id INT PRIMARY KEY AUTO_INCREMENT, name VARCHAR(50) NOT NULL, age INT, city VARCHAR(50), created_at DATETIME DEFAULT CURRENT_TIMESTAMP ); 这里有几个关键点：
-1. 字段类型 INT：整数 VARCHAR(50)：最长 50 个字符的字符串 DATETIME：日期时间 2. 约束 PRIMARY KEY：主键，唯一标识一条记录 AUTO_INCREMENT：自增，适合主键 NOT NULL：不能为空 DEFAULT：默认值 可以用下面的命令查看表结构：
-...</p>
+    <p>MySQL 基础用法：连接、建库建表、CRUD、查询条件、主键索引事务与常见坑点。</p>
   </div>
-  <footer class="entry-footer"><span title='2026-04-10 12:01:51 +0800 CST'>April 10, 2026</span>&nbsp;·&nbsp;3 min&nbsp;·&nbsp;622 words&nbsp;·&nbsp;夏天的小西瓜</footer>
+  <footer class="entry-footer"><span title='2026-04-10 12:01:51 +0800 CST'>April 10, 2026</span>&nbsp;·&nbsp;3 min&nbsp;·&nbsp;623 words&nbsp;·&nbsp;夏天的小西瓜</footer>
   <a class="entry-link" aria-label="post link to MySQL 基础用法" href="/posts/database/mysql_basic/"></a>
 </article>
 
@@ -412,18 +313,7 @@ CREATE TABLE users ( id INT PRIMARY KEY AUTO_INCREMENT, name VARCHAR(50) NOT NUL
     </h2>
   </header>
   <div class="entry-content">
-    <p>上一篇入门文章已经覆盖了基础类型、函数、对象、interface、type、联合类型和可空处理。继续往下学 TypeScript，重点不是记更多语法，而是学会把类型用在真实代码里：接口响应、状态结构、异步结果和公共函数都应该有清晰的类型边界。
-模块导入与文件引用 TypeScript 支持用 export 暴露变量、函数或类型，再用 import 在其他文件中引用：
-// user.ts export type User = { id: number; name: string; }; export function getUserName(user: User): string { return user.name; } // main.ts import { getUserName, type User } from &#34;./user&#34;; const user: User = { id: 1, name: &#34;Tom&#34;, }; console.log(getUserName(user)); 和 Kotlin 按包名导入不同，TypeScript 默认更多是按文件路径导入。&#34;./user&#34; 表示同级目录下的 user.ts，通常可以省略 .ts 后缀。
-如果只引用类型，推荐使用 import type：
-import type { User } from &#34;./user&#34;; 大型项目里也常见路径别名，例如 @/models/user，但这需要在 tsconfig.json 里配置 baseUrl 和 paths。
-泛型是什么 泛型可以简单理解成：把类型也作为参数传进去。
-它解决的核心问题是：代码逻辑可以复用，但类型信息不能丢。
-function wrap&lt;T&gt;(value: T): T[] { return [value]; } const names = wrap(&#34;hello&#34;); // string[] const ids = wrap(100); // number[] 如果不用泛型，很容易退回到 any：
-function wrap(value: any): any[] { return [value]; } 这段代码虽然能运行，但调用方拿不到准确类型提示。
-泛型最常见的使用场景是接口响应：
-type ApiResponse&lt;T&gt; = { code: number; message: string; data: T; }; type User = { id: number; name: string; }; const response: ApiResponse&lt;User&gt; = { code: 0, message: &#34;ok&#34;, data: { id: 1, name: &#34;Tom&#34;, }, }; 可以先记住一句话：泛型不是为了把类型写复杂，而是为了保留“输入、输出、数据结构之间的类型关系”。
-...</p>
+    <p>TypeScript 进阶用法：模块、泛型、类型收窄、工具类型、as const、异步技巧与 any/unknown。</p>
   </div>
   <footer class="entry-footer"><span title='2026-04-09 20:10:00 +0800 CST'>April 9, 2026</span>&nbsp;·&nbsp;4 min&nbsp;·&nbsp;701 words&nbsp;·&nbsp;夏天的小西瓜</footer>
   <a class="entry-link" aria-label="post link to TypeScript进阶用法" href="/posts/typescript/typescript_advanced/"></a>
@@ -431,9 +321,9 @@ type ApiResponse&lt;T&gt; = { code: number; message: string; data: T; }; type Us
 <footer class="page-footer">
   <nav class="pagination">
     <a class="prev" href="/">
-      «&nbsp;Prev&nbsp;
+      «&nbsp;&nbsp;
     </a>
-    <a class="next" href="/page/3/">Next&nbsp;&nbsp;»
+    <a class="next" href="/page/3/">&nbsp;&nbsp;»
     </a>
   </nav>
 </footer>

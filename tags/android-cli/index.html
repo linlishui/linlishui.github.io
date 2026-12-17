@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="auto">
+<html lang="zh-cn" dir="auto">
 
 <head><meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -10,8 +10,6 @@
 <meta name="description" content="Android 开发工程师，持续探索 Agent 应用开发，长期关注全栈能力建设。">
 <meta name="author" content="夏天的小西瓜">
 <link rel="canonical" href="/tags/android-cli/">
-<meta name="google-site-verification" content="XYZabc">
-<meta name="msvalidate.01" content="XYZabc">
 <link crossorigin="anonymous" href="/assets/css/stylesheet.44278f16c6e7e77192a15a0565fb5b0f220c56128442fcfa6937b4d84456ecf0.css" integrity="sha256-RCePFsbn53GSoVoFZftbDyIMVhKEQvz6aTe02ERW7PA=" rel="preload stylesheet" as="style">
 <link rel="icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -21,7 +19,7 @@
 <meta name="theme-color" content="#2e2e33">
 <meta name="msapplication-TileColor" content="#2e2e33">
 <link rel="alternate" type="application/rss+xml" href="/tags/android-cli/index.xml">
-<link rel="alternate" hreflang="en" href="/tags/android-cli/">
+<link rel="alternate" hreflang="zh-cn" href="/tags/android-cli/">
 <noscript>
     <style>
         #theme-toggle,
@@ -58,11 +56,11 @@
         }
 
     </style>
-</noscript><script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+</noscript><script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
 <script>
 
 const config = {
-    startOnLoad: true,
+    startOnLoad: false,
     theme: "base",
     themeVariables: {
         primaryColor: "#f8fafc",
@@ -88,17 +86,17 @@ const config = {
     }
 };
 mermaid.initialize(config);
-
-
-window.onload = () => {
-    window.mermaid.init(undefined, document.querySelectorAll('.language-mermaid'));
-}
+document.addEventListener('DOMContentLoaded', () => {
+    if (window.mermaid) {
+        window.mermaid.run({ querySelector: '.mermaid' });
+    }
+});
 </script>
 <meta property="og:url" content="/tags/android-cli/">
   <meta property="og:site_name" content="缥缈夏鸢">
   <meta property="og:title" content="Android CLI">
   <meta property="og:description" content="Android 开发工程师，持续探索 Agent 应用开发，长期关注全栈能力建设。">
-  <meta property="og:locale" content="en-us">
+  <meta property="og:locale" content="zh-cn">
   <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Android CLI">
@@ -205,13 +203,9 @@ window.onload = () => {
     </h2>
   </header>
   <div class="entry-content">
-    <p>Android CLI 的重点不是“又多了一个 adb 替代品”，而是 Google 正在把 Android 工程能力整理成更适合 AI Agent 调用的命令入口。它把 SDK 管理、项目模板、模拟器、部署、UI 观察、截图定位、官方文档检索、Android skills、Android Studio 语义能力放到统一的 android 命令下。
-如果只做手工开发，Android Studio、Gradle 和 adb 已经能覆盖绝大多数工作。但 AI 工程的核心问题不是“人能不能做”，而是“Agent 能不能稳定观察、执行、验证，并留下可复盘证据”。Android CLI 的价值就在这里：它把原本分散在 IDE、终端、设备和文档里的动作，收敛成一组更清晰的命令协议。
-Android CLI 可以按下面这几层理解。表格比关系图更适合放在文章开头，读者可以先建立全局印象，再按后文逐段展开。
-层级 能力 常用命令 Agent 拿到什么 环境与 SDK 确认 CLI、SDK 和工具链状态 android info、android sdk list/install/update 当前 SDK 路径、可用平台包、工具链是否完整 工程创建与理解 创建模板工程，分析现有项目 android create、android describe、./gradlew tasks module、构建目标、APK 产物路径 设备与运行 管理模拟器并部署应用 android emulator list/start/stop/create、android run 可用设备、安装结果、运行入口 观察与验证 读取 UI 树、截图、定位坐标 android layout、android screen capture/resolve、adb input 页面结构、可点击元素、视觉证据、交互坐标 知识与实践 查询官方资料，安装任务技能 android docs search/fetch、android skills 最新 API 建议、迁移指引、任务级操作规范 IDE 语义能力 复用 Android Studio 索引和预览 android studio analyze-file/find-usages/render-compose-preview 声明位置、引用点、静态分析、Compose Preview 结果 工具边界 1. Android CLI 不是什么 Android CLI 不是要替代所有 Android 工具。更准确地说，它是 Agent 友好的编排入口。
-...</p>
+    <p>面向 AI Agent 的 Google Android CLI 工程化实战：安装、SDK 管理、部署、UI 观察与脚本化工作流。</p>
   </div>
-  <footer class="entry-footer"><span title='2026-06-30 10:58:09 +0800 CST'>June 30, 2026</span>&nbsp;·&nbsp;7 min&nbsp;·&nbsp;1361 words&nbsp;·&nbsp;夏天的小西瓜</footer>
+  <footer class="entry-footer"><span title='2026-06-30 10:58:09 +0800 CST'>June 30, 2026</span>&nbsp;·&nbsp;7 min&nbsp;·&nbsp;1362 words&nbsp;·&nbsp;夏天的小西瓜</footer>
   <a class="entry-link" aria-label="post link to 把 Android 交给 Agent：Google Android CLI 工程化实战指南" href="/posts/android/android_cli_agent_deep_dive/"></a>
 </article>
     </main>

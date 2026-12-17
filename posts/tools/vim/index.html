@@ -1,171 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" dir="auto">
+<html lang="zh-cn" dir="auto">
 
 <head><meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <meta name="robots" content="index, follow">
 <title>Vim基础使用 | 缥缈夏鸢</title>
-<meta name="keywords" content="Vim">
-<meta name="description" content="Vim基本操作
-1. 移动光标
-
-  
-      
-          键位
-          含义
-      
-  
-  
-      
-          hjkl，方向键
-          移动一位，hjkl代表左、下、上、右
-      
-      
-          数字0
-          移至本行开头
-      
-      
-          ^
-          移至本行第一个非空字符，匹配开头
-      
-      
-          $
-          移至本行结尾，可以包含空格
-      
-      
-          w
-          移至下一单词或标点的开头
-      
-      
-          b
-          移至上一单词或标点开头
-      
-      
-          ctrl-f/PgDn
-          下翻一页
-      
-      
-          ctrl-b/PgUp
-          上翻一页
-      
-      
-          nG
-          移至第n行（n为数字）
-      
-      
-          gg
-          光标移至第一行
-      
-      
-          G
-          光标移至最后一行
-      
-      
-          :n  enter键
-          移至第n行
-      
-      
-          n&#43;
-          向下跳n行
-      
-      
-          n-
-          向上跳n行
-      
-      
-          H
-          移至当前屏幕的第一行
-      
-      
-          L
-          移至当前屏幕的最后一行
-      
-  
-
-
-注意：许多vi的命令前面都可以缀上数字，前缀数字可以控制该命令执行的次数，比如5j可以使得光标向下移动5行
-
-2. 基本编辑
-
-  
-      
-          键位
-          含义
-      
-  
-  
-      
-          a
-          在当前字符后插入文本
-      
-      
-          A
-          在行尾插入文本
-      
-      
-          i
-          在当前字符前插入文本
-      
-      
-          I
-          在行首插入文本
-      
-      
-          o
-          当前行下方插入新行并进入插入模式
-      
-      
-          O
-          当前行上方插入新行并进入插入模式
-      
-  
-
-3. 删除和撤销
-
-  
-      
-          键位
-          含义
-      
-  
-  
-      
-          x
-          删除当前字符（剪切）
-      
-      
-          nx
-          向后删除当前行在内的n个字符（剪切）
-      
-      
-          dd
-          删除（剪切）当前行
-      
-      
-          ndd
-          向下删除当前行在内的n行（剪切）
-      
-      
-          u
-          撤销上一次操作
-      
-      
-          nu
-          撤销n次操作
-      
-      
-          U
-          撤销对当前行的所有操作
-      
-  
-
-
-结合光标移动以及这里的删除和撤销，可以组合命令。如：dG，代表删除当前行到文件末尾（剪切）">
+<meta name="keywords" content="Vim, 编辑器, 快捷键">
+<meta name="description" content="Vim 基础使用速查：移动、编辑、删除撤销、复制粘贴、查找替换、保存与键位图。">
 <meta name="author" content="夏天的小西瓜">
 <link rel="canonical" href="/posts/tools/vim/">
-<meta name="google-site-verification" content="XYZabc">
-<meta name="msvalidate.01" content="XYZabc">
 <link crossorigin="anonymous" href="/assets/css/stylesheet.44278f16c6e7e77192a15a0565fb5b0f220c56128442fcfa6937b4d84456ecf0.css" integrity="sha256-RCePFsbn53GSoVoFZftbDyIMVhKEQvz6aTe02ERW7PA=" rel="preload stylesheet" as="style">
 <link rel="icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -174,7 +18,7 @@
 <link rel="mask-icon" href="/safari-pinned-tab.svg">
 <meta name="theme-color" content="#2e2e33">
 <meta name="msapplication-TileColor" content="#2e2e33">
-<link rel="alternate" hreflang="en" href="/posts/tools/vim/">
+<link rel="alternate" hreflang="zh-cn" href="/posts/tools/vim/">
 <noscript>
     <style>
         #theme-toggle,
@@ -211,11 +55,11 @@
         }
 
     </style>
-</noscript><script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+</noscript><script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
 <script>
 
 const config = {
-    startOnLoad: true,
+    startOnLoad: false,
     theme: "base",
     themeVariables: {
         primaryColor: "#f8fafc",
@@ -241,180 +85,27 @@ const config = {
     }
 };
 mermaid.initialize(config);
-
-
-window.onload = () => {
-    window.mermaid.init(undefined, document.querySelectorAll('.language-mermaid'));
-}
+document.addEventListener('DOMContentLoaded', () => {
+    if (window.mermaid) {
+        window.mermaid.run({ querySelector: '.mermaid' });
+    }
+});
 </script>
 <meta property="og:url" content="/posts/tools/vim/">
   <meta property="og:site_name" content="缥缈夏鸢">
   <meta property="og:title" content="Vim基础使用">
-  <meta property="og:description" content="Vim基本操作 1. 移动光标 键位 含义 hjkl，方向键 移动一位，hjkl代表左、下、上、右 数字0 移至本行开头 ^ 移至本行第一个非空字符，匹配开头 $ 移至本行结尾，可以包含空格 w 移至下一单词或标点的开头 b 移至上一单词或标点开头 ctrl-f/PgDn 下翻一页 ctrl-b/PgUp 上翻一页 nG 移至第n行（n为数字） gg 光标移至第一行 G 光标移至最后一行 :n enter键 移至第n行 n&#43; 向下跳n行 n- 向上跳n行 H 移至当前屏幕的第一行 L 移至当前屏幕的最后一行 注意：许多vi的命令前面都可以缀上数字，前缀数字可以控制该命令执行的次数，比如5j可以使得光标向下移动5行
-2. 基本编辑 键位 含义 a 在当前字符后插入文本 A 在行尾插入文本 i 在当前字符前插入文本 I 在行首插入文本 o 当前行下方插入新行并进入插入模式 O 当前行上方插入新行并进入插入模式 3. 删除和撤销 键位 含义 x 删除当前字符（剪切） nx 向后删除当前行在内的n个字符（剪切） dd 删除（剪切）当前行 ndd 向下删除当前行在内的n行（剪切） u 撤销上一次操作 nu 撤销n次操作 U 撤销对当前行的所有操作 结合光标移动以及这里的删除和撤销，可以组合命令。如：dG，代表删除当前行到文件末尾（剪切）">
-  <meta property="og:locale" content="en-us">
+  <meta property="og:description" content="Vim 基础使用速查：移动、编辑、删除撤销、复制粘贴、查找替换、保存与键位图。">
+  <meta property="og:locale" content="zh-cn">
   <meta property="og:type" content="article">
     <meta property="article:section" content="posts">
     <meta property="article:published_time" content="2025-05-30T14:41:49+08:00">
     <meta property="article:modified_time" content="2025-05-30T14:41:49+08:00">
     <meta property="article:tag" content="Vim">
+    <meta property="article:tag" content="编辑器">
+    <meta property="article:tag" content="快捷键">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Vim基础使用">
-<meta name="twitter:description" content="Vim基本操作
-1. 移动光标
-
-  
-      
-          键位
-          含义
-      
-  
-  
-      
-          hjkl，方向键
-          移动一位，hjkl代表左、下、上、右
-      
-      
-          数字0
-          移至本行开头
-      
-      
-          ^
-          移至本行第一个非空字符，匹配开头
-      
-      
-          $
-          移至本行结尾，可以包含空格
-      
-      
-          w
-          移至下一单词或标点的开头
-      
-      
-          b
-          移至上一单词或标点开头
-      
-      
-          ctrl-f/PgDn
-          下翻一页
-      
-      
-          ctrl-b/PgUp
-          上翻一页
-      
-      
-          nG
-          移至第n行（n为数字）
-      
-      
-          gg
-          光标移至第一行
-      
-      
-          G
-          光标移至最后一行
-      
-      
-          :n  enter键
-          移至第n行
-      
-      
-          n&#43;
-          向下跳n行
-      
-      
-          n-
-          向上跳n行
-      
-      
-          H
-          移至当前屏幕的第一行
-      
-      
-          L
-          移至当前屏幕的最后一行
-      
-  
-
-
-注意：许多vi的命令前面都可以缀上数字，前缀数字可以控制该命令执行的次数，比如5j可以使得光标向下移动5行
-
-2. 基本编辑
-
-  
-      
-          键位
-          含义
-      
-  
-  
-      
-          a
-          在当前字符后插入文本
-      
-      
-          A
-          在行尾插入文本
-      
-      
-          i
-          在当前字符前插入文本
-      
-      
-          I
-          在行首插入文本
-      
-      
-          o
-          当前行下方插入新行并进入插入模式
-      
-      
-          O
-          当前行上方插入新行并进入插入模式
-      
-  
-
-3. 删除和撤销
-
-  
-      
-          键位
-          含义
-      
-  
-  
-      
-          x
-          删除当前字符（剪切）
-      
-      
-          nx
-          向后删除当前行在内的n个字符（剪切）
-      
-      
-          dd
-          删除（剪切）当前行
-      
-      
-          ndd
-          向下删除当前行在内的n行（剪切）
-      
-      
-          u
-          撤销上一次操作
-      
-      
-          nu
-          撤销n次操作
-      
-      
-          U
-          撤销对当前行的所有操作
-      
-  
-
-
-结合光标移动以及这里的删除和撤销，可以组合命令。如：dG，代表删除当前行到文件末尾（剪切）">
+<meta name="twitter:description" content="Vim 基础使用速查：移动、编辑、删除撤销、复制粘贴、查找替换、保存与键位图。">
 
 
 <script type="application/ld+json">
@@ -443,13 +134,13 @@ window.onload = () => {
   "@type": "BlogPosting",
   "headline": "Vim基础使用",
   "name": "Vim基础使用",
-  "description": "Vim基本操作 1. 移动光标 键位 含义 hjkl，方向键 移动一位，hjkl代表左、下、上、右 数字0 移至本行开头 ^ 移至本行第一个非空字符，匹配开头 $ 移至本行结尾，可以包含空格 w 移至下一单词或标点的开头 b 移至上一单词或标点开头 ctrl-f/PgDn 下翻一页 ctrl-b/PgUp 上翻一页 nG 移至第n行（n为数字） gg 光标移至第一行 G 光标移至最后一行 :n enter键 移至第n行 n+ 向下跳n行 n- 向上跳n行 H 移至当前屏幕的第一行 L 移至当前屏幕的最后一行 注意：许多vi的命令前面都可以缀上数字，前缀数字可以控制该命令执行的次数，比如5j可以使得光标向下移动5行\n2. 基本编辑 键位 含义 a 在当前字符后插入文本 A 在行尾插入文本 i 在当前字符前插入文本 I 在行首插入文本 o 当前行下方插入新行并进入插入模式 O 当前行上方插入新行并进入插入模式 3. 删除和撤销 键位 含义 x 删除当前字符（剪切） nx 向后删除当前行在内的n个字符（剪切） dd 删除（剪切）当前行 ndd 向下删除当前行在内的n行（剪切） u 撤销上一次操作 nu 撤销n次操作 U 撤销对当前行的所有操作 结合光标移动以及这里的删除和撤销，可以组合命令。如：dG，代表删除当前行到文件末尾（剪切）\n",
+  "description": "Vim 基础使用速查：移动、编辑、删除撤销、复制粘贴、查找替换、保存与键位图。",
   "keywords": [
-    "Vim"
+    "Vim", "编辑器", "快捷键"
   ],
   "articleBody": "Vim基本操作 1. 移动光标 键位 含义 hjkl，方向键 移动一位，hjkl代表左、下、上、右 数字0 移至本行开头 ^ 移至本行第一个非空字符，匹配开头 $ 移至本行结尾，可以包含空格 w 移至下一单词或标点的开头 b 移至上一单词或标点开头 ctrl-f/PgDn 下翻一页 ctrl-b/PgUp 上翻一页 nG 移至第n行（n为数字） gg 光标移至第一行 G 光标移至最后一行 :n enter键 移至第n行 n+ 向下跳n行 n- 向上跳n行 H 移至当前屏幕的第一行 L 移至当前屏幕的最后一行 注意：许多vi的命令前面都可以缀上数字，前缀数字可以控制该命令执行的次数，比如5j可以使得光标向下移动5行\n2. 基本编辑 键位 含义 a 在当前字符后插入文本 A 在行尾插入文本 i 在当前字符前插入文本 I 在行首插入文本 o 当前行下方插入新行并进入插入模式 O 当前行上方插入新行并进入插入模式 3. 删除和撤销 键位 含义 x 删除当前字符（剪切） nx 向后删除当前行在内的n个字符（剪切） dd 删除（剪切）当前行 ndd 向下删除当前行在内的n行（剪切） u 撤销上一次操作 nu 撤销n次操作 U 撤销对当前行的所有操作 结合光标移动以及这里的删除和撤销，可以组合命令。如：dG，代表删除当前行到文件末尾（剪切）\n4. 剪切、复制和粘贴 x和d键实质上是剪切键，两者功能略有差异。y是复制键，p是粘贴键\n键位 含义 yy 复制当前行 nyy 向下复制当前行在内的n行 小写p 粘贴到当前字符（行）后面（下方） 大写P 粘贴到当前字符（行）前面（上方） 大写J 合并当前行和下一行为一行 R 替换模式，和windows下的insert模式差不多 小写v 进入选择模式（VISUAL），可以利用方向键选择字符，然后x、d剪切或者y复制 5. 查找和替换 键位 含义 fx（当前行内查找） 光标移至本行下一处出现字符x的位置，输入分号：重复上一次搜索 /keyword 向光标下搜索字符串，按enter执行 ?keyword 向光标上搜索keyword字符串 :noh 去除搜索后的高亮显示 :set hlsearch 设置搜索结果高亮显示 :set ignorecase 设置搜索忽略大小写 :s/old/new 用new替换行中首次出现的old（:分号用于启动一条ex命令） :s/old/new/g 用new替换行中所有的old :n,m s/old/new/g 用new替换从n到m行里所有的old :%s/old/new/g 用new替换当前文件里所有的old 6. 保存工作 键位 含义 :w 仅保存文件 :q 退出文件，没有修改 :q! 放弃修改并退出文件 :wq 保存并退出文件 :w file1 文件另存为file1 ZZ 保存并退出文件 可以通过ctrl+z挂起vim，然后需要进入的时候输入“fg”回到vim\n7. 其他操作 键位 含义 :!{command} 执行shell命令 :set all 列表所有选项 :set nu 显示行号 :set nonu 取消显示行号 :set list 显示制表位(Ctrl+I)和行尾标志（$) 高级操作 1. 读取二进制文件 可以通过下面方式查看并修改二进制文件：\n打开二进制文件：vim -b [target_file] 以十六进制查看： :%!xxd 恢复之前的进制：:%!xxd -r Vim键位图 ",
   "wordCount" : "168",
-  "inLanguage": "en",
+  "inLanguage": "zh-cn",
   "datePublished": "2025-05-30T14:41:49+08:00",
   "dateModified": "2025-05-30T14:41:49+08:00",
   "author":[{
@@ -994,15 +685,17 @@ window.onload = () => {
   <footer class="post-footer">
     <ul class="post-tags">
       <li><a href="/tags/vim/">Vim</a></li>
+      <li><a href="/tags/%E7%BC%96%E8%BE%91%E5%99%A8/">编辑器</a></li>
+      <li><a href="/tags/%E5%BF%AB%E6%8D%B7%E9%94%AE/">快捷键</a></li>
     </ul>
 <nav class="paginav">
   <a class="prev" href="/posts/tools/shell/">
-    <span class="title">« Prev</span>
+    <span class="title">« </span>
     <br>
     <span>Shell入门</span>
   </a>
   <a class="next" href="/posts/android/nested_scroll_basic/">
-    <span class="title">Next »</span>
+    <span class="title"> »</span>
     <br>
     <span>NestedScrolling机制基础篇</span>
   </a>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="auto">
+<html lang="zh-cn" dir="auto">
 
 <head><meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -10,8 +10,6 @@
 <meta name="description" content="Android 开发工程师，持续探索 Agent 应用开发，长期关注全栈能力建设。">
 <meta name="author" content="夏天的小西瓜">
 <link rel="canonical" href="/categories/android/">
-<meta name="google-site-verification" content="XYZabc">
-<meta name="msvalidate.01" content="XYZabc">
 <link crossorigin="anonymous" href="/assets/css/stylesheet.44278f16c6e7e77192a15a0565fb5b0f220c56128442fcfa6937b4d84456ecf0.css" integrity="sha256-RCePFsbn53GSoVoFZftbDyIMVhKEQvz6aTe02ERW7PA=" rel="preload stylesheet" as="style">
 <link rel="icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -21,7 +19,7 @@
 <meta name="theme-color" content="#2e2e33">
 <meta name="msapplication-TileColor" content="#2e2e33">
 <link rel="alternate" type="application/rss+xml" href="/categories/android/index.xml">
-<link rel="alternate" hreflang="en" href="/categories/android/">
+<link rel="alternate" hreflang="zh-cn" href="/categories/android/">
 <noscript>
     <style>
         #theme-toggle,
@@ -58,11 +56,11 @@
         }
 
     </style>
-</noscript><script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+</noscript><script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
 <script>
 
 const config = {
-    startOnLoad: true,
+    startOnLoad: false,
     theme: "base",
     themeVariables: {
         primaryColor: "#f8fafc",
@@ -88,17 +86,17 @@ const config = {
     }
 };
 mermaid.initialize(config);
-
-
-window.onload = () => {
-    window.mermaid.init(undefined, document.querySelectorAll('.language-mermaid'));
-}
+document.addEventListener('DOMContentLoaded', () => {
+    if (window.mermaid) {
+        window.mermaid.run({ querySelector: '.mermaid' });
+    }
+});
 </script>
 <meta property="og:url" content="/categories/android/">
   <meta property="og:site_name" content="缥缈夏鸢">
   <meta property="og:title" content="Android">
   <meta property="og:description" content="Android 开发工程师，持续探索 Agent 应用开发，长期关注全栈能力建设。">
-  <meta property="og:locale" content="en-us">
+  <meta property="og:locale" content="zh-cn">
   <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Android">
@@ -205,13 +203,9 @@ window.onload = () => {
     </h2>
   </header>
   <div class="entry-content">
-    <p>Android CLI 的重点不是“又多了一个 adb 替代品”，而是 Google 正在把 Android 工程能力整理成更适合 AI Agent 调用的命令入口。它把 SDK 管理、项目模板、模拟器、部署、UI 观察、截图定位、官方文档检索、Android skills、Android Studio 语义能力放到统一的 android 命令下。
-如果只做手工开发，Android Studio、Gradle 和 adb 已经能覆盖绝大多数工作。但 AI 工程的核心问题不是“人能不能做”，而是“Agent 能不能稳定观察、执行、验证，并留下可复盘证据”。Android CLI 的价值就在这里：它把原本分散在 IDE、终端、设备和文档里的动作，收敛成一组更清晰的命令协议。
-Android CLI 可以按下面这几层理解。表格比关系图更适合放在文章开头，读者可以先建立全局印象，再按后文逐段展开。
-层级 能力 常用命令 Agent 拿到什么 环境与 SDK 确认 CLI、SDK 和工具链状态 android info、android sdk list/install/update 当前 SDK 路径、可用平台包、工具链是否完整 工程创建与理解 创建模板工程，分析现有项目 android create、android describe、./gradlew tasks module、构建目标、APK 产物路径 设备与运行 管理模拟器并部署应用 android emulator list/start/stop/create、android run 可用设备、安装结果、运行入口 观察与验证 读取 UI 树、截图、定位坐标 android layout、android screen capture/resolve、adb input 页面结构、可点击元素、视觉证据、交互坐标 知识与实践 查询官方资料，安装任务技能 android docs search/fetch、android skills 最新 API 建议、迁移指引、任务级操作规范 IDE 语义能力 复用 Android Studio 索引和预览 android studio analyze-file/find-usages/render-compose-preview 声明位置、引用点、静态分析、Compose Preview 结果 工具边界 1. Android CLI 不是什么 Android CLI 不是要替代所有 Android 工具。更准确地说，它是 Agent 友好的编排入口。
-...</p>
+    <p>面向 AI Agent 的 Google Android CLI 工程化实战：安装、SDK 管理、部署、UI 观察与脚本化工作流。</p>
   </div>
-  <footer class="entry-footer"><span title='2026-06-30 10:58:09 +0800 CST'>June 30, 2026</span>&nbsp;·&nbsp;7 min&nbsp;·&nbsp;1361 words&nbsp;·&nbsp;夏天的小西瓜</footer>
+  <footer class="entry-footer"><span title='2026-06-30 10:58:09 +0800 CST'>June 30, 2026</span>&nbsp;·&nbsp;7 min&nbsp;·&nbsp;1362 words&nbsp;·&nbsp;夏天的小西瓜</footer>
   <a class="entry-link" aria-label="post link to 把 Android 交给 Agent：Google Android CLI 工程化实战指南" href="/posts/android/android_cli_agent_deep_dive/"></a>
 </article>
 
@@ -221,15 +215,7 @@ Android CLI 可以按下面这几层理解。表格比关系图更适合放在�
     </h2>
   </header>
   <div class="entry-content">
-    <p>Android 音频输入输出的核心不是“播放一个声音”或“录一段声音”这么简单，而是系统需要根据场景选择合适的输入设备、输出设备、音频模式、音频焦点和音量类型。
-例如音乐播放通常走扬声器、耳机或蓝牙 A2DP；语音通话通常走听筒、免提、蓝牙通话链路或 USB 耳机；录音则需要选择内置麦克风、耳机麦克风或 USB 麦克风。理解这些概念后，再看 AudioTrack、AudioRecord、MediaPlayer、MediaRecorder 才不会混乱。
-基本概念 1. 输入和输出 在 Android 音频系统中，设备通常可以分成两类：
-输入设备：给系统提供音频数据，例如内置麦克风、蓝牙耳机麦克风、USB 麦克风。 输出设备：接收系统播放的音频数据，例如扬声器、听筒、有线耳机、蓝牙耳机、HDMI。 AudioDeviceInfo 用 isSource() 和 isSink() 表示设备方向：
-isSource() == true：音频输入设备。 isSink() == true：音频输出设备。 一个物理设备可能同时包含输入和输出能力。例如带麦克风的有线耳机，耳机部分是输出，麦克风部分是输入。
-2. 常用 API 常见入口是 AudioManager：
-AudioManager audioManager = getSystemService(AudioManager.class); // 查询当前连接的输出设备 AudioDeviceInfo[] outputs = audioManager.getDevices(AudioManager.GET_DEVICES_OUTPUTS); // 查询当前连接的输入设备 AudioDeviceInfo[] inputs = audioManager.getDevices(AudioManager.GET_DEVICES_INPUTS); getDevices() 返回的是当前系统已连接、符合条件的设备列表，不代表设备一定适合当前业务场景。比如蓝牙耳机可能支持媒体播放，但通话场景还要看是否可作为通信设备使用。
-音频设备类型 1. 常见输出设备 类型 说明 典型场景 TYPE_BUILTIN_SPEAKER 内置扬声器 外放音乐、免提 TYPE_BUILTIN_EARPIECE 听筒 电话、语音通话 TYPE_WIRED_HEADPHONES 不带麦克风的有线耳机 媒体播放 TYPE_WIRED_HEADSET 带麦克风的有线耳机 通话、录音、播放 TYPE_BLUETOOTH_A2DP 蓝牙媒体音频 音乐、视频 TYPE_BLUETOOTH_SCO 蓝牙通话音频 电话、VoIP TYPE_BLE_HEADSET BLE 音频耳机 新版蓝牙音频播放或通话 TYPE_BLE_SPEAKER BLE 音频音箱 外放播放 TYPE_USB_DEVICE USB 音频设备 外接声卡、USB DAC TYPE_USB_HEADSET USB 耳机 通话、播放、录音 TYPE_HDMI / TYPE_HDMI_ARC / TYPE_HDMI_EARC HDMI 音频输出 电视、功放、家庭影院 2. 常见输入设备 类型 说明 典型场景 TYPE_BUILTIN_MIC 内置麦克风 录音、语音识别、通话 TYPE_WIRED_HEADSET 有线耳机麦克风 通话、录音 TYPE_BLUETOOTH_SCO 蓝牙通话麦克风 电话、VoIP TYPE_USB_DEVICE / TYPE_USB_HEADSET USB 输入设备 外接麦克风、USB 耳机 TYPE_TELEPHONY 电话链路相关设备 系统电话场景 TYPE_REMOTE_SUBMIX 远端或虚拟混音设备 投屏、录屏、系统级混音 设备类型只是描述“这是什么设备”。实际能不能被当前应用使用，还取决于 Android 版本、权限、当前音频模式、设备连接状态和厂商实现。
-...</p>
+    <p>梳理 Android 音频路由的核心概念：设备类型、音频模式、通信设备选择、音频焦点与音量控制。</p>
   </div>
   <footer class="entry-footer"><span title='2026-06-11 12:02:24 +0800 CST'>June 11, 2026</span>&nbsp;·&nbsp;3 min&nbsp;·&nbsp;614 words&nbsp;·&nbsp;夏天的小西瓜</footer>
   <a class="entry-link" aria-label="post link to Android音频路由入门：设备、模式、焦点与音量" href="/posts/android/android_audio_io_basic/"></a>
@@ -241,11 +227,9 @@ AudioManager audioManager = getSystemService(AudioManager.class); // 查询当�
     </h2>
   </header>
   <div class="entry-content">
-    <p>NestedScrollingChild 1. 接口版本对比 接口名称 引入版本 核心改进 NestedScrollingChild Support 23.1 基础嵌套滚动功能 NestedScrollingChild2 Support 25.0 增加滚动类型（Touch/Fling）区分 NestedScrollingChild3 AndroidX 支持 NestedScrollingParent3 的扩展方法 2. 接口方法列表 NestedScrollingChild接口方法：
-public interface NestedScrollingChild { // 启用/禁用嵌套滚动 void setNestedScrollingEnabled(boolean enabled); boolean isNestedScrollingEnabled(); // 启动/停止嵌套滚动 boolean startNestedScroll(@ScrollAxis int axes); void stopNestedScroll(); // 检查是否存在嵌套滚动父级 boolean hasNestedScrollingParent(); // 分发滚动事件 boolean dispatchNestedPreScroll(int dx, int dy, @Nullable int[] consumed, @Nullable int[] offsetInWindow); boolean dispatchNestedScroll(int dxConsumed, int dyConsumed, int dxUnconsumed, int dyUnconsumed, @Nullable int[] offsetInWindow); // 处理惯性滚动 boolean dispatchNestedPreFling(float velocityX, float velocityY); boolean dispatchNestedFling(float velocityX, float velocityY, boolean consumed); } NestedScrollingChild2接口方法：
-...</p>
+    <p>梳理 Android 嵌套滑动机制 NestedScrollingChild/Parent 各版本接口与滚动分发流程。</p>
   </div>
-  <footer class="entry-footer"><span title='2025-05-14 14:30:22 +0800 CST'>May 14, 2025</span>&nbsp;·&nbsp;3 min&nbsp;·&nbsp;625 words&nbsp;·&nbsp;夏天的小西瓜</footer>
+  <footer class="entry-footer"><span title='2025-05-14 14:30:22 +0800 CST'>May 14, 2025</span>&nbsp;·&nbsp;4 min&nbsp;·&nbsp;641 words&nbsp;·&nbsp;夏天的小西瓜</footer>
   <a class="entry-link" aria-label="post link to NestedScrolling机制基础篇" href="/posts/android/nested_scroll_basic/"></a>
 </article>
 
@@ -255,12 +239,7 @@ public interface NestedScrollingChild { // 启用/禁用嵌套滚动 void setNes
     </h2>
   </header>
   <div class="entry-content">
-    <p>概述 在Android的知识体系中，View扮演着很重要的角色，简单来理解，View是Android里Window的表现形式。
-ViewRootImpl在整个View体系中起着中流砥柱的作用，它是控件树正常运作的动力所在，主要功能有：
-连接WindowManager和DecorView的纽带； 向DecorView分发输入事件； 完成View的绘制(measure，layout，draw)； 负责与WMS交互通信，调整窗口大小及布局。 View工作流程 1. ViewRootImpl.setView 在WindowManagerGlobal.addView方法中，会创建ViewRootImpl对象，并通过setView方法将DecorView对象和WindowManager.LayoutParams等参数传入。View流程相关的代码如下：
-public void setView(View view, WindowManager.LayoutParams attrs, View panelParentView) { ... mView = view; mWindowAttributes.copyFrom(attrs); ... mAdded = true; requestLayout(); ... } 通过内部的requestLayout()方法开启View的工作流程。
-2. ViewRootImpl.requestLayout @Override public void requestLayout() { if (!mHandlingLayoutInLayoutRequest) { // 检查线程对象，调用方若不在当前ViewRootImpl线程将会出错 checkThread(); mLayoutRequested = true; // 计划执行遍历任务 scheduleTraversals(); } } void checkThread() { if (mThread != Thread.currentThread()) { throw new CalledFromWrongThreadException( &#34;Only the original thread that created a view hierarchy&#34; &#43; &#34;can touch its views.&#34;); } } 这里需要说明的是，View的工作流程是在创建ViewRootImpl的线程中运行的，而ViewRootImpl是在主线程被创建的！
-...</p>
+    <p>沿着 ViewRootImpl 梳理 Android View 的 measure、layout、draw 工作流程。</p>
   </div>
   <footer class="entry-footer"><span title='2025-05-14 13:10:56 +0800 CST'>May 14, 2025</span>&nbsp;·&nbsp;5 min&nbsp;·&nbsp;869 words&nbsp;·&nbsp;夏天的小西瓜</footer>
   <a class="entry-link" aria-label="post link to Android View工作流程" href="/posts/android/view_traversals/"></a>
@@ -272,18 +251,9 @@ public void setView(View view, WindowManager.LayoutParams attrs, View panelParen
     </h2>
   </header>
   <div class="entry-content">
-    <p>View是Android所有控件的基类，是一种界面层控件的抽象角色。在Android的设计中，ViewGroup也继承了View，这就意味着View本身就可以是单个控件也可以是由多个控件组成的一组控件，通过这种关系就形成了View树的结构。
-View位置参数 View的位置主要由它的四个顶点来决定，分别对应于View的四个属性：top、left、right、bottom，其中top是左上角纵坐标，left是左上角横坐标，right是右下角横坐标，bottom是右下角纵坐标。注意，这些坐标是相对于View的父容器来说的，它是一种相对坐标。
-View的宽高和坐标的关系：width = right -left; height = bottom - top;
-从Android3.0开始，View增加参数：x、y、translationX、translationY，其中x和y是View左上角的坐标，而translationX和translationY是View左上角相对于父容器的偏移量。这几个参数也是相对于父容器的坐标，并且translationX和translationY的默认值是0。
-这几个参数的换算关系如下：x = left &#43; translationX; y = top &#43; translationY;
-在View在平移的过程中，top和left是原始左上角的位置信息，不会发生改变。发生改变的是x、y、translationX和translationY这四个参数。
-MotionEvent和TouchSlop 在手指接触屏幕后产生的一系列事件，该事件对象是MotionEvent。
-下面是常用的事件类型：
-public final class MotionEvent extends InputEvent implements Parcelable { public static final int ACTION_MASK = 0xff; public static final int ACTION_DOWN = 0; public static final int ACTION_UP = 1; public static final int ACTION_MOVE = 2; public static final int ACTION_CANCEL = 3; public static final int ACTION_OUTSIDE = 4; public static final int ACTION_POINTER_DOWN = 5; public static final int ACTION_POINTER_UP = 6; ... } TouchSlop是系统所能识别出的被认为是滑动的最小距离。可以通过如下代码获取：ViewConfiguration. get(getContext()).getScaledTouchSlop()。当我们在处理滑动时，可以利用这个常量来做一些过滤，比如当两次滑动事件的滑动距离小于这个值，我们就可以认为未达到滑动距离的临界值，因此就可以认为它们不是滑动，这样做可以有更好的用户体验
-...</p>
+    <p>Android View 基础：位置参数、MotionEvent、TouchSlop、滑动方向与 Scroller 弹性滑动。</p>
   </div>
-  <footer class="entry-footer"><span title='2025-05-13 15:11:46 +0800 CST'>May 13, 2025</span>&nbsp;·&nbsp;2 min&nbsp;·&nbsp;254 words&nbsp;·&nbsp;夏天的小西瓜</footer>
+  <footer class="entry-footer"><span title='2025-05-13 15:11:46 +0800 CST'>May 13, 2025</span>&nbsp;·&nbsp;2 min&nbsp;·&nbsp;329 words&nbsp;·&nbsp;夏天的小西瓜</footer>
   <a class="entry-link" aria-label="post link to Android View基础知识" href="/posts/android/view_basic/"></a>
 </article>
     </main>

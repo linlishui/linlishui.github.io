@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="auto">
+<html lang="zh-cn" dir="auto">
 
 <head><meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -7,64 +7,9 @@
 <meta name="robots" content="index, follow">
 <title>把 Android 交给 Agent：Google Android CLI 工程化实战指南 | 缥缈夏鸢</title>
 <meta name="keywords" content="Android CLI, AI工程, Agent, 自动化测试, Compose">
-<meta name="description" content="Android CLI 的重点不是“又多了一个 adb 替代品”，而是 Google 正在把 Android 工程能力整理成更适合 AI Agent 调用的命令入口。它把 SDK 管理、项目模板、模拟器、部署、UI 观察、截图定位、官方文档检索、Android skills、Android Studio 语义能力放到统一的 android 命令下。
-如果只做手工开发，Android Studio、Gradle 和 adb 已经能覆盖绝大多数工作。但 AI 工程的核心问题不是“人能不能做”，而是“Agent 能不能稳定观察、执行、验证，并留下可复盘证据”。Android CLI 的价值就在这里：它把原本分散在 IDE、终端、设备和文档里的动作，收敛成一组更清晰的命令协议。
-Android CLI 可以按下面这几层理解。表格比关系图更适合放在文章开头，读者可以先建立全局印象，再按后文逐段展开。
-
-  
-      
-          层级
-          能力
-          常用命令
-          Agent 拿到什么
-      
-  
-  
-      
-          环境与 SDK
-          确认 CLI、SDK 和工具链状态
-          android info、android sdk list/install/update
-          当前 SDK 路径、可用平台包、工具链是否完整
-      
-      
-          工程创建与理解
-          创建模板工程，分析现有项目
-          android create、android describe、./gradlew tasks
-          module、构建目标、APK 产物路径
-      
-      
-          设备与运行
-          管理模拟器并部署应用
-          android emulator list/start/stop/create、android run
-          可用设备、安装结果、运行入口
-      
-      
-          观察与验证
-          读取 UI 树、截图、定位坐标
-          android layout、android screen capture/resolve、adb input
-          页面结构、可点击元素、视觉证据、交互坐标
-      
-      
-          知识与实践
-          查询官方资料，安装任务技能
-          android docs search/fetch、android skills
-          最新 API 建议、迁移指引、任务级操作规范
-      
-      
-          IDE 语义能力
-          复用 Android Studio 索引和预览
-          android studio analyze-file/find-usages/render-compose-preview
-          声明位置、引用点、静态分析、Compose Preview 结果
-      
-  
-
-工具边界
-1. Android CLI 不是什么
-Android CLI 不是要替代所有 Android 工具。更准确地说，它是 Agent 友好的编排入口。">
+<meta name="description" content="面向 AI Agent 的 Google Android CLI 工程化实战：安装、SDK 管理、部署、UI 观察与脚本化工作流。">
 <meta name="author" content="夏天的小西瓜">
 <link rel="canonical" href="/posts/android/android_cli_agent_deep_dive/">
-<meta name="google-site-verification" content="XYZabc">
-<meta name="msvalidate.01" content="XYZabc">
 <link crossorigin="anonymous" href="/assets/css/stylesheet.44278f16c6e7e77192a15a0565fb5b0f220c56128442fcfa6937b4d84456ecf0.css" integrity="sha256-RCePFsbn53GSoVoFZftbDyIMVhKEQvz6aTe02ERW7PA=" rel="preload stylesheet" as="style">
 <link rel="icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -73,7 +18,7 @@ Android CLI 不是要替代所有 Android 工具。更准确地说，它是 Agen
 <link rel="mask-icon" href="/safari-pinned-tab.svg">
 <meta name="theme-color" content="#2e2e33">
 <meta name="msapplication-TileColor" content="#2e2e33">
-<link rel="alternate" hreflang="en" href="/posts/android/android_cli_agent_deep_dive/">
+<link rel="alternate" hreflang="zh-cn" href="/posts/android/android_cli_agent_deep_dive/">
 <noscript>
     <style>
         #theme-toggle,
@@ -110,11 +55,11 @@ Android CLI 不是要替代所有 Android 工具。更准确地说，它是 Agen
         }
 
     </style>
-</noscript><script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+</noscript><script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
 <script>
 
 const config = {
-    startOnLoad: true,
+    startOnLoad: false,
     theme: "base",
     themeVariables: {
         primaryColor: "#f8fafc",
@@ -140,20 +85,17 @@ const config = {
     }
 };
 mermaid.initialize(config);
-
-
-window.onload = () => {
-    window.mermaid.init(undefined, document.querySelectorAll('.language-mermaid'));
-}
+document.addEventListener('DOMContentLoaded', () => {
+    if (window.mermaid) {
+        window.mermaid.run({ querySelector: '.mermaid' });
+    }
+});
 </script>
 <meta property="og:url" content="/posts/android/android_cli_agent_deep_dive/">
   <meta property="og:site_name" content="缥缈夏鸢">
   <meta property="og:title" content="把 Android 交给 Agent：Google Android CLI 工程化实战指南">
-  <meta property="og:description" content="Android CLI 的重点不是“又多了一个 adb 替代品”，而是 Google 正在把 Android 工程能力整理成更适合 AI Agent 调用的命令入口。它把 SDK 管理、项目模板、模拟器、部署、UI 观察、截图定位、官方文档检索、Android skills、Android Studio 语义能力放到统一的 android 命令下。
-如果只做手工开发，Android Studio、Gradle 和 adb 已经能覆盖绝大多数工作。但 AI 工程的核心问题不是“人能不能做”，而是“Agent 能不能稳定观察、执行、验证，并留下可复盘证据”。Android CLI 的价值就在这里：它把原本分散在 IDE、终端、设备和文档里的动作，收敛成一组更清晰的命令协议。
-Android CLI 可以按下面这几层理解。表格比关系图更适合放在文章开头，读者可以先建立全局印象，再按后文逐段展开。
-层级 能力 常用命令 Agent 拿到什么 环境与 SDK 确认 CLI、SDK 和工具链状态 android info、android sdk list/install/update 当前 SDK 路径、可用平台包、工具链是否完整 工程创建与理解 创建模板工程，分析现有项目 android create、android describe、./gradlew tasks module、构建目标、APK 产物路径 设备与运行 管理模拟器并部署应用 android emulator list/start/stop/create、android run 可用设备、安装结果、运行入口 观察与验证 读取 UI 树、截图、定位坐标 android layout、android screen capture/resolve、adb input 页面结构、可点击元素、视觉证据、交互坐标 知识与实践 查询官方资料，安装任务技能 android docs search/fetch、android skills 最新 API 建议、迁移指引、任务级操作规范 IDE 语义能力 复用 Android Studio 索引和预览 android studio analyze-file/find-usages/render-compose-preview 声明位置、引用点、静态分析、Compose Preview 结果 工具边界 1. Android CLI 不是什么 Android CLI 不是要替代所有 Android 工具。更准确地说，它是 Agent 友好的编排入口。">
-  <meta property="og:locale" content="en-us">
+  <meta property="og:description" content="面向 AI Agent 的 Google Android CLI 工程化实战：安装、SDK 管理、部署、UI 观察与脚本化工作流。">
+  <meta property="og:locale" content="zh-cn">
   <meta property="og:type" content="article">
     <meta property="article:section" content="posts">
     <meta property="article:published_time" content="2026-06-30T10:58:09+08:00">
@@ -165,60 +107,7 @@ Android CLI 可以按下面这几层理解。表格比关系图更适合放在�
     <meta property="article:tag" content="Compose">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="把 Android 交给 Agent：Google Android CLI 工程化实战指南">
-<meta name="twitter:description" content="Android CLI 的重点不是“又多了一个 adb 替代品”，而是 Google 正在把 Android 工程能力整理成更适合 AI Agent 调用的命令入口。它把 SDK 管理、项目模板、模拟器、部署、UI 观察、截图定位、官方文档检索、Android skills、Android Studio 语义能力放到统一的 android 命令下。
-如果只做手工开发，Android Studio、Gradle 和 adb 已经能覆盖绝大多数工作。但 AI 工程的核心问题不是“人能不能做”，而是“Agent 能不能稳定观察、执行、验证，并留下可复盘证据”。Android CLI 的价值就在这里：它把原本分散在 IDE、终端、设备和文档里的动作，收敛成一组更清晰的命令协议。
-Android CLI 可以按下面这几层理解。表格比关系图更适合放在文章开头，读者可以先建立全局印象，再按后文逐段展开。
-
-  
-      
-          层级
-          能力
-          常用命令
-          Agent 拿到什么
-      
-  
-  
-      
-          环境与 SDK
-          确认 CLI、SDK 和工具链状态
-          android info、android sdk list/install/update
-          当前 SDK 路径、可用平台包、工具链是否完整
-      
-      
-          工程创建与理解
-          创建模板工程，分析现有项目
-          android create、android describe、./gradlew tasks
-          module、构建目标、APK 产物路径
-      
-      
-          设备与运行
-          管理模拟器并部署应用
-          android emulator list/start/stop/create、android run
-          可用设备、安装结果、运行入口
-      
-      
-          观察与验证
-          读取 UI 树、截图、定位坐标
-          android layout、android screen capture/resolve、adb input
-          页面结构、可点击元素、视觉证据、交互坐标
-      
-      
-          知识与实践
-          查询官方资料，安装任务技能
-          android docs search/fetch、android skills
-          最新 API 建议、迁移指引、任务级操作规范
-      
-      
-          IDE 语义能力
-          复用 Android Studio 索引和预览
-          android studio analyze-file/find-usages/render-compose-preview
-          声明位置、引用点、静态分析、Compose Preview 结果
-      
-  
-
-工具边界
-1. Android CLI 不是什么
-Android CLI 不是要替代所有 Android 工具。更准确地说，它是 Agent 友好的编排入口。">
+<meta name="twitter:description" content="面向 AI Agent 的 Google Android CLI 工程化实战：安装、SDK 管理、部署、UI 观察与脚本化工作流。">
 
 
 <script type="application/ld+json">
@@ -247,13 +136,13 @@ Android CLI 不是要替代所有 Android 工具。更准确地说，它是 Agen
   "@type": "BlogPosting",
   "headline": "把 Android 交给 Agent：Google Android CLI 工程化实战指南",
   "name": "把 Android 交给 Agent：Google Android CLI 工程化实战指南",
-  "description": "Android CLI 的重点不是“又多了一个 adb 替代品”，而是 Google 正在把 Android 工程能力整理成更适合 AI Agent 调用的命令入口。它把 SDK 管理、项目模板、模拟器、部署、UI 观察、截图定位、官方文档检索、Android skills、Android Studio 语义能力放到统一的 android 命令下。\n如果只做手工开发，Android Studio、Gradle 和 adb 已经能覆盖绝大多数工作。但 AI 工程的核心问题不是“人能不能做”，而是“Agent 能不能稳定观察、执行、验证，并留下可复盘证据”。Android CLI 的价值就在这里：它把原本分散在 IDE、终端、设备和文档里的动作，收敛成一组更清晰的命令协议。\nAndroid CLI 可以按下面这几层理解。表格比关系图更适合放在文章开头，读者可以先建立全局印象，再按后文逐段展开。\n层级 能力 常用命令 Agent 拿到什么 环境与 SDK 确认 CLI、SDK 和工具链状态 android info、android sdk list/install/update 当前 SDK 路径、可用平台包、工具链是否完整 工程创建与理解 创建模板工程，分析现有项目 android create、android describe、./gradlew tasks module、构建目标、APK 产物路径 设备与运行 管理模拟器并部署应用 android emulator list/start/stop/create、android run 可用设备、安装结果、运行入口 观察与验证 读取 UI 树、截图、定位坐标 android layout、android screen capture/resolve、adb input 页面结构、可点击元素、视觉证据、交互坐标 知识与实践 查询官方资料，安装任务技能 android docs search/fetch、android skills 最新 API 建议、迁移指引、任务级操作规范 IDE 语义能力 复用 Android Studio 索引和预览 android studio analyze-file/find-usages/render-compose-preview 声明位置、引用点、静态分析、Compose Preview 结果 工具边界 1. Android CLI 不是什么 Android CLI 不是要替代所有 Android 工具。更准确地说，它是 Agent 友好的编排入口。\n",
+  "description": "面向 AI Agent 的 Google Android CLI 工程化实战：安装、SDK 管理、部署、UI 观察与脚本化工作流。",
   "keywords": [
     "Android CLI", "AI工程", "Agent", "自动化测试", "Compose"
   ],
   "articleBody": "Android CLI 的重点不是“又多了一个 adb 替代品”，而是 Google 正在把 Android 工程能力整理成更适合 AI Agent 调用的命令入口。它把 SDK 管理、项目模板、模拟器、部署、UI 观察、截图定位、官方文档检索、Android skills、Android Studio 语义能力放到统一的 android 命令下。\n如果只做手工开发，Android Studio、Gradle 和 adb 已经能覆盖绝大多数工作。但 AI 工程的核心问题不是“人能不能做”，而是“Agent 能不能稳定观察、执行、验证，并留下可复盘证据”。Android CLI 的价值就在这里：它把原本分散在 IDE、终端、设备和文档里的动作，收敛成一组更清晰的命令协议。\nAndroid CLI 可以按下面这几层理解。表格比关系图更适合放在文章开头，读者可以先建立全局印象，再按后文逐段展开。\n层级 能力 常用命令 Agent 拿到什么 环境与 SDK 确认 CLI、SDK 和工具链状态 android info、android sdk list/install/update 当前 SDK 路径、可用平台包、工具链是否完整 工程创建与理解 创建模板工程，分析现有项目 android create、android describe、./gradlew tasks module、构建目标、APK 产物路径 设备与运行 管理模拟器并部署应用 android emulator list/start/stop/create、android run 可用设备、安装结果、运行入口 观察与验证 读取 UI 树、截图、定位坐标 android layout、android screen capture/resolve、adb input 页面结构、可点击元素、视觉证据、交互坐标 知识与实践 查询官方资料，安装任务技能 android docs search/fetch、android skills 最新 API 建议、迁移指引、任务级操作规范 IDE 语义能力 复用 Android Studio 索引和预览 android studio analyze-file/find-usages/render-compose-preview 声明位置、引用点、静态分析、Compose Preview 结果 工具边界 1. Android CLI 不是什么 Android CLI 不是要替代所有 Android 工具。更准确地说，它是 Agent 友好的编排入口。\n工具 主要职责 适合谁调用 android 环境、SDK、模拟器、部署、UI 观察、文档、skills、IDE 语义能力 Agent、脚本、开发者 ./gradlew 编译、单测、集成测试、lint、打包 CI、开发者、Agent adb 低层设备通信、日志、shell、输入事件、文件传输 开发者、Agent Android Studio 编辑、调试、预览、索引、代码语义分析 开发者，也可被 android studio 子命令调用 实际工程里不要强行把所有事都塞给 android。更稳的分工是：\n用 android info 和 android describe 让 Agent 先理解环境和项目。 用 Gradle Wrapper 做构建、测试、lint 和产物生成。 用 android run 做部署。 用 android layout、android screen 和 adb 输入命令做 UI 验证。 用 android docs 和 android skills 降低 Agent 使用旧知识的概率。 2. 它解决的核心问题 AI Agent 做 Android 任务时最常见的失败不是“不会写代码”，而是缺少稳定上下文：\n不知道当前 SDK 在哪里。 不知道项目有哪些 module。 不知道 APK 最终产物路径。 不知道设备上当前到底显示什么。 不知道某个 API 的最新推荐写法。 只能看截图，无法得到 UI 树和可点击坐标。 Android CLI 把这些上下文变成命令输出。对 Agent 来说，这比让模型凭经验猜更可靠。\n安装与初始化 1. 安装方式 以 macOS 和 Linux 为例，可以使用官方安装脚本。公司机器或 CI 环境建议先审阅脚本内容，再执行。\n# macOS Apple Silicon curl -fsSL https://dl.google.com/android/cli/latest/darwin_arm64/install.sh | bash # macOS Intel curl -fsSL https://dl.google.com/android/cli/latest/darwin_x86_64/install.sh | bash # Linux x86_64 curl -fsSL https://dl.google.com/android/cli/latest/linux_x86_64/install.sh | bash 安装后先做最小验证：\ncommand -v android android --version android info 如果希望 Agent 能识别 Android CLI 的工作方式，再执行：\nandroid init android init 会安装 android-cli skill，帮助支持 skills 的 Agent 理解 Android CLI 的命令边界。\n2. 配置 SDK 路径 一台机器上可能有多个 Android SDK。临时切换可以用 --sdk：\nandroid --sdk=/Users/me/Library/Android/sdk info android --sdk=/opt/android-sdk sdk list --all 长期固定可以写入 ~/.androidrc：\n--sdk=/Users/me/Library/Android/sdk 这比在多个脚本里到处改 ANDROID_HOME 更适合 Agent 执行，因为命令入口更明确。\n3. 安装检查清单 第一次接入 Android CLI，建议按下面的顺序检查：\n检查项 命令 期望结果 CLI 是否在 PATH 中 command -v android 能输出可执行文件路径 CLI 版本 android --version 能输出版本号 SDK 路径 android info 能看到 sdk 字段 SDK 包可见 android sdk list --all 能列出本地和可安装包 模拟器可见 android emulator list 能列出 AVD，或者明确为空 Agent skill 初始化 android init 能完成初始化 如果这些命令里任何一步失败，不建议马上让 Agent 改业务代码。先把环境问题解决，否则后续错误很容易被误判成代码问题。\n基础使用 1. SDK 管理 常用命令如下：\nandroid sdk list --all android sdk install platforms/android-36 build-tools/36.0.0 android sdk update android sdk remove build-tools/35.0.0 本地开发可以用 android sdk update 保持工具链新鲜；普通 CI 不建议这么做。CI 更应该固定 Android SDK、Build Tools、AGP、Gradle Wrapper、JDK 版本，否则构建结果会随工具链变化而漂移。\n更推荐在项目里显式记录依赖工具链：\ndocs/android-toolchain.md gradle/wrapper/gradle-wrapper.properties settings.gradle.kts build.gradle.kts .github/workflows/android.yml Agent 接手任务时，先读这些文件，再决定要不要安装额外 SDK。\n2. 创建项目 查看模板：\nandroid create --list --name=Probe 创建最小工程：\nandroid create empty-activity \\ --name=\"CliProbe\" \\ --output=./cli_probe Android CLI 仍在快速迭代，不同版本的模板可能有细节差异。实际使用前建议先执行：\nandroid create -h 本机验证时默认模板是 empty-activity，标签包含 compose、activity、agp-9。它适合让 Agent 快速创建一个最小 Compose 工程，用来复现 API、UI 或构建问题。\n3. 理解现有工程 在已有项目中，推荐先执行：\nandroid info android describe --project_dir=. ./gradlew tasks android describe 会分析工程结构，并输出构建目标和产物路径等元信息。对 Agent 来说，这比猜 app/build/outputs/... 靠谱。\n如果项目很大，可以让 Agent 先回答三个问题：\n哪些 module 会产出 APK 或 AAB？ 当前任务最可能影响哪个 module？ 修改后应该运行哪个 Gradle task 验证？ 这一步能显著减少“全仓库乱搜”和“构建了错误 module”的情况。\n4. 模拟器管理 查看已有 AVD：\nandroid emulator list 查看可创建的设备 profile：\nandroid emulator create --list-profiles 启动和停止模拟器：\nandroid emulator start Pixel_6_API_35 android emulator start --cold Pixel_6_API_35 android emulator stop Pixel_6_API_35 android emulator start 会等到模拟器完全启动并可用后再返回，这对自动化脚本很关键。传统脚本经常需要手写 adb wait-for-device 和额外 sleep，Android CLI 在这里提供了更清晰的同步点。\n5. 构建和部署 android run 只负责部署，不负责构建。完整链路通常是：\n./gradlew :app:assembleDebug android run \\ --apks=app/build/outputs/apk/debug/app-debug.apk \\ --device=emulator-5554 如果一个产物包含多个 APK，可以用逗号传入：\nandroid run \\ --apks=base.apk,config.arm64_v8a.apk,config.xxhdpi.apk \\ --device=emulator-5554 多设备连接时必须指定 --device。不要让 Agent 自己猜目标设备。\n高频场景 1. 从零创建一个复现工程 适合验证某个 API、Compose 组件、构建插件或平台行为：\nandroid create empty-activity --name=\"ApiProbe\" --output=./api_probe cd api_probe android info ./gradlew :app:assembleDebug android emulator start Pixel_6_API_35 android run --apks=app/build/outputs/apk/debug/app-debug.apk 这个流程的优势是干净。不要在大项目里直接验证所有猜想，先用最小工程排除工具链和 API 理解问题。\n2. 接手一个陌生 Android 项目 推荐让 Agent 先按这个顺序工作：\nandroid info android describe --project_dir=. ./gradlew projects ./gradlew tasks 然后再让它阅读：\nsettings.gradle 或 settings.gradle.kts 根目录 build.gradle 或 build.gradle.kts 目标 module 的 build.gradle AndroidManifest.xml 入口 Activity 或 Compose navigation 入口 这比直接让 Agent 全局搜索“MainActivity”更可靠。大型项目里入口可能不止一个，构建产物也可能不在默认路径。\n3. UI 改动后的验证 修改 UI 后，不要只看构建是否通过。推荐最小验证闭环：\n./gradlew :app:assembleDebug android run --apks=app/build/outputs/apk/debug/app-debug.apk --device=emulator-5554 android layout --pretty --output=build/ai/layout.json android screen capture --annotate --output=build/ai/screen.png layout 适合判断结构，截图适合判断视觉。比如：\n文案是否出现在 UI 树里：看 layout.json。 按钮是否可点击：看 interactions 是否包含 clickable。 输入框是否聚焦：看 state 是否包含 focused。 颜色、遮挡、图片资源是否正确：看截图。 如果第一次 layout 输出太大，后续操作后可以用 diff：\nandroid layout --diff --pretty 这样能让 Agent 只关注变化部分，减少上下文噪音。\n4. 截图标注和坐标定位 当 UI 树找不到目标元素，或者页面是 WebView、动画、图片内容时，使用标注截图：\nandroid screen capture --annotate --output=build/ai/screen.png 假设截图中目标按钮标号是 #5，可以转换成真实坐标：\nandroid screen resolve \\ --screenshot=build/ai/screen.png \\ --string=\"input tap #5\" 继续执行点击：\nadb shell $(android screen resolve \\ --screenshot=build/ai/screen.png \\ --string=\"input tap #5\") 这比让模型凭截图估算坐标更稳，也更容易复盘。\n5. 用官方文档给 Agent 做 grounding AI 写 Android 代码的主要风险之一，是用旧知识解决新问题。android docs 把 Android Knowledge Base 接进终端，适合在生成代码前先确认最新推荐写法。\nandroid docs search \"Compose screenshot testing\" android docs fetch kb://android/studio/preview/compose-screenshot-testing 推荐在这些场景中强制先查文档：\nAndroid 新版本行为变化。 AGP、Gradle、Kotlin 插件升级。 Compose、CameraX、Navigation、Media、Permissions 等 Jetpack API。 权限、后台限制、前台服务、通知、存储等平台策略。 官方明确有迁移指南的任务。 进阶使用 1. 建立 Agent 工作协议 可以把 Android Agent 工作流固定成七步：\n1. android info：确认 SDK 和 CLI 版本 2. android describe：理解工程结构和产物路径 3. android docs search/fetch：查询相关官方实践 4. 修改代码：只改必要文件 5. ./gradlew assembleDebug 或相关 test task 6. android run + android layout/screen：部署并观察结果 7. 输出变更文件、验证命令、关键截图或 JSON 证据 这套协议的价值是减少“模型猜测”。每一步都有命令证据，失败也能定位在环境、构建、部署、UI 状态或代码实现。\n更严格一点，可以要求 Agent 每次交付时给出四类结果：\n结果 说明 变更文件 改了哪些 Kotlin、Java、XML、Gradle 或资源文件 验证命令 实际运行了哪些命令 关键证据 layout.json、截图、Gradle 输出、日志片段 残余风险 没跑的测试、未覆盖设备、仍需人工确认的视觉细节 2. 观察优先，而不是改完再猜 Agent 调 UI 问题时，建议按“结构优先、视觉补充”的顺序：\nandroid layout -\u003e 如果能看到目标元素，用 text/resourceId/contentDesc/bounds 判断 android layout --diff -\u003e 如果刚做过操作，用 diff 关注变化 android screen capture --annotate -\u003e 如果 UI 树不够，转成截图标注 android screen resolve + adb shell input -\u003e 需要交互时再把标号转成坐标 不要一上来就让 Agent 用 adb shell input tap 500 1200。这种坐标在不同分辨率、字体大小、系统导航模式下都容易失效。\n3. 用 Journeys 描述核心用户路径 Journeys 是面向 Agent 的自然语言测试说明。它不是传统 Espresso 脚本，而是把用户路径写成 XML，让 Agent 按步骤操作并验证。\n",
-  "wordCount" : "1361",
-  "inLanguage": "en",
+  "wordCount" : "1362",
+  "inLanguage": "zh-cn",
   "datePublished": "2026-06-30T10:58:09+08:00",
   "dateModified": "2026-06-30T10:58:09+08:00",
   "author":[{
@@ -362,7 +251,7 @@ Android CLI 不是要替代所有 Android 工具。更准确地说，它是 Agen
     <h1 class="post-title entry-hint-parent">
       把 Android 交给 Agent：Google Android CLI 工程化实战指南
     </h1>
-    <div class="post-meta"><span title='2026-06-30 10:58:09 +0800 CST'>June 30, 2026</span>&nbsp;·&nbsp;7 min&nbsp;·&nbsp;1361 words&nbsp;·&nbsp;夏天的小西瓜
+    <div class="post-meta"><span title='2026-06-30 10:58:09 +0800 CST'>June 30, 2026</span>&nbsp;·&nbsp;7 min&nbsp;·&nbsp;1362 words&nbsp;·&nbsp;夏天的小西瓜
 
 </div>
   </header> <aside id="toc-container" class="toc-container wide">
@@ -1050,7 +939,7 @@ Android CLI 不是要替代所有 Android 工具。更准确地说，它是 Agen
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">android run --apks<span class="o">=</span>app-debug.apk --device<span class="o">=</span>emulator-5554
 </span></span><span class="line"><span class="cl">android layout --device<span class="o">=</span>emulator-5554 --pretty
 </span></span></code></pre></div><h3 id="5-不要把自动更新放进普通-ci">5. 不要把自动更新放进普通 CI<a hidden class="anchor" aria-hidden="true" href="#5-不要把自动更新放进普通-ci">#</a></h3>
-<p><code>android update</code> 适合本地追新。普通 CI 要固定版本；只有专门验证工具链兼容性的流水线才适合定期更新。</p>
+<p><code>android sdk update</code> 适合本地追新。普通 CI 要固定版本；只有专门验证工具链兼容性的流水线才适合定期更新。</p>
 <h3 id="6-studio-子命令不等于无头-ci-能力">6. Studio 子命令不等于无头 CI 能力<a hidden class="anchor" aria-hidden="true" href="#6-studio-子命令不等于无头-ci-能力">#</a></h3>
 <p><code>android studio</code> 相关命令依赖正在运行的 Android Studio 和 IDE 索引。它适合本地 Agent 辅助开发，不要默认放进无头 CI。</p>
 <h3 id="7-windows-能力要单独校验">7. Windows 能力要单独校验<a hidden class="anchor" aria-hidden="true" href="#7-windows-能力要单独校验">#</a></h3>
@@ -1080,12 +969,12 @@ Android CLI 不是要替代所有 Android 工具。更准确地说，它是 Agen
     </ul>
 <nav class="paginav">
   <a class="prev" href="/posts/tools/iterm2_on_mac/">
-    <span class="title">« Prev</span>
+    <span class="title">« </span>
     <br>
     <span>Mac环境下iTerm2使用指南</span>
   </a>
   <a class="next" href="/posts/sdd/openspec_sdd_guide/">
-    <span class="title">Next »</span>
+    <span class="title"> »</span>
     <br>
     <span>OpenSpec SDD 开发套件使用指南</span>
   </a>

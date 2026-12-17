@@ -1,56 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" dir="auto">
+<html lang="zh-cn" dir="auto">
 
 <head><meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <meta name="robots" content="index, follow">
 <title>Redis 基础用法 | 缥缈夏鸢</title>
-<meta name="keywords" content="Redis">
-<meta name="description" content="概述
-Redis 是常见的内存数据库，通常用来做缓存、计数、排行榜、分布式锁等高频读写场景。
-这篇文章聚焦最基础也最常用的内容，包括连接 Redis、常见数据类型、基本读写操作、过期时间，以及实战里常见的使用坑点。
-连接 Redis
-最常见的方式是使用命令行客户端：
-redis-cli
-如果要连接指定主机和端口：
-redis-cli -h 127.0.0.1 -p 6379
-如果服务设置了密码：
-redis-cli -h 127.0.0.1 -p 6379 -a your_password
-连接成功后，可以先做一个简单检查：
-PING
-返回 PONG 说明 Redis 服务可用。
-基本概念
-Redis 的数据以 key -&gt; value 的形式存储。和关系型数据库不同，它没有表结构，重点是根据业务场景选择合适的数据类型。
-开发里最常见的几类数据：
-
-String：最常用，适合缓存字符串、数字、JSON
-Hash：适合存对象结构
-List：适合消息队列、按顺序保存数据
-Set：适合去重
-ZSet：适合排行榜
-
-String 常用操作
-String 是 Redis 使用最频繁的数据类型。
-1. 写入和读取
-SET user:1001:name &#34;alice&#34;
-GET user:1001:name
-2. 覆盖写入
-SET user:1001:name &#34;bob&#34;
-SET 会直接覆盖旧值，这一点要特别注意。
-3. 数字自增
-SET page:view 100
-INCR page:view
-INCRBY page:view 10
-这类操作适合做访问量、点赞数、库存计数等场景。
-4. 删除 key
-DEL user:1001:name
-Hash 常用操作
-Hash 适合存一组相关字段，比如用户信息。">
+<meta name="keywords" content="Redis, 缓存, 数据结构">
+<meta name="description" content="Redis 基础用法：常见数据类型、读写命令、过期时间、key 设计与常见坑点。">
 <meta name="author" content="夏天的小西瓜">
 <link rel="canonical" href="/posts/database/redis_basic/">
-<meta name="google-site-verification" content="XYZabc">
-<meta name="msvalidate.01" content="XYZabc">
 <link crossorigin="anonymous" href="/assets/css/stylesheet.44278f16c6e7e77192a15a0565fb5b0f220c56128442fcfa6937b4d84456ecf0.css" integrity="sha256-RCePFsbn53GSoVoFZftbDyIMVhKEQvz6aTe02ERW7PA=" rel="preload stylesheet" as="style">
 <link rel="icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -59,7 +18,7 @@ Hash 适合存一组相关字段，比如用户信息。">
 <link rel="mask-icon" href="/safari-pinned-tab.svg">
 <meta name="theme-color" content="#2e2e33">
 <meta name="msapplication-TileColor" content="#2e2e33">
-<link rel="alternate" hreflang="en" href="/posts/database/redis_basic/">
+<link rel="alternate" hreflang="zh-cn" href="/posts/database/redis_basic/">
 <noscript>
     <style>
         #theme-toggle,
@@ -96,11 +55,11 @@ Hash 适合存一组相关字段，比如用户信息。">
         }
 
     </style>
-</noscript><script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+</noscript><script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
 <script>
 
 const config = {
-    startOnLoad: true,
+    startOnLoad: false,
     theme: "base",
     themeVariables: {
         primaryColor: "#f8fafc",
@@ -126,76 +85,27 @@ const config = {
     }
 };
 mermaid.initialize(config);
-
-
-window.onload = () => {
-    window.mermaid.init(undefined, document.querySelectorAll('.language-mermaid'));
-}
+document.addEventListener('DOMContentLoaded', () => {
+    if (window.mermaid) {
+        window.mermaid.run({ querySelector: '.mermaid' });
+    }
+});
 </script>
 <meta property="og:url" content="/posts/database/redis_basic/">
   <meta property="og:site_name" content="缥缈夏鸢">
   <meta property="og:title" content="Redis 基础用法">
-  <meta property="og:description" content="概述 Redis 是常见的内存数据库，通常用来做缓存、计数、排行榜、分布式锁等高频读写场景。
-这篇文章聚焦最基础也最常用的内容，包括连接 Redis、常见数据类型、基本读写操作、过期时间，以及实战里常见的使用坑点。
-连接 Redis 最常见的方式是使用命令行客户端：
-redis-cli 如果要连接指定主机和端口：
-redis-cli -h 127.0.0.1 -p 6379 如果服务设置了密码：
-redis-cli -h 127.0.0.1 -p 6379 -a your_password 连接成功后，可以先做一个简单检查：
-PING 返回 PONG 说明 Redis 服务可用。
-基本概念 Redis 的数据以 key -&gt; value 的形式存储。和关系型数据库不同，它没有表结构，重点是根据业务场景选择合适的数据类型。
-开发里最常见的几类数据：
-String：最常用，适合缓存字符串、数字、JSON Hash：适合存对象结构 List：适合消息队列、按顺序保存数据 Set：适合去重 ZSet：适合排行榜 String 常用操作 String 是 Redis 使用最频繁的数据类型。
-1. 写入和读取 SET user:1001:name &#34;alice&#34; GET user:1001:name 2. 覆盖写入 SET user:1001:name &#34;bob&#34; SET 会直接覆盖旧值，这一点要特别注意。
-3. 数字自增 SET page:view 100 INCR page:view INCRBY page:view 10 这类操作适合做访问量、点赞数、库存计数等场景。
-4. 删除 key DEL user:1001:name Hash 常用操作 Hash 适合存一组相关字段，比如用户信息。">
-  <meta property="og:locale" content="en-us">
+  <meta property="og:description" content="Redis 基础用法：常见数据类型、读写命令、过期时间、key 设计与常见坑点。">
+  <meta property="og:locale" content="zh-cn">
   <meta property="og:type" content="article">
     <meta property="article:section" content="posts">
     <meta property="article:published_time" content="2026-04-10T17:29:36+08:00">
     <meta property="article:modified_time" content="2026-04-10T17:29:36+08:00">
     <meta property="article:tag" content="Redis">
+    <meta property="article:tag" content="缓存">
+    <meta property="article:tag" content="数据结构">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Redis 基础用法">
-<meta name="twitter:description" content="概述
-Redis 是常见的内存数据库，通常用来做缓存、计数、排行榜、分布式锁等高频读写场景。
-这篇文章聚焦最基础也最常用的内容，包括连接 Redis、常见数据类型、基本读写操作、过期时间，以及实战里常见的使用坑点。
-连接 Redis
-最常见的方式是使用命令行客户端：
-redis-cli
-如果要连接指定主机和端口：
-redis-cli -h 127.0.0.1 -p 6379
-如果服务设置了密码：
-redis-cli -h 127.0.0.1 -p 6379 -a your_password
-连接成功后，可以先做一个简单检查：
-PING
-返回 PONG 说明 Redis 服务可用。
-基本概念
-Redis 的数据以 key -&gt; value 的形式存储。和关系型数据库不同，它没有表结构，重点是根据业务场景选择合适的数据类型。
-开发里最常见的几类数据：
-
-String：最常用，适合缓存字符串、数字、JSON
-Hash：适合存对象结构
-List：适合消息队列、按顺序保存数据
-Set：适合去重
-ZSet：适合排行榜
-
-String 常用操作
-String 是 Redis 使用最频繁的数据类型。
-1. 写入和读取
-SET user:1001:name &#34;alice&#34;
-GET user:1001:name
-2. 覆盖写入
-SET user:1001:name &#34;bob&#34;
-SET 会直接覆盖旧值，这一点要特别注意。
-3. 数字自增
-SET page:view 100
-INCR page:view
-INCRBY page:view 10
-这类操作适合做访问量、点赞数、库存计数等场景。
-4. 删除 key
-DEL user:1001:name
-Hash 常用操作
-Hash 适合存一组相关字段，比如用户信息。">
+<meta name="twitter:description" content="Redis 基础用法：常见数据类型、读写命令、过期时间、key 设计与常见坑点。">
 
 
 <script type="application/ld+json">
@@ -224,13 +134,13 @@ Hash 适合存一组相关字段，比如用户信息。">
   "@type": "BlogPosting",
   "headline": "Redis 基础用法",
   "name": "Redis 基础用法",
-  "description": "概述 Redis 是常见的内存数据库，通常用来做缓存、计数、排行榜、分布式锁等高频读写场景。\n这篇文章聚焦最基础也最常用的内容，包括连接 Redis、常见数据类型、基本读写操作、过期时间，以及实战里常见的使用坑点。\n连接 Redis 最常见的方式是使用命令行客户端：\nredis-cli 如果要连接指定主机和端口：\nredis-cli -h 127.0.0.1 -p 6379 如果服务设置了密码：\nredis-cli -h 127.0.0.1 -p 6379 -a your_password 连接成功后，可以先做一个简单检查：\nPING 返回 PONG 说明 Redis 服务可用。\n基本概念 Redis 的数据以 key -\u0026gt; value 的形式存储。和关系型数据库不同，它没有表结构，重点是根据业务场景选择合适的数据类型。\n开发里最常见的几类数据：\nString：最常用，适合缓存字符串、数字、JSON Hash：适合存对象结构 List：适合消息队列、按顺序保存数据 Set：适合去重 ZSet：适合排行榜 String 常用操作 String 是 Redis 使用最频繁的数据类型。\n1. 写入和读取 SET user:1001:name \u0026#34;alice\u0026#34; GET user:1001:name 2. 覆盖写入 SET user:1001:name \u0026#34;bob\u0026#34; SET 会直接覆盖旧值，这一点要特别注意。\n3. 数字自增 SET page:view 100 INCR page:view INCRBY page:view 10 这类操作适合做访问量、点赞数、库存计数等场景。\n4. 删除 key DEL user:1001:name Hash 常用操作 Hash 适合存一组相关字段，比如用户信息。\n",
+  "description": "Redis 基础用法：常见数据类型、读写命令、过期时间、key 设计与常见坑点。",
   "keywords": [
-    "Redis"
+    "Redis", "缓存", "数据结构"
   ],
   "articleBody": "概述 Redis 是常见的内存数据库，通常用来做缓存、计数、排行榜、分布式锁等高频读写场景。\n这篇文章聚焦最基础也最常用的内容，包括连接 Redis、常见数据类型、基本读写操作、过期时间，以及实战里常见的使用坑点。\n连接 Redis 最常见的方式是使用命令行客户端：\nredis-cli 如果要连接指定主机和端口：\nredis-cli -h 127.0.0.1 -p 6379 如果服务设置了密码：\nredis-cli -h 127.0.0.1 -p 6379 -a your_password 连接成功后，可以先做一个简单检查：\nPING 返回 PONG 说明 Redis 服务可用。\n基本概念 Redis 的数据以 key -\u003e value 的形式存储。和关系型数据库不同，它没有表结构，重点是根据业务场景选择合适的数据类型。\n开发里最常见的几类数据：\nString：最常用，适合缓存字符串、数字、JSON Hash：适合存对象结构 List：适合消息队列、按顺序保存数据 Set：适合去重 ZSet：适合排行榜 String 常用操作 String 是 Redis 使用最频繁的数据类型。\n1. 写入和读取 SET user:1001:name \"alice\" GET user:1001:name 2. 覆盖写入 SET user:1001:name \"bob\" SET 会直接覆盖旧值，这一点要特别注意。\n3. 数字自增 SET page:view 100 INCR page:view INCRBY page:view 10 这类操作适合做访问量、点赞数、库存计数等场景。\n4. 删除 key DEL user:1001:name Hash 常用操作 Hash 适合存一组相关字段，比如用户信息。\n1. 写入字段 HSET user:1001 name \"alice\" age 18 city \"Shanghai\" 2. 读取字段 HGET user:1001 name HGETALL user:1001 3. 更新字段 HSET user:1001 age 20 4. 删除字段 HDEL user:1001 city List 常用操作 List 适合按顺序保存一批数据。\n1. 左右插入 LPUSH tasks \"task1\" RPUSH tasks \"task2\" 2. 查看列表内容 LRANGE tasks 0 -1 3. 弹出元素 LPOP tasks RPOP tasks 如果只是做最简单的队列，LPUSH + RPOP 或 RPUSH + LPOP 就够用了。\nSet 与 ZSet 常用操作 1. Set 去重 SADD tags \"mysql\" \"redis\" \"mysql\" SMEMBERS tags Set 会自动去重，适合标签、用户 ID 集合、黑名单等场景。\n2. ZSet 排行榜 ZADD rank 100 user1 88 user2 95 user3 ZRANGE rank 0 -1 WITHSCORES ZREVRANGE rank 0 2 WITHSCORES ZSet 会按分数排序，适合排行榜、权重队列等场景。\n过期时间 Redis 很多场景都和“临时数据”有关，所以过期时间非常重要。\n1. 设置过期时间 SET login:code \"123456\" EXPIRE login:code 60 也可以一次写入并设置过期时间：\nSET session:token \"abc123\" EX 3600 2. 查看剩余过期时间 TTL session:token 3. 取消过期时间 PERSIST session:token 如果缓存、验证码、登录态没有设置过期时间，通常会留下很多无用数据。\nkey 与 value 的常见设计方式 实战里，Redis 通常不是随便起一个 key、再随便塞一个 value，而是把“业务含义”和“数据形态”一起设计好。\n1. key 要能直接定位目标数据 常见写法是把业务类型、唯一标识、数据含义拼进 key 里：\nuser:1001 user:1001:profile order:5001:status rank:daily 这样代码拿到用户 id、订单 id、榜单类型后，就能直接拼出 key，而不是再做复杂查询。\n2. value 可以是整个对象 详情缓存最常见的做法是直接存对象 JSON：\nuser:1001 -\u003e {\"id\":1001,\"name\":\"alice\",\"age\":18} 3. value 也可以只是部分结果 如果接口只需要少数字段，通常只缓存这部分数据：\nuser:1001:card -\u003e {\"name\":\"alice\",\"avatar\":\"a.png\"} 4. 简单状态适合存简单值 很多场景只需要一个状态值或计数值：\norder:5001:status -\u003e PAID article:2001:view_count -\u003e 9821 5. 集合关系优先用 Redis 原生结构 如果业务本身就是排行榜、标签集合、最近浏览记录，通常直接用 Redis 的数据类型表达：\nrank:daily -\u003e ZSet user:1001:tags -\u003e Set user:1001:recent_views -\u003e List 简单说，key 负责“怎么找到数据”，value 负责“数据用什么形式存”。设计得越清楚，后续维护越轻松。\n常用管理操作 查看当前库里的 key：\nKEYS * 生产环境里更推荐渐进式扫描：\nSCAN 0 切换数据库：\nSELECT 1 查看 key 是否存在：\nEXISTS user:1001 查看 key 的类型：\nTYPE user:1001 原子性与实战理解 Redis 单条命令通常具备原子性，这也是它很适合做计数器和简单状态控制的原因。\n例如下面的自增操作：\nINCR order:id 即使并发请求很多，这条命令本身也不会被拆开执行。\n但要注意，多个命令拼起来不一定天然安全。例如先 GET，再在代码里计算，最后再 SET，中间就可能被别的请求改掉。\n如果业务依赖“多步操作必须一起成功”，要考虑事务、Lua 脚本，或者重新设计数据更新方式。\n常见坑点 1. 直接把 Redis 当 MySQL 用 Redis 适合高频读写、短数据路径、简单结构，不适合直接替代关系型数据库做复杂查询和强事务场景。\n2. 忘记设置过期时间 例如验证码、登录态、临时缓存如果没有过期时间，数据会一直堆积。\nSET sms:code \"123456\" EX 300 3. KEYS * 用在生产环境 KEYS * 很方便，但数据量大时会明显影响 Redis。排查线上问题时，优先用 SCAN。\n4. 一个 key 存太大的 value 例如把很大的 JSON、很长的列表直接塞进一个 key，会增加网络传输和内存压力，也会让排查问题更麻烦。\n5. 误以为 Redis 天生不会丢数据 Redis 默认以内存为主，持久化策略、主从复制和部署方式都会影响数据可靠性。缓存类数据问题不大，但核心业务数据不能只靠“放进 Redis 就安全”这种假设。\n6. 不区分 key 命名 如果 key 命名很乱，后期维护会很痛苦。实际开发里最好统一前缀，例如：\nuser:1:name user:1:profile order:1001:status 小结 Redis 入门阶段，重点是先掌握常见数据类型和最基础的读写命令，再理解过期时间、原子性和 key 设计。真正容易出问题的地方通常不是命令不会写，而是数据类型选错、忘记设置过期时间、把大对象塞进单个 key，或者在线上滥用 KEYS *。\n",
   "wordCount" : "368",
-  "inLanguage": "en",
+  "inLanguage": "zh-cn",
   "datePublished": "2026-04-10T17:29:36+08:00",
   "dateModified": "2026-04-10T17:29:36+08:00",
   "author":[{
@@ -661,15 +571,17 @@ Hash 适合存一组相关字段，比如用户信息。">
   <footer class="post-footer">
     <ul class="post-tags">
       <li><a href="/tags/redis/">Redis</a></li>
+      <li><a href="/tags/%E7%BC%93%E5%AD%98/">缓存</a></li>
+      <li><a href="/tags/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/">数据结构</a></li>
     </ul>
 <nav class="paginav">
   <a class="prev" href="/posts/python/python_intro/">
-    <span class="title">« Prev</span>
+    <span class="title">« </span>
     <br>
     <span>Python常用基础回顾</span>
   </a>
   <a class="next" href="/posts/database/mysql_basic/">
-    <span class="title">Next »</span>
+    <span class="title"> »</span>
     <br>
     <span>MySQL 基础用法</span>
   </a>

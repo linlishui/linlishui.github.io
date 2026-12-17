@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>HTTP on 缥缈夏鸢</title>
+    <link>/tags/http/</link>
+    <description>Recent content in HTTP on 缥缈夏鸢</description>
+    <generator>Hugo -- 0.138.0</generator>
+    <language>zh-cn</language>
+    <lastBuildDate>Tue, 13 Jan 2026 11:22:04 +0800</lastBuildDate>
+    <atom:link href="/tags/http/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>curl入门</title>
+      <link>/posts/tools/curl/</link>
+      <pubDate>Tue, 13 Jan 2026 11:22:04 +0800</pubDate>
+      <guid>/posts/tools/curl/</guid>
+      <description>curl 入门：常用选项、HTTP 请求示例、表单与 JSON 提交、文件上传下载、代理与超时设置。</description>
+    </item>
+  </channel>
+</rss>

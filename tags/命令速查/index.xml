@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>命令速查 on 缥缈夏鸢</title>
+    <link>/tags/%E5%91%BD%E4%BB%A4%E9%80%9F%E6%9F%A5/</link>
+    <description>Recent content in 命令速查 on 缥缈夏鸢</description>
+    <generator>Hugo -- 0.138.0</generator>
+    <language>zh-cn</language>
+    <lastBuildDate>Fri, 15 Nov 2024 14:30:04 +0800</lastBuildDate>
+    <atom:link href="/tags/%E5%91%BD%E4%BB%A4%E9%80%9F%E6%9F%A5/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Git入门介绍</title>
+      <link>/posts/tools/git/</link>
+      <pubDate>Fri, 15 Nov 2024 14:30:04 +0800</pubDate>
+      <guid>/posts/tools/git/</guid>
+      <description>Git 入门介绍：常用操作、暂存区域、diff、stash、历史查看、分支标签与 .gitignore 过滤规则。</description>
+    </item>
+  </channel>
+</rss>

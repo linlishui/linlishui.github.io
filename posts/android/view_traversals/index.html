@@ -1,59 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" dir="auto">
+<html lang="zh-cn" dir="auto">
 
 <head><meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <meta name="robots" content="index, follow">
 <title>Android View工作流程 | 缥缈夏鸢</title>
-<meta name="keywords" content="View事件体系">
-<meta name="description" content="概述
-在Android的知识体系中，View扮演着很重要的角色，简单来理解，View是Android里Window的表现形式。
-ViewRootImpl在整个View体系中起着中流砥柱的作用，它是控件树正常运作的动力所在，主要功能有：
-
-连接WindowManager和DecorView的纽带；
-向DecorView分发输入事件；
-完成View的绘制(measure，layout，draw)；
-负责与WMS交互通信，调整窗口大小及布局。
-
-View工作流程
-1. ViewRootImpl.setView
-在WindowManagerGlobal.addView方法中，会创建ViewRootImpl对象，并通过setView方法将DecorView对象和WindowManager.LayoutParams等参数传入。View流程相关的代码如下：
-public void setView(View view, WindowManager.LayoutParams attrs, View panelParentView) {
-    ...
-    mView = view;
-    mWindowAttributes.copyFrom(attrs);
-    ...
-    mAdded = true;
-    requestLayout();
-    ...
-}
-通过内部的requestLayout()方法开启View的工作流程。
-2. ViewRootImpl.requestLayout
-@Override
-public void requestLayout() {
-    if (!mHandlingLayoutInLayoutRequest) {
-        // 检查线程对象，调用方若不在当前ViewRootImpl线程将会出错
-        checkThread();
-        mLayoutRequested = true;
-        // 计划执行遍历任务
-        scheduleTraversals();
-    }
-}
-
-
-void checkThread() {
-    if (mThread != Thread.currentThread()) {
-        throw new CalledFromWrongThreadException(
-            &#34;Only the original thread that created a view hierarchy&#34; &#43;
-            &#34;can touch its views.&#34;);
-    }
-}
-这里需要说明的是，View的工作流程是在创建ViewRootImpl的线程中运行的，而ViewRootImpl是在主线程被创建的！">
+<meta name="keywords" content="View事件体系, ViewRootImpl, 绘制流程">
+<meta name="description" content="沿着 ViewRootImpl 梳理 Android View 的 measure、layout、draw 工作流程。">
 <meta name="author" content="夏天的小西瓜">
 <link rel="canonical" href="/posts/android/view_traversals/">
-<meta name="google-site-verification" content="XYZabc">
-<meta name="msvalidate.01" content="XYZabc">
 <link crossorigin="anonymous" href="/assets/css/stylesheet.44278f16c6e7e77192a15a0565fb5b0f220c56128442fcfa6937b4d84456ecf0.css" integrity="sha256-RCePFsbn53GSoVoFZftbDyIMVhKEQvz6aTe02ERW7PA=" rel="preload stylesheet" as="style">
 <link rel="icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -62,7 +18,7 @@ void checkThread() {
 <link rel="mask-icon" href="/safari-pinned-tab.svg">
 <meta name="theme-color" content="#2e2e33">
 <meta name="msapplication-TileColor" content="#2e2e33">
-<link rel="alternate" hreflang="en" href="/posts/android/view_traversals/">
+<link rel="alternate" hreflang="zh-cn" href="/posts/android/view_traversals/">
 <noscript>
     <style>
         #theme-toggle,
@@ -99,11 +55,11 @@ void checkThread() {
         }
 
     </style>
-</noscript><script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+</noscript><script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
 <script>
 
 const config = {
-    startOnLoad: true,
+    startOnLoad: false,
     theme: "base",
     themeVariables: {
         primaryColor: "#f8fafc",
@@ -129,71 +85,27 @@ const config = {
     }
 };
 mermaid.initialize(config);
-
-
-window.onload = () => {
-    window.mermaid.init(undefined, document.querySelectorAll('.language-mermaid'));
-}
+document.addEventListener('DOMContentLoaded', () => {
+    if (window.mermaid) {
+        window.mermaid.run({ querySelector: '.mermaid' });
+    }
+});
 </script>
 <meta property="og:url" content="/posts/android/view_traversals/">
   <meta property="og:site_name" content="缥缈夏鸢">
   <meta property="og:title" content="Android View工作流程">
-  <meta property="og:description" content="概述 在Android的知识体系中，View扮演着很重要的角色，简单来理解，View是Android里Window的表现形式。
-ViewRootImpl在整个View体系中起着中流砥柱的作用，它是控件树正常运作的动力所在，主要功能有：
-连接WindowManager和DecorView的纽带； 向DecorView分发输入事件； 完成View的绘制(measure，layout，draw)； 负责与WMS交互通信，调整窗口大小及布局。 View工作流程 1. ViewRootImpl.setView 在WindowManagerGlobal.addView方法中，会创建ViewRootImpl对象，并通过setView方法将DecorView对象和WindowManager.LayoutParams等参数传入。View流程相关的代码如下：
-public void setView(View view, WindowManager.LayoutParams attrs, View panelParentView) { ... mView = view; mWindowAttributes.copyFrom(attrs); ... mAdded = true; requestLayout(); ... } 通过内部的requestLayout()方法开启View的工作流程。
-2. ViewRootImpl.requestLayout @Override public void requestLayout() { if (!mHandlingLayoutInLayoutRequest) { // 检查线程对象，调用方若不在当前ViewRootImpl线程将会出错 checkThread(); mLayoutRequested = true; // 计划执行遍历任务 scheduleTraversals(); } } void checkThread() { if (mThread != Thread.currentThread()) { throw new CalledFromWrongThreadException( &#34;Only the original thread that created a view hierarchy&#34; &#43; &#34;can touch its views.&#34;); } } 这里需要说明的是，View的工作流程是在创建ViewRootImpl的线程中运行的，而ViewRootImpl是在主线程被创建的！">
-  <meta property="og:locale" content="en-us">
+  <meta property="og:description" content="沿着 ViewRootImpl 梳理 Android View 的 measure、layout、draw 工作流程。">
+  <meta property="og:locale" content="zh-cn">
   <meta property="og:type" content="article">
     <meta property="article:section" content="posts">
     <meta property="article:published_time" content="2025-05-14T13:10:56+08:00">
     <meta property="article:modified_time" content="2025-05-14T13:10:56+08:00">
     <meta property="article:tag" content="View事件体系">
+    <meta property="article:tag" content="ViewRootImpl">
+    <meta property="article:tag" content="绘制流程">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Android View工作流程">
-<meta name="twitter:description" content="概述
-在Android的知识体系中，View扮演着很重要的角色，简单来理解，View是Android里Window的表现形式。
-ViewRootImpl在整个View体系中起着中流砥柱的作用，它是控件树正常运作的动力所在，主要功能有：
-
-连接WindowManager和DecorView的纽带；
-向DecorView分发输入事件；
-完成View的绘制(measure，layout，draw)；
-负责与WMS交互通信，调整窗口大小及布局。
-
-View工作流程
-1. ViewRootImpl.setView
-在WindowManagerGlobal.addView方法中，会创建ViewRootImpl对象，并通过setView方法将DecorView对象和WindowManager.LayoutParams等参数传入。View流程相关的代码如下：
-public void setView(View view, WindowManager.LayoutParams attrs, View panelParentView) {
-    ...
-    mView = view;
-    mWindowAttributes.copyFrom(attrs);
-    ...
-    mAdded = true;
-    requestLayout();
-    ...
-}
-通过内部的requestLayout()方法开启View的工作流程。
-2. ViewRootImpl.requestLayout
-@Override
-public void requestLayout() {
-    if (!mHandlingLayoutInLayoutRequest) {
-        // 检查线程对象，调用方若不在当前ViewRootImpl线程将会出错
-        checkThread();
-        mLayoutRequested = true;
-        // 计划执行遍历任务
-        scheduleTraversals();
-    }
-}
-
-
-void checkThread() {
-    if (mThread != Thread.currentThread()) {
-        throw new CalledFromWrongThreadException(
-            &#34;Only the original thread that created a view hierarchy&#34; &#43;
-            &#34;can touch its views.&#34;);
-    }
-}
-这里需要说明的是，View的工作流程是在创建ViewRootImpl的线程中运行的，而ViewRootImpl是在主线程被创建的！">
+<meta name="twitter:description" content="沿着 ViewRootImpl 梳理 Android View 的 measure、layout、draw 工作流程。">
 
 
 <script type="application/ld+json">
@@ -222,13 +134,13 @@ void checkThread() {
   "@type": "BlogPosting",
   "headline": "Android View工作流程",
   "name": "Android View工作流程",
-  "description": "概述 在Android的知识体系中，View扮演着很重要的角色，简单来理解，View是Android里Window的表现形式。\nViewRootImpl在整个View体系中起着中流砥柱的作用，它是控件树正常运作的动力所在，主要功能有：\n连接WindowManager和DecorView的纽带； 向DecorView分发输入事件； 完成View的绘制(measure，layout，draw)； 负责与WMS交互通信，调整窗口大小及布局。 View工作流程 1. ViewRootImpl.setView 在WindowManagerGlobal.addView方法中，会创建ViewRootImpl对象，并通过setView方法将DecorView对象和WindowManager.LayoutParams等参数传入。View流程相关的代码如下：\npublic void setView(View view, WindowManager.LayoutParams attrs, View panelParentView) { ... mView = view; mWindowAttributes.copyFrom(attrs); ... mAdded = true; requestLayout(); ... } 通过内部的requestLayout()方法开启View的工作流程。\n2. ViewRootImpl.requestLayout @Override public void requestLayout() { if (!mHandlingLayoutInLayoutRequest) { // 检查线程对象，调用方若不在当前ViewRootImpl线程将会出错 checkThread(); mLayoutRequested = true; // 计划执行遍历任务 scheduleTraversals(); } } void checkThread() { if (mThread != Thread.currentThread()) { throw new CalledFromWrongThreadException( \u0026#34;Only the original thread that created a view hierarchy\u0026#34; + \u0026#34;can touch its views.\u0026#34;); } } 这里需要说明的是，View的工作流程是在创建ViewRootImpl的线程中运行的，而ViewRootImpl是在主线程被创建的！\n",
+  "description": "沿着 ViewRootImpl 梳理 Android View 的 measure、layout、draw 工作流程。",
   "keywords": [
-    "View事件体系"
+    "View事件体系", "ViewRootImpl", "绘制流程"
   ],
   "articleBody": "概述 在Android的知识体系中，View扮演着很重要的角色，简单来理解，View是Android里Window的表现形式。\nViewRootImpl在整个View体系中起着中流砥柱的作用，它是控件树正常运作的动力所在，主要功能有：\n连接WindowManager和DecorView的纽带； 向DecorView分发输入事件； 完成View的绘制(measure，layout，draw)； 负责与WMS交互通信，调整窗口大小及布局。 View工作流程 1. ViewRootImpl.setView 在WindowManagerGlobal.addView方法中，会创建ViewRootImpl对象，并通过setView方法将DecorView对象和WindowManager.LayoutParams等参数传入。View流程相关的代码如下：\npublic void setView(View view, WindowManager.LayoutParams attrs, View panelParentView) { ... mView = view; mWindowAttributes.copyFrom(attrs); ... mAdded = true; requestLayout(); ... } 通过内部的requestLayout()方法开启View的工作流程。\n2. ViewRootImpl.requestLayout @Override public void requestLayout() { if (!mHandlingLayoutInLayoutRequest) { // 检查线程对象，调用方若不在当前ViewRootImpl线程将会出错 checkThread(); mLayoutRequested = true; // 计划执行遍历任务 scheduleTraversals(); } } void checkThread() { if (mThread != Thread.currentThread()) { throw new CalledFromWrongThreadException( \"Only the original thread that created a view hierarchy\" + \"can touch its views.\"); } } 这里需要说明的是，View的工作流程是在创建ViewRootImpl的线程中运行的，而ViewRootImpl是在主线程被创建的！\n3. ViewRootImpl.scheduleTraversals Choreographer mChoreographer; void scheduleTraversals() { if (!mTraversalScheduled) { mTraversalScheduled = true; // 同步屏障，此时同步消息将不被执行，但异步消息照常处理 mTraversalBarrier = mHandler.getLooper().getQueue().postSyncBarrier(); // Choreographer协调显示处理，执行mTraversalRunnable任务 mChoreographer.postCallback( Choreographer.CALLBACK_TRAVERSAL, mTraversalRunnable, null); ... } } 4. TraversalRunnable public final class ViewRootImpl ...{ final class TraversalRunnable implements Runnable { @Override public void run() { doTraversal(); } } final TraversalRunnable mTraversalRunnable = new TraversalRunnable(); } TraversalRunnable这个任务只执行了ViewRootImpl的doTraversal方法\n5. ViewRootImpl.doTraversal void doTraversal() { if (mTraversalScheduled) { mTraversalScheduled = false; // 移除同步屏障 mHandler.getLooper().getQueue().removeSyncBarrier(mTraversalBarrier); // 开始执行遍历操作 performTraversals(); } } 简而言之，通过Choreographer.postCallback方法执行TraversalRunnable任务中的doTraversal方法。\n6. ViewRootImpl.performTraversals private void performTraversals() { final View host = mView; mIsInTraversal = true; mWillDrawSoon = true; boolean windowSizeMayChange = false; boolean newSurface = false; boolean surfaceChanged = false; WindowManager.LayoutParams lp = mWindowAttributes; ... if (!mStopped || mReportNextDraw) { int childWidthMeasureSpec = getRootMeasureSpec(mWidth, lp.width); int childHeightMeasureSpec = getRootMeasureSpec(mHeight, lp.height); // 执行measure操作 performMeasure(childWidthMeasureSpec, childHeightMeasureSpec); ... layoutRequested = true; } final boolean didLayout = layoutRequested \u0026\u0026 (!mStopped || mReportNextDraw); if (didLayout) { // 执行layout操作 performLayout(lp, mWidth, mHeight); ... } // Remember if we must report the next draw. if ((relayoutResult \u0026 WindowManagerGlobal.RELAYOUT_RES_FIRST_TIME) != 0) { reportNextDraw(); } boolean cancelDraw = mAttachInfo.mTreeObserver.dispatchOnPreDraw() || !isViewVisible; if (!cancelDraw \u0026\u0026 !newSurface) { ... // 执行draw操作 performDraw(); } // 遍历结束 mIsInTraversal = false; } View的测量过程 1. ViewRootImpl.performMeasure private void performMeasure(int childWidthMeasureSpec, int childHeightMeasureSpec) { ... mView.measure(childWidthMeasureSpec, childHeightMeasureSpec); ... } 这个方法直接调用了mView.measure方法，mView是DecorView，但是measure是View的final方法，不可继承重写，所以接着调用了View.measure方法。\n2. View.measure public final void measure(int widthMeasureSpec, int heightMeasureSpec) { ... if (forceLayout || needsLayout) { ... onMeasure(widthMeasureSpec, heightMeasureSpec); ... } ... } protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) { setMeasuredDimension( getDefaultSize(getSuggestedMinimumWidth(), widthMeasureSpec), getDefaultSize(getSuggestedMinimumHeight(), heightMeasureSpec)); } // setMeasuredDimension方法里会继续调用setMeasuredDimensionRaw完成赋值 private void setMeasuredDimensionRaw(int measuredWidth, int measuredHeight) { mMeasuredWidth = measuredWidth; mMeasuredHeight = measuredHeight; mPrivateFlags |= PFLAG_MEASURED_DIMENSION_SET; } measure方法中会调用onMeasure方法，onMeasure方法是可以被重写的，默认实现中只是调用了setMeasuredDimension方法设置测量值！\n3. MeasureSpec MeasureSpec代表一个32位的int值，高2位代表SpecMode (EXACTLY, AT_MOST, UNSPECIFIED)，低30位代表SpecSize值。具体关系表如下：\nchildLayoutParams\\parentLayoutParams EXACTLY AT_MOST UNSPECIFIED dp/px EXACTLY (childSize) EXACTLY (childSize) EXACTLY (childSize) match_parent EXACTLY (parentSize) AT_MOST (parentSize) UNSPECIFIED (0) wrap_content AT_MOST (parentSize) AT_MOST (parentSize) UNSPECIFIED (0) MeasureSpec和LayoutParams的对应关系\n对应DecorView，其MeasureSpec由窗口的尺寸和其自身的LayoutParams来共同确定 对应普通的View，其MeasureSpec由父容器的MeasureSpec和自身的LayoutParams共同决定，同时考虑View的margin及padding的因素 获取SpecMode和SpecSize：MeasureSpec.getMode(measureSpec); MeasureSpec.getSize(measureSpec); 组装MeasureSpec: MeasureSpec.makeMeasureSpec(int size, int SpecMode) 测量模式一共有三种， 在 Android 中 View 内定义的一个内部类View.MeasureSpec中：\n模式 二进制数值 描述 UNSPECIFIED 0 « MODE_SHIFT 默认值，父控件没有给子view任何限制，子View可以设置为任意大小。 EXACTLY 1 « MODE_SHIFT 父控件确切地指定子View的大小。match_parent、具体数值对应的都是这个模式。 AT_MOST 2 « MODE_SHIFT 子View具体大小没有限制，但上限一般为父View大小。wrap_content对应这种模式 4. 小结 View的测量过程，主要核心点在于View.measure方法中调用的onMeasure方法，在onMeasure方法中会通过setMeasuredDimension方法完成View的最终测量。\n这里分为两种情况：\n当为ViewGroup时，需要一并考虑各个子View的占用大小和其padding值，算出最终占用大小 当为View时，考虑父容器的测量模式，在onMeasure方法中处理自身占用大小 View的布局过程 1. ViewRootImpl.performLayout private void performLayout(WindowManager.LayoutParams lp, int desiredWindowWidth, int desiredWindowHeight) { final View host = mView; ... host.layout(0, 0, host.getMeasuredWidth(), host.getMeasuredHeight()); ... } 虽然ViewGroup中重写了View的layout方法，并将其标为final，但是实现还在View.layout方法里。\n注意：这里传入的宽高值是measure过程后的测量宽高值。\n2. View.layout public void layout(int l, int t, int r, int b) { boolean changed = isLayoutModeOptical(mParent) ? setOpticalFrame(l, t, r, b) : setFrame(l, t, r, b); if (changed || (mPrivateFlags \u0026 PFLAG_LAYOUT_REQUIRED) == PFLAG_LAYOUT_REQUIRED) { onLayout(changed, l, t, r, b); ... } ... } 在执行onLayout方法回调之前，首先判断布局是否有变化，具体由setFrame方法实现，设置以后，我们调用View的getLeft、getTop、getRight和getBottom等方法才会被赋值。\n3. View.setFrame protected boolean setFrame(int left, int top, int right, int bottom) { boolean changed = false; if (mLeft != left || mRight != right || mTop != top || mBottom != bottom) { changed = true; ... mLeft = left; mTop = top; mRight = right; mBottom = bottom; mRenderNode.setLeftTopRightBottom(mLeft, mTop, mRight, mBottom); mPrivateFlags |= PFLAG_HAS_BOUNDS; ... } return changed; } 通过这个方法设置后，还会调用onSizeChanged方法回调，通知布局大小发生变化！\n4. View.onLayout protected void onLayout(boolean changed, int left, int top, int right, int bottom) { } 可以看到View的onLayout方法是个空的实现，因为对于这个View而言，经过layout后，具体位置相对于父容器已经确定了。这个onLayout方法主要是给继承自ViewGroup的类使用，因为他们还要考虑子View在自身容器下的布局位置，所以一般会遍历所有子View，算出对应的位置，然后调用View.layout方法确认子View的位置。\nView及其直接或间接继承的子View无需关注onLayout，ViewGroup则需要管理子View的布局任务。子View常通过layout方法\nView的绘制过程 1. ViewRootImpl.performDraw private void performDraw() { final boolean fullRedrawNeeded = mFullRedrawNeeded || mReportNextDraw; ... boolean canUseAsync = draw(fullRedrawNeeded); ... } 2. ViewRootImpl.draw private boolean draw(boolean fullRedrawNeeded) { // 需要绘制的内容数据会放到Surface上 Surface surface = mSurface; if (!surface.isValid()) { return false; } ... if (!drawSoftware(surface, mAttachInfo, xOffset, yOffset, scalingRequired, dirty, surfaceInsets)) { return false; } } draw的绘制考虑的情况比较多，这里考虑drawSoftware情况。\n3. ViewRootImpl.drawSoftware /** * @return true if drawing was successful, false if an error occurred */ private boolean drawSoftware(Surface surface, AttachInfo attachInfo, int xoff, int yoff,boolean scalingRequired, Rect dirty, Rect surfaceInsets) { // Draw with software renderer. final Canvas canvas; canvas = mSurface.lockCanvas(dirty); canvas.setDensity(mDensity); ... mView.draw(canvas); surface.unlockCanvasAndPost(canvas); ... return true; } 这一步调用DecorView的draw方法，将需要绘制的数据传给Canvas，之后被Surface组装。\n4. View.draw @CallSuper public void draw(Canvas canvas) { /* * Draw traversal performs several drawing steps which must be executed * in the appropriate order: * * 1. Draw the background * 2. If necessary, save the canvas' layers to prepare for fading * 3. Draw view's content * 4. Draw children * 5. If necessary, draw the fading edges and restore layers * 6. Draw decorations (scrollbars for instance) */ // Step 1, draw the background, if needed int saveCount; if (!dirtyOpaque) { drawBackground(canvas); } // skip step 2 \u0026 5 if possible (common case) final int viewFlags = mViewFlags; boolean horizontalEdges = (viewFlags \u0026 FADING_EDGE_HORIZONTAL) != 0; boolean verticalEdges = (viewFlags \u0026 FADING_EDGE_VERTICAL) != 0; if (!verticalEdges \u0026\u0026 !horizontalEdges) { // Step 3, draw the content if (!dirtyOpaque) onDraw(canvas); // Step 4, draw the children dispatchDraw(canvas); drawAutofilledHighlight(canvas); // Overlay is part of the content and draws beneath Foreground if (mOverlay != null \u0026\u0026 !mOverlay.isEmpty()) { mOverlay.getOverlayView().dispatchDraw(canvas); } // Step 6, draw decorations (foreground, scrollbars) onDrawForeground(canvas); // Step 7, draw the default focus highlight drawDefaultFocusHighlight(canvas); // we're done... return; } } 在View的draw方法中，做的事情大致有：\n绘制背景：drawBackground(canvas) 绘制自身内容：onDraw(canvas) 分发给子View的绘制：dispatchDraw(canvas) 绘制前景：onDrawForeground(canvas) 绘制默认焦点高亮区域：drawDefaultFocusHighlight(canvas) 一般而言，ViewGroup的子类无须管理绘制任务，而View及其直接或者间接继承的子View只需关注onDraw方法绘制自身即可。\nView小结 View的工作流程可以用下图简要表示：\n",
   "wordCount" : "869",
-  "inLanguage": "en",
+  "inLanguage": "zh-cn",
   "datePublished": "2025-05-14T13:10:56+08:00",
   "dateModified": "2025-05-14T13:10:56+08:00",
   "author":[{
@@ -858,15 +770,17 @@ void checkThread() {
   <footer class="post-footer">
     <ul class="post-tags">
       <li><a href="/tags/view%E4%BA%8B%E4%BB%B6%E4%BD%93%E7%B3%BB/">View事件体系</a></li>
+      <li><a href="/tags/viewrootimpl/">ViewRootImpl</a></li>
+      <li><a href="/tags/%E7%BB%98%E5%88%B6%E6%B5%81%E7%A8%8B/">绘制流程</a></li>
     </ul>
 <nav class="paginav">
   <a class="prev" href="/posts/android/nested_scroll_basic/">
-    <span class="title">« Prev</span>
+    <span class="title">« </span>
     <br>
     <span>NestedScrolling机制基础篇</span>
   </a>
   <a class="next" href="/posts/android/view_basic/">
-    <span class="title">Next »</span>
+    <span class="title"> »</span>
     <br>
     <span>Android View基础知识</span>
   </a>

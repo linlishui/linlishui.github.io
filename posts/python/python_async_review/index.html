@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="auto">
+<html lang="zh-cn" dir="auto">
 
 <head><meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -7,70 +7,9 @@
 <meta name="robots" content="index, follow">
 <title>Python异步回顾 | 缥缈夏鸢</title>
 <meta name="keywords" content="Python, 协程">
-<meta name="description" content="这篇文章适合已经接触过 Python、但想快速把异步概念捡起来的读者。目标很简单：用最少的内容讲清楚 Python 异步是干什么的、怎么写、哪里最容易出错。
-异步是为了解决什么问题
-Python 异步主要解决的是 I/O 等待，比如：
-
-同时请求多个接口
-同时查多个远程服务
-Web 服务在等数据库或网络返回时，不想把线程一直卡住
-
-它不擅长解决 CPU 密集型计算问题。比如大量图片处理、复杂计算，这类任务通常不靠异步提速。
-可以先记住一句话：
-异步的重点不是“更快执行一段代码”，而是“等待的时候别闲着”。
-最核心的三个点
-1. async def 定义协程函数
-async def fetch_data():
-    return &#34;ok&#34;
-这不是普通函数。调用它时，不会立刻执行，而是先得到一个协程对象。
-2. await 表示“先等一下，同时让出执行权”
-import asyncio
-
-async def main():
-    await asyncio.sleep(1)
-    print(&#34;done&#34;)
-
-asyncio.run(main())
-这里的 await asyncio.sleep(1) 不等于“整个程序卡住 1 秒”，而是“当前任务先暂停，事件循环可以先去执行别的任务”。
-3. asyncio.run() 是常见入口
-asyncio.run(main())
-可以把它理解成：启动事件循环，把协程跑起来。
-最常见的写法区别
-很多人刚写异步时，问题不在语法，而在“看起来是异步，其实还是串行”。
-串行写法
-import asyncio
-
-async def work(name, delay):
-    await asyncio.sleep(delay)
-    return f&#34;{name} done&#34;
-
-async def main():
-    r1 = await work(&#34;task1&#34;, 1)
-    r2 = await work(&#34;task2&#34;, 2)
-    print(r1, r2)
-
-asyncio.run(main())
-这段代码会一个接一个执行，总耗时大约是 3 秒。
-并发写法
-import asyncio
-
-async def work(name, delay):
-    await asyncio.sleep(delay)
-    return f&#34;{name} done&#34;
-
-async def main():
-    r1, r2 = await asyncio.gather(
-        work(&#34;task1&#34;, 1),
-        work(&#34;task2&#34;, 2),
-    )
-    print(r1, r2)
-
-asyncio.run(main())
-这里两个任务会一起调度，总耗时大约是 2 秒。">
+<meta name="description" content="Python 异步回顾：事件循环、async/await、并发写法、常见坑点与取消/超时/异常处理。">
 <meta name="author" content="夏天的小西瓜">
 <link rel="canonical" href="/posts/python/python_async_review/">
-<meta name="google-site-verification" content="XYZabc">
-<meta name="msvalidate.01" content="XYZabc">
 <link crossorigin="anonymous" href="/assets/css/stylesheet.44278f16c6e7e77192a15a0565fb5b0f220c56128442fcfa6937b4d84456ecf0.css" integrity="sha256-RCePFsbn53GSoVoFZftbDyIMVhKEQvz6aTe02ERW7PA=" rel="preload stylesheet" as="style">
 <link rel="icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -79,7 +18,7 @@ asyncio.run(main())
 <link rel="mask-icon" href="/safari-pinned-tab.svg">
 <meta name="theme-color" content="#2e2e33">
 <meta name="msapplication-TileColor" content="#2e2e33">
-<link rel="alternate" hreflang="en" href="/posts/python/python_async_review/">
+<link rel="alternate" hreflang="zh-cn" href="/posts/python/python_async_review/">
 <noscript>
     <style>
         #theme-toggle,
@@ -116,11 +55,11 @@ asyncio.run(main())
         }
 
     </style>
-</noscript><script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+</noscript><script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
 <script>
 
 const config = {
-    startOnLoad: true,
+    startOnLoad: false,
     theme: "base",
     themeVariables: {
         primaryColor: "#f8fafc",
@@ -146,27 +85,17 @@ const config = {
     }
 };
 mermaid.initialize(config);
-
-
-window.onload = () => {
-    window.mermaid.init(undefined, document.querySelectorAll('.language-mermaid'));
-}
+document.addEventListener('DOMContentLoaded', () => {
+    if (window.mermaid) {
+        window.mermaid.run({ querySelector: '.mermaid' });
+    }
+});
 </script>
 <meta property="og:url" content="/posts/python/python_async_review/">
   <meta property="og:site_name" content="缥缈夏鸢">
   <meta property="og:title" content="Python异步回顾">
-  <meta property="og:description" content="这篇文章适合已经接触过 Python、但想快速把异步概念捡起来的读者。目标很简单：用最少的内容讲清楚 Python 异步是干什么的、怎么写、哪里最容易出错。
-异步是为了解决什么问题 Python 异步主要解决的是 I/O 等待，比如：
-同时请求多个接口 同时查多个远程服务 Web 服务在等数据库或网络返回时，不想把线程一直卡住 它不擅长解决 CPU 密集型计算问题。比如大量图片处理、复杂计算，这类任务通常不靠异步提速。
-可以先记住一句话：
-异步的重点不是“更快执行一段代码”，而是“等待的时候别闲着”。
-最核心的三个点 1. async def 定义协程函数 async def fetch_data(): return &#34;ok&#34; 这不是普通函数。调用它时，不会立刻执行，而是先得到一个协程对象。
-2. await 表示“先等一下，同时让出执行权” import asyncio async def main(): await asyncio.sleep(1) print(&#34;done&#34;) asyncio.run(main()) 这里的 await asyncio.sleep(1) 不等于“整个程序卡住 1 秒”，而是“当前任务先暂停，事件循环可以先去执行别的任务”。
-3. asyncio.run() 是常见入口 asyncio.run(main()) 可以把它理解成：启动事件循环，把协程跑起来。
-最常见的写法区别 很多人刚写异步时，问题不在语法，而在“看起来是异步，其实还是串行”。
-串行写法 import asyncio async def work(name, delay): await asyncio.sleep(delay) return f&#34;{name} done&#34; async def main(): r1 = await work(&#34;task1&#34;, 1) r2 = await work(&#34;task2&#34;, 2) print(r1, r2) asyncio.run(main()) 这段代码会一个接一个执行，总耗时大约是 3 秒。
-并发写法 import asyncio async def work(name, delay): await asyncio.sleep(delay) return f&#34;{name} done&#34; async def main(): r1, r2 = await asyncio.gather( work(&#34;task1&#34;, 1), work(&#34;task2&#34;, 2), ) print(r1, r2) asyncio.run(main()) 这里两个任务会一起调度，总耗时大约是 2 秒。">
-  <meta property="og:locale" content="en-us">
+  <meta property="og:description" content="Python 异步回顾：事件循环、async/await、并发写法、常见坑点与取消/超时/异常处理。">
+  <meta property="og:locale" content="zh-cn">
   <meta property="og:type" content="article">
     <meta property="article:section" content="posts">
     <meta property="article:published_time" content="2026-04-13T00:10:01+08:00">
@@ -175,66 +104,7 @@ window.onload = () => {
     <meta property="article:tag" content="协程">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Python异步回顾">
-<meta name="twitter:description" content="这篇文章适合已经接触过 Python、但想快速把异步概念捡起来的读者。目标很简单：用最少的内容讲清楚 Python 异步是干什么的、怎么写、哪里最容易出错。
-异步是为了解决什么问题
-Python 异步主要解决的是 I/O 等待，比如：
-
-同时请求多个接口
-同时查多个远程服务
-Web 服务在等数据库或网络返回时，不想把线程一直卡住
-
-它不擅长解决 CPU 密集型计算问题。比如大量图片处理、复杂计算，这类任务通常不靠异步提速。
-可以先记住一句话：
-异步的重点不是“更快执行一段代码”，而是“等待的时候别闲着”。
-最核心的三个点
-1. async def 定义协程函数
-async def fetch_data():
-    return &#34;ok&#34;
-这不是普通函数。调用它时，不会立刻执行，而是先得到一个协程对象。
-2. await 表示“先等一下，同时让出执行权”
-import asyncio
-
-async def main():
-    await asyncio.sleep(1)
-    print(&#34;done&#34;)
-
-asyncio.run(main())
-这里的 await asyncio.sleep(1) 不等于“整个程序卡住 1 秒”，而是“当前任务先暂停，事件循环可以先去执行别的任务”。
-3. asyncio.run() 是常见入口
-asyncio.run(main())
-可以把它理解成：启动事件循环，把协程跑起来。
-最常见的写法区别
-很多人刚写异步时，问题不在语法，而在“看起来是异步，其实还是串行”。
-串行写法
-import asyncio
-
-async def work(name, delay):
-    await asyncio.sleep(delay)
-    return f&#34;{name} done&#34;
-
-async def main():
-    r1 = await work(&#34;task1&#34;, 1)
-    r2 = await work(&#34;task2&#34;, 2)
-    print(r1, r2)
-
-asyncio.run(main())
-这段代码会一个接一个执行，总耗时大约是 3 秒。
-并发写法
-import asyncio
-
-async def work(name, delay):
-    await asyncio.sleep(delay)
-    return f&#34;{name} done&#34;
-
-async def main():
-    r1, r2 = await asyncio.gather(
-        work(&#34;task1&#34;, 1),
-        work(&#34;task2&#34;, 2),
-    )
-    print(r1, r2)
-
-asyncio.run(main())
-这里两个任务会一起调度，总耗时大约是 2 秒。">
+<meta name="twitter:description" content="Python 异步回顾：事件循环、async/await、并发写法、常见坑点与取消/超时/异常处理。">
 
 
 <script type="application/ld+json">
@@ -263,13 +133,13 @@ asyncio.run(main())
   "@type": "BlogPosting",
   "headline": "Python异步回顾",
   "name": "Python异步回顾",
-  "description": "这篇文章适合已经接触过 Python、但想快速把异步概念捡起来的读者。目标很简单：用最少的内容讲清楚 Python 异步是干什么的、怎么写、哪里最容易出错。\n异步是为了解决什么问题 Python 异步主要解决的是 I/O 等待，比如：\n同时请求多个接口 同时查多个远程服务 Web 服务在等数据库或网络返回时，不想把线程一直卡住 它不擅长解决 CPU 密集型计算问题。比如大量图片处理、复杂计算，这类任务通常不靠异步提速。\n可以先记住一句话：\n异步的重点不是“更快执行一段代码”，而是“等待的时候别闲着”。\n最核心的三个点 1. async def 定义协程函数 async def fetch_data(): return \u0026#34;ok\u0026#34; 这不是普通函数。调用它时，不会立刻执行，而是先得到一个协程对象。\n2. await 表示“先等一下，同时让出执行权” import asyncio async def main(): await asyncio.sleep(1) print(\u0026#34;done\u0026#34;) asyncio.run(main()) 这里的 await asyncio.sleep(1) 不等于“整个程序卡住 1 秒”，而是“当前任务先暂停，事件循环可以先去执行别的任务”。\n3. asyncio.run() 是常见入口 asyncio.run(main()) 可以把它理解成：启动事件循环，把协程跑起来。\n最常见的写法区别 很多人刚写异步时，问题不在语法，而在“看起来是异步，其实还是串行”。\n串行写法 import asyncio async def work(name, delay): await asyncio.sleep(delay) return f\u0026#34;{name} done\u0026#34; async def main(): r1 = await work(\u0026#34;task1\u0026#34;, 1) r2 = await work(\u0026#34;task2\u0026#34;, 2) print(r1, r2) asyncio.run(main()) 这段代码会一个接一个执行，总耗时大约是 3 秒。\n并发写法 import asyncio async def work(name, delay): await asyncio.sleep(delay) return f\u0026#34;{name} done\u0026#34; async def main(): r1, r2 = await asyncio.gather( work(\u0026#34;task1\u0026#34;, 1), work(\u0026#34;task2\u0026#34;, 2), ) print(r1, r2) asyncio.run(main()) 这里两个任务会一起调度，总耗时大约是 2 秒。\n",
+  "description": "Python 异步回顾：事件循环、async/await、并发写法、常见坑点与取消/超时/异常处理。",
   "keywords": [
     "Python", "协程"
   ],
-  "articleBody": "这篇文章适合已经接触过 Python、但想快速把异步概念捡起来的读者。目标很简单：用最少的内容讲清楚 Python 异步是干什么的、怎么写、哪里最容易出错。\n异步是为了解决什么问题 Python 异步主要解决的是 I/O 等待，比如：\n同时请求多个接口 同时查多个远程服务 Web 服务在等数据库或网络返回时，不想把线程一直卡住 它不擅长解决 CPU 密集型计算问题。比如大量图片处理、复杂计算，这类任务通常不靠异步提速。\n可以先记住一句话：\n异步的重点不是“更快执行一段代码”，而是“等待的时候别闲着”。\n最核心的三个点 1. async def 定义协程函数 async def fetch_data(): return \"ok\" 这不是普通函数。调用它时，不会立刻执行，而是先得到一个协程对象。\n2. await 表示“先等一下，同时让出执行权” import asyncio async def main(): await asyncio.sleep(1) print(\"done\") asyncio.run(main()) 这里的 await asyncio.sleep(1) 不等于“整个程序卡住 1 秒”，而是“当前任务先暂停，事件循环可以先去执行别的任务”。\n3. asyncio.run() 是常见入口 asyncio.run(main()) 可以把它理解成：启动事件循环，把协程跑起来。\n最常见的写法区别 很多人刚写异步时，问题不在语法，而在“看起来是异步，其实还是串行”。\n串行写法 import asyncio async def work(name, delay): await asyncio.sleep(delay) return f\"{name} done\" async def main(): r1 = await work(\"task1\", 1) r2 = await work(\"task2\", 2) print(r1, r2) asyncio.run(main()) 这段代码会一个接一个执行，总耗时大约是 3 秒。\n并发写法 import asyncio async def work(name, delay): await asyncio.sleep(delay) return f\"{name} done\" async def main(): r1, r2 = await asyncio.gather( work(\"task1\", 1), work(\"task2\", 2), ) print(r1, r2) asyncio.run(main()) 这里两个任务会一起调度，总耗时大约是 2 秒。\n回顾异步时，最值得记住的就是这一点：\nawait a(); await b() 是串行 await asyncio.gather(a(), b()) 才是并发 最容易踩的坑 1. 忘了 await async def get_data(): return 123 async def main(): result = get_data() print(result) 这里拿到的不是结果，而是协程对象。少了 await，代码其实没真正执行。\n2. 在异步代码里写阻塞调用 import time async def bad_task(): time.sleep(2) time.sleep(2) 会直接卡住线程，事件循环也会一起被卡住。异步代码里应该优先用异步版本，比如 asyncio.sleep()。\n3. 以为异步等于多线程 异步不是自动开线程。它更像是单线程里的协作切换：任务在等待 I/O 时主动让出执行权。\n一个够用的理解框架 如果你只是想快速回忆 Python 异步，可以直接记住这几句：\n异步主要解决 I/O 等待，不是 CPU 加速 async def 定义协程 await 表示等待，同时让出执行权 多个独立任务要并发，通常用 asyncio.gather() 协程里不要混入阻塞调用 异步进阶补充 如果再往前走一步，最常遇到的就是任务取消、超时控制和异常处理。\n1. 任务取消 import asyncio async def work(): try: await asyncio.sleep(10) except asyncio.CancelledError: print(\"task cancelled\") raise async def main(): task = asyncio.create_task(work()) await asyncio.sleep(1) task.cancel() await task asyncio.run(main()) task.cancel() 不是立刻强杀任务，而是向任务发出取消请求。协程通常会在下一次 await 时收到 CancelledError。\n2. 超时控制 import asyncio async def slow_task(): await asyncio.sleep(5) async def main(): try: await asyncio.wait_for(slow_task(), timeout=2) except asyncio.TimeoutError: print(\"timeout\") asyncio.run(main()) 超时控制适合放在外部 I/O 调用周围，避免某个慢请求一直拖住整个流程。\n3. 异常处理 import asyncio async def ok(): await asyncio.sleep(1) return \"ok\" async def bad(): await asyncio.sleep(1) raise ValueError(\"request failed\") async def main(): results = await asyncio.gather(ok(), bad(), return_exceptions=True) print(results) asyncio.run(main()) 多个任务一起执行时，如果你不想一个任务报错就让整组任务直接中断，可以用 return_exceptions=True 先把异常收集回来，再统一处理。\n小结 Python 异步并不复杂，真正常用的核心点其实就几个：async def、await、asyncio.run() 和 asyncio.gather()。\n如果你现在已经能分清“协程是什么”“什么时候该 await”“怎么把多个 I/O 任务一起跑”，再额外知道怎么取消任务、限制超时、收集异常，那这篇回顾的目标就已经达到了。\n",
-  "wordCount" : "277",
-  "inLanguage": "en",
+  "articleBody": "这篇文章适合已经接触过 Python、但想快速把异步概念捡起来的读者。目标很简单：用最少的内容讲清楚 Python 异步是干什么的、怎么写、哪里最容易出错。\n异步是为了解决什么问题 Python 异步主要解决的是 I/O 等待，比如：\n同时请求多个接口 同时查多个远程服务 Web 服务在等数据库或网络返回时，不想把线程一直卡住 它不擅长解决 CPU 密集型计算问题。比如大量图片处理、复杂计算，这类任务通常不靠异步提速。\n可以先记住一句话：\n异步的重点不是“更快执行一段代码”，而是“等待的时候别闲着”。\n最核心的三个点 1. async def 定义协程函数 async def fetch_data(): return \"ok\" 这不是普通函数。调用它时，不会立刻执行，而是先得到一个协程对象。\n2. await 表示“先等一下，同时让出执行权” import asyncio async def main(): await asyncio.sleep(1) print(\"done\") asyncio.run(main()) 这里的 await asyncio.sleep(1) 不等于“整个程序卡住 1 秒”，而是“当前任务先暂停，事件循环可以先去执行别的任务”。\n3. asyncio.run() 是常见入口 asyncio.run(main()) 可以把它理解成：启动事件循环，把协程跑起来。\n最常见的写法区别 很多人刚写异步时，问题不在语法，而在“看起来是异步，其实还是串行”。\n1. 串行写法 import asyncio async def work(name, delay): await asyncio.sleep(delay) return f\"{name} done\" async def main(): r1 = await work(\"task1\", 1) r2 = await work(\"task2\", 2) print(r1, r2) asyncio.run(main()) 这段代码会一个接一个执行，总耗时大约是 3 秒。\n2. 并发写法 import asyncio async def work(name, delay): await asyncio.sleep(delay) return f\"{name} done\" async def main(): r1, r2 = await asyncio.gather( work(\"task1\", 1), work(\"task2\", 2), ) print(r1, r2) asyncio.run(main()) 这里两个任务会一起调度，总耗时大约是 2 秒。\n回顾异步时，最值得记住的就是这一点：\nawait a(); await b() 是串行 await asyncio.gather(a(), b()) 才是并发 最容易踩的坑 1. 忘了 await async def get_data(): return 123 async def main(): result = get_data() print(result) 这里拿到的不是结果，而是协程对象。少了 await，代码其实没真正执行。\n2. 在异步代码里写阻塞调用 import time async def bad_task(): time.sleep(2) time.sleep(2) 会直接卡住线程，事件循环也会一起被卡住。异步代码里应该优先用异步版本，比如 asyncio.sleep()。\n3. 以为异步等于多线程 异步不是自动开线程。它更像是单线程里的协作切换：任务在等待 I/O 时主动让出执行权。\n一个够用的理解框架 如果你只是想快速回忆 Python 异步，可以直接记住这几句：\n异步主要解决 I/O 等待，不是 CPU 加速 async def 定义协程 await 表示等待，同时让出执行权 多个独立任务要并发，通常用 asyncio.gather() 协程里不要混入阻塞调用 异步进阶补充 如果再往前走一步，最常遇到的就是任务取消、超时控制和异常处理。\n1. 任务取消 import asyncio async def work(): try: await asyncio.sleep(10) except asyncio.CancelledError: print(\"task cancelled\") raise async def main(): task = asyncio.create_task(work()) await asyncio.sleep(1) task.cancel() await task asyncio.run(main()) task.cancel() 不是立刻强杀任务，而是向任务发出取消请求。协程通常会在下一次 await 时收到 CancelledError。\n2. 超时控制 import asyncio async def slow_task(): await asyncio.sleep(5) async def main(): try: await asyncio.wait_for(slow_task(), timeout=2) except asyncio.TimeoutError: print(\"timeout\") asyncio.run(main()) 超时控制适合放在外部 I/O 调用周围，避免某个慢请求一直拖住整个流程。\n3. 异常处理 import asyncio async def ok(): await asyncio.sleep(1) return \"ok\" async def bad(): await asyncio.sleep(1) raise ValueError(\"request failed\") async def main(): results = await asyncio.gather(ok(), bad(), return_exceptions=True) print(results) asyncio.run(main()) 多个任务一起执行时，如果你不想一个任务报错就让整组任务直接中断，可以用 return_exceptions=True 先把异常收集回来，再统一处理。\n小结 Python 异步并不复杂，真正常用的核心点其实就几个：async def、await、asyncio.run() 和 asyncio.gather()。\n如果你现在已经能分清“协程是什么”“什么时候该 await”“怎么把多个 I/O 任务一起跑”，再额外知道怎么取消任务、限制超时、收集异常，那这篇回顾的目标就已经达到了。\n",
+  "wordCount" : "279",
+  "inLanguage": "zh-cn",
   "datePublished": "2026-04-13T00:10:01+08:00",
   "dateModified": "2026-04-13T00:10:01+08:00",
   "author":[{
@@ -378,7 +248,7 @@ asyncio.run(main())
     <h1 class="post-title entry-hint-parent">
       Python异步回顾
     </h1>
-    <div class="post-meta"><span title='2026-04-13 00:10:01 +0800 CST'>April 13, 2026</span>&nbsp;·&nbsp;2 min&nbsp;·&nbsp;277 words&nbsp;·&nbsp;夏天的小西瓜
+    <div class="post-meta"><span title='2026-04-13 00:10:01 +0800 CST'>April 13, 2026</span>&nbsp;·&nbsp;2 min&nbsp;·&nbsp;279 words&nbsp;·&nbsp;夏天的小西瓜
 
 </div>
   </header> <aside id="toc-container" class="toc-container wide">
@@ -405,9 +275,9 @@ asyncio.run(main())
                         <a href="#%e6%9c%80%e5%b8%b8%e8%a7%81%e7%9a%84%e5%86%99%e6%b3%95%e5%8c%ba%e5%88%ab" aria-label="最常见的写法区别">最常见的写法区别</a><ul>
                             
                     <li>
-                        <a href="#%e4%b8%b2%e8%a1%8c%e5%86%99%e6%b3%95" aria-label="串行写法">串行写法</a></li>
+                        <a href="#1-%e4%b8%b2%e8%a1%8c%e5%86%99%e6%b3%95" aria-label="1. 串行写法">1. 串行写法</a></li>
                     <li>
-                        <a href="#%e5%b9%b6%e5%8f%91%e5%86%99%e6%b3%95" aria-label="并发写法">并发写法</a></li></ul>
+                        <a href="#2-%e5%b9%b6%e5%8f%91%e5%86%99%e6%b3%95" aria-label="2. 并发写法">2. 并发写法</a></li></ul>
                     </li>
                     <li>
                         <a href="#%e6%9c%80%e5%ae%b9%e6%98%93%e8%b8%a9%e7%9a%84%e5%9d%91" aria-label="最容易踩的坑">最容易踩的坑</a><ul>
@@ -529,7 +399,7 @@ asyncio.run(main())
 </span></span></code></pre></div><p>可以把它理解成：启动事件循环，把协程跑起来。</p>
 <h2 id="最常见的写法区别">最常见的写法区别<a hidden class="anchor" aria-hidden="true" href="#最常见的写法区别">#</a></h2>
 <p>很多人刚写异步时，问题不在语法，而在“看起来是异步，其实还是串行”。</p>
-<h3 id="串行写法">串行写法<a hidden class="anchor" aria-hidden="true" href="#串行写法">#</a></h3>
+<h3 id="1-串行写法">1. 串行写法<a hidden class="anchor" aria-hidden="true" href="#1-串行写法">#</a></h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">asyncio</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">async</span> <span class="k">def</span> <span class="nf">work</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">delay</span><span class="p">):</span>
@@ -543,7 +413,7 @@ asyncio.run(main())
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
 </span></span></code></pre></div><p>这段代码会一个接一个执行，总耗时大约是 3 秒。</p>
-<h3 id="并发写法">并发写法<a hidden class="anchor" aria-hidden="true" href="#并发写法">#</a></h3>
+<h3 id="2-并发写法">2. 并发写法<a hidden class="anchor" aria-hidden="true" href="#2-并发写法">#</a></h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">asyncio</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">async</span> <span class="k">def</span> <span class="nf">work</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">delay</span><span class="p">):</span>
@@ -655,12 +525,12 @@ asyncio.run(main())
     </ul>
 <nav class="paginav">
   <a class="prev" href="/posts/python/fastapi_quick_start/">
-    <span class="title">« Prev</span>
+    <span class="title">« </span>
     <br>
     <span>FastAPI快速入门：写第一个REST API</span>
   </a>
   <a class="next" href="/posts/python/python_modules_network/">
-    <span class="title">Next »</span>
+    <span class="title"> »</span>
     <br>
     <span>Python常用模块与网络请求</span>
   </a>

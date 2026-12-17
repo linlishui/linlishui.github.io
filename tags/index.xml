@@ -5,7 +5,7 @@
     <link>/tags/</link>
     <description>Recent content in Tags on 缥缈夏鸢</description>
     <generator>Hugo -- 0.138.0</generator>
-    <language>en-us</language>
+    <language>zh-cn</language>
     <lastBuildDate>Wed, 16 Sep 2026 17:56:42 +0800</lastBuildDate>
     <atom:link href="/tags/index.xml" rel="self" type="application/rss+xml" />
     <item>
@@ -310,6 +310,76 @@
       <description></description>
     </item>
     <item>
+      <title>Pipx</title>
+      <link>/tags/pipx/</link>
+      <pubDate>Sun, 12 Apr 2026 23:14:08 +0800</pubDate>
+      <guid>/tags/pipx/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Requests</title>
+      <link>/tags/requests/</link>
+      <pubDate>Sun, 12 Apr 2026 23:14:08 +0800</pubDate>
+      <guid>/tags/requests/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Urllib</title>
+      <link>/tags/urllib/</link>
+      <pubDate>Sun, 12 Apr 2026 23:14:08 +0800</pubDate>
+      <guid>/tags/urllib/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Venv</title>
+      <link>/tags/venv/</link>
+      <pubDate>Sun, 12 Apr 2026 23:14:08 +0800</pubDate>
+      <guid>/tags/venv/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>标准库</title>
+      <link>/tags/%E6%A0%87%E5%87%86%E5%BA%93/</link>
+      <pubDate>Sun, 12 Apr 2026 23:14:08 +0800</pubDate>
+      <guid>/tags/%E6%A0%87%E5%87%86%E5%BA%93/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>环境配置</title>
+      <link>/tags/%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE/</link>
+      <pubDate>Sun, 12 Apr 2026 23:14:08 +0800</pubDate>
+      <guid>/tags/%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>基础语法</title>
+      <link>/tags/%E5%9F%BA%E7%A1%80%E8%AF%AD%E6%B3%95/</link>
+      <pubDate>Sat, 11 Apr 2026 00:40:23 +0800</pubDate>
+      <guid>/tags/%E5%9F%BA%E7%A1%80%E8%AF%AD%E6%B3%95/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>数据类型</title>
+      <link>/tags/%E6%95%B0%E6%8D%AE%E7%B1%BB%E5%9E%8B/</link>
+      <pubDate>Sat, 11 Apr 2026 00:40:23 +0800</pubDate>
+      <guid>/tags/%E6%95%B0%E6%8D%AE%E7%B1%BB%E5%9E%8B/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>缓存</title>
+      <link>/tags/%E7%BC%93%E5%AD%98/</link>
+      <pubDate>Fri, 10 Apr 2026 17:29:36 +0800</pubDate>
+      <guid>/tags/%E7%BC%93%E5%AD%98/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>数据结构</title>
+      <link>/tags/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/</link>
+      <pubDate>Fri, 10 Apr 2026 17:29:36 +0800</pubDate>
+      <guid>/tags/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/</guid>
+      <description></description>
+    </item>
+    <item>
       <title>SQL</title>
       <link>/tags/sql/</link>
       <pubDate>Fri, 10 Apr 2026 12:01:51 +0800</pubDate>
@@ -321,6 +391,13 @@
       <link>/tags/typescript/</link>
       <pubDate>Thu, 09 Apr 2026 20:10:00 +0800</pubDate>
       <guid>/tags/typescript/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>泛型</title>
+      <link>/tags/%E6%B3%9B%E5%9E%8B/</link>
+      <pubDate>Thu, 09 Apr 2026 20:10:00 +0800</pubDate>
+      <guid>/tags/%E6%B3%9B%E5%9E%8B/</guid>
       <description></description>
     </item>
     <item>
@@ -338,13 +415,6 @@
       <description></description>
     </item>
     <item>
-      <title>泛型</title>
-      <link>/tags/%E6%B3%9B%E5%9E%8B/</link>
-      <pubDate>Thu, 09 Apr 2026 20:10:00 +0800</pubDate>
-      <guid>/tags/%E6%B3%9B%E5%9E%8B/</guid>
-      <description></description>
-    </item>
-    <item>
       <title>JavaScript</title>
       <link>/tags/javascript/</link>
       <pubDate>Thu, 09 Apr 2026 19:10:00 +0800</pubDate>
@@ -356,6 +426,20 @@
       <link>/tags/%E7%B1%BB%E5%9E%8B%E7%B3%BB%E7%BB%9F/</link>
       <pubDate>Thu, 09 Apr 2026 19:10:00 +0800</pubDate>
       <guid>/tags/%E7%B1%BB%E5%9E%8B%E7%B3%BB%E7%BB%9F/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>ASM</title>
+      <link>/tags/asm/</link>
+      <pubDate>Thu, 15 Jan 2026 14:41:00 +0800</pubDate>
+      <guid>/tags/asm/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Javassist</title>
+      <link>/tags/javassist/</link>
+      <pubDate>Thu, 15 Jan 2026 14:41:00 +0800</pubDate>
+      <guid>/tags/javassist/</guid>
       <description></description>
     </item>
     <item>
@@ -373,10 +457,38 @@
       <description></description>
     </item>
     <item>
+      <title>HTTP</title>
+      <link>/tags/http/</link>
+      <pubDate>Tue, 13 Jan 2026 11:22:04 +0800</pubDate>
+      <guid>/tags/http/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>命令行</title>
+      <link>/tags/%E5%91%BD%E4%BB%A4%E8%A1%8C/</link>
+      <pubDate>Tue, 13 Jan 2026 11:22:04 +0800</pubDate>
+      <guid>/tags/%E5%91%BD%E4%BB%A4%E8%A1%8C/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Bash</title>
+      <link>/tags/bash/</link>
+      <pubDate>Mon, 07 Jul 2025 20:28:24 +0800</pubDate>
+      <guid>/tags/bash/</guid>
+      <description></description>
+    </item>
+    <item>
       <title>Shell</title>
       <link>/tags/shell/</link>
       <pubDate>Mon, 07 Jul 2025 20:28:24 +0800</pubDate>
       <guid>/tags/shell/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>脚本</title>
+      <link>/tags/%E8%84%9A%E6%9C%AC/</link>
+      <pubDate>Mon, 07 Jul 2025 20:28:24 +0800</pubDate>
+      <guid>/tags/%E8%84%9A%E6%9C%AC/</guid>
       <description></description>
     </item>
     <item>
@@ -387,10 +499,66 @@
       <description></description>
     </item>
     <item>
+      <title>编辑器</title>
+      <link>/tags/%E7%BC%96%E8%BE%91%E5%99%A8/</link>
+      <pubDate>Fri, 30 May 2025 14:41:49 +0800</pubDate>
+      <guid>/tags/%E7%BC%96%E8%BE%91%E5%99%A8/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>快捷键</title>
+      <link>/tags/%E5%BF%AB%E6%8D%B7%E9%94%AE/</link>
+      <pubDate>Fri, 30 May 2025 14:41:49 +0800</pubDate>
+      <guid>/tags/%E5%BF%AB%E6%8D%B7%E9%94%AE/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>NestedScrolling</title>
+      <link>/tags/nestedscrolling/</link>
+      <pubDate>Wed, 14 May 2025 14:30:22 +0800</pubDate>
+      <guid>/tags/nestedscrolling/</guid>
+      <description></description>
+    </item>
+    <item>
       <title>View事件体系</title>
       <link>/tags/view%E4%BA%8B%E4%BB%B6%E4%BD%93%E7%B3%BB/</link>
       <pubDate>Wed, 14 May 2025 14:30:22 +0800</pubDate>
       <guid>/tags/view%E4%BA%8B%E4%BB%B6%E4%BD%93%E7%B3%BB/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>滑动机制</title>
+      <link>/tags/%E6%BB%91%E5%8A%A8%E6%9C%BA%E5%88%B6/</link>
+      <pubDate>Wed, 14 May 2025 14:30:22 +0800</pubDate>
+      <guid>/tags/%E6%BB%91%E5%8A%A8%E6%9C%BA%E5%88%B6/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>ViewRootImpl</title>
+      <link>/tags/viewrootimpl/</link>
+      <pubDate>Wed, 14 May 2025 13:10:56 +0800</pubDate>
+      <guid>/tags/viewrootimpl/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>绘制流程</title>
+      <link>/tags/%E7%BB%98%E5%88%B6%E6%B5%81%E7%A8%8B/</link>
+      <pubDate>Wed, 14 May 2025 13:10:56 +0800</pubDate>
+      <guid>/tags/%E7%BB%98%E5%88%B6%E6%B5%81%E7%A8%8B/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>MotionEvent</title>
+      <link>/tags/motionevent/</link>
+      <pubDate>Tue, 13 May 2025 15:11:46 +0800</pubDate>
+      <guid>/tags/motionevent/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Scroller</title>
+      <link>/tags/scroller/</link>
+      <pubDate>Tue, 13 May 2025 15:11:46 +0800</pubDate>
+      <guid>/tags/scroller/</guid>
       <description></description>
     </item>
     <item>
@@ -401,6 +569,27 @@
       <description></description>
     </item>
     <item>
+      <title>HTTPS</title>
+      <link>/tags/https/</link>
+      <pubDate>Wed, 22 Jan 2025 17:27:21 +0800</pubDate>
+      <guid>/tags/https/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>代理</title>
+      <link>/tags/%E4%BB%A3%E7%90%86/</link>
+      <pubDate>Wed, 22 Jan 2025 17:27:21 +0800</pubDate>
+      <guid>/tags/%E4%BB%A3%E7%90%86/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>抓包</title>
+      <link>/tags/%E6%8A%93%E5%8C%85/</link>
+      <pubDate>Wed, 22 Jan 2025 17:27:21 +0800</pubDate>
+      <guid>/tags/%E6%8A%93%E5%8C%85/</guid>
+      <description></description>
+    </item>
+    <item>
       <title>Nginx</title>
       <link>/tags/nginx/</link>
       <pubDate>Mon, 23 Dec 2024 17:09:22 +0800</pubDate>
@@ -408,7 +597,21 @@
       <description></description>
     </item>
     <item>
-      <title>Vpn</title>
+      <title>OpenVPN</title>
+      <link>/tags/openvpn/</link>
+      <pubDate>Mon, 23 Dec 2024 17:09:22 +0800</pubDate>
+      <guid>/tags/openvpn/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Ubuntu</title>
+      <link>/tags/ubuntu/</link>
+      <pubDate>Mon, 23 Dec 2024 17:09:22 +0800</pubDate>
+      <guid>/tags/ubuntu/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>VPN</title>
       <link>/tags/vpn/</link>
       <pubDate>Mon, 23 Dec 2024 17:09:22 +0800</pubDate>
       <guid>/tags/vpn/</guid>
@@ -429,10 +632,31 @@
       <description></description>
     </item>
     <item>
+      <title>版本控制</title>
+      <link>/tags/%E7%89%88%E6%9C%AC%E6%8E%A7%E5%88%B6/</link>
+      <pubDate>Fri, 15 Nov 2024 14:30:04 +0800</pubDate>
+      <guid>/tags/%E7%89%88%E6%9C%AC%E6%8E%A7%E5%88%B6/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>命令速查</title>
+      <link>/tags/%E5%91%BD%E4%BB%A4%E9%80%9F%E6%9F%A5/</link>
+      <pubDate>Fri, 15 Nov 2024 14:30:04 +0800</pubDate>
+      <guid>/tags/%E5%91%BD%E4%BB%A4%E9%80%9F%E6%9F%A5/</guid>
+      <description></description>
+    </item>
+    <item>
       <title>Adb</title>
       <link>/tags/adb/</link>
       <pubDate>Fri, 15 Nov 2024 14:20:18 +0800</pubDate>
       <guid>/tags/adb/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>调试</title>
+      <link>/tags/%E8%B0%83%E8%AF%95/</link>
+      <pubDate>Fri, 15 Nov 2024 14:20:18 +0800</pubDate>
+      <guid>/tags/%E8%B0%83%E8%AF%95/</guid>
       <description></description>
     </item>
     <item>

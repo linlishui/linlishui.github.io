@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Scroller on 缥缈夏鸢</title>
+    <link>/tags/scroller/</link>
+    <description>Recent content in Scroller on 缥缈夏鸢</description>
+    <generator>Hugo -- 0.138.0</generator>
+    <language>zh-cn</language>
+    <lastBuildDate>Tue, 13 May 2025 15:11:46 +0800</lastBuildDate>
+    <atom:link href="/tags/scroller/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Android View基础知识</title>
+      <link>/posts/android/view_basic/</link>
+      <pubDate>Tue, 13 May 2025 15:11:46 +0800</pubDate>
+      <guid>/posts/android/view_basic/</guid>
+      <description>Android View 基础：位置参数、MotionEvent、TouchSlop、滑动方向与 Scroller 弹性滑动。</description>
+    </item>
+  </channel>
+</rss>

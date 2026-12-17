@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="auto">
+<html lang="zh-cn" dir="auto">
 
 <head>
 	<meta name="generator" content="Hugo 0.138.0"><meta charset="utf-8">
@@ -11,8 +11,6 @@
 <meta name="description" content="Android 开发工程师，持续探索 Agent 应用开发，长期关注全栈能力建设。">
 <meta name="author" content="夏天的小西瓜">
 <link rel="canonical" href="/">
-<meta name="google-site-verification" content="XYZabc">
-<meta name="msvalidate.01" content="XYZabc">
 <link crossorigin="anonymous" href="/assets/css/stylesheet.44278f16c6e7e77192a15a0565fb5b0f220c56128442fcfa6937b4d84456ecf0.css" integrity="sha256-RCePFsbn53GSoVoFZftbDyIMVhKEQvz6aTe02ERW7PA=" rel="preload stylesheet" as="style">
 <link rel="icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -23,7 +21,7 @@
 <meta name="msapplication-TileColor" content="#2e2e33">
 <link rel="alternate" type="application/rss+xml" href="/index.xml">
 <link rel="alternate" type="application/json" href="/index.json">
-<link rel="alternate" hreflang="en" href="/">
+<link rel="alternate" hreflang="zh-cn" href="/">
 <noscript>
     <style>
         #theme-toggle,
@@ -60,11 +58,11 @@
         }
 
     </style>
-</noscript><script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+</noscript><script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
 <script>
 
 const config = {
-    startOnLoad: true,
+    startOnLoad: false,
     theme: "base",
     themeVariables: {
         primaryColor: "#f8fafc",
@@ -90,17 +88,17 @@ const config = {
     }
 };
 mermaid.initialize(config);
-
-
-window.onload = () => {
-    window.mermaid.init(undefined, document.querySelectorAll('.language-mermaid'));
-}
+document.addEventListener('DOMContentLoaded', () => {
+    if (window.mermaid) {
+        window.mermaid.run({ querySelector: '.mermaid' });
+    }
+});
 </script>
 <meta property="og:url" content="/">
   <meta property="og:site_name" content="缥缈夏鸢">
   <meta property="og:title" content="缥缈夏鸢">
   <meta property="og:description" content="Android 开发工程师，持续探索 Agent 应用开发，长期关注全栈能力建设。">
-  <meta property="og:locale" content="en-us">
+  <meta property="og:locale" content="zh-cn">
   <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="缥缈夏鸢">
@@ -207,13 +205,9 @@ window.onload = () => {
     </h2>
   </header>
   <div class="entry-content">
-    <p>简要概述 1. 启动过程 Linux系统的启动过程可以分为5个阶段：
-内核的引导 运行 init 系统初始化 建立终端 用户登录系统 启动流程图:
-graph LR system(操作系统) boot(/boot) init(init进程) run(运行级别) etc(/etc/init.d) user(用户登录) shell(Login shell) system --&gt; boot boot --&gt; init init --&gt; run run --&gt; etc etc --&gt; user user --&gt; shell 2. 目录结构 登录系统后，在当前命令窗口下输入命令：ls /
-根目录文件夹及文件 描述 /bin bin是Binary的缩写, 这个目录存放着最经常使用的命令 /boot 存放的是启动Linux时使用的一些核心文件，包括一些连接文件以及镜像文件 /dev dev是Device(设备)的缩写, 该目录下存放的是Linux的外部设备，在Linux中访问设备的方式和访问文件的方式是相同的 /etc 用来存放所有的系统管理所需要的配置文件和子目录 /home 用户的主目录，在Linux中，每个用户都有一个自己的目录，一般该目录名是以用户的账号命名的 /lib 存放着系统最基本的动态连接共享库，其作用类似于Windows里的dll文件 /lost&#43;found 一般情况下是空的，当系统非法关机后，这里就存放了一些文件 /media linux系统会自动识别一些设备，例如U盘、光驱等等，当识别后，linux会把识别的设备挂载到这个目录下 /mnt 系统提供该目录是为了让用户临时挂载别的文件系统的，我们可以将光驱挂载在/mnt/上，然后进入该目录就可以查看光驱里的内容了 /opt 给主机额外安装软件所摆放的目录。比如你安装一个ORACLE数据库则就可以放到这个目录下。默认是空的 /proc 这个目录的内容不在硬盘上而是在内存里 ,是一个虚拟的目录它是系统内存的映射，可以通过直接访问这个目录来获取系统信息 /root 该目录为系统管理员，也称作超级权限者的用户主目录 /sbin s就是Super User的意思，这里存放的是系统管理员使用的系统管理程序 /srv 该目录存放一些服务启动之后需要提取的数据 /sys 系统文件夹 /tmp 这个目录是用来存放一些临时文件的 /usr 这是一个非常重要的目录，用户的很多应用程序和文件都放在这个目录下，类似于windows下的program files目录/usr/bin：系统用户使用的应用程序/usr/sbin：超级用户使用的比较高级的管理程序和系统守护程序/usr/src：内核源代码默认的放置目录 /var 这个目录中存放着在不断扩充着的东西，我们习惯将那些经常被修改的目录放在这个目录下。包括各种日志文件 3. 文件权限管理 Linux系统是一种典型的多用户系统，不同的用户处于不同的地位，拥有不同的权限。为了保护系统的安全性，Linux系统对不同的用户访问同一文件（包括目录文件）的权限做了不同的规定。 在Linux中我们可以使用ll或者ls –l命令来显示一个文件的属性以及文件所属的用户和组，如：
-...</p>
+    <p>Linux 使用入门：启动过程、目录结构、权限管理、常用命令、解压缩与 Ubuntu 问题集锦。</p>
   </div>
-  <footer class="entry-footer"><span title='2024-11-15 14:38:57 +0800 CST'>November 15, 2024</span>&nbsp;·&nbsp;4 min&nbsp;·&nbsp;843 words&nbsp;·&nbsp;夏天的小西瓜</footer>
+  <footer class="entry-footer"><span title='2024-11-15 14:38:57 +0800 CST'>November 15, 2024</span>&nbsp;·&nbsp;5 min&nbsp;·&nbsp;856 words&nbsp;·&nbsp;夏天的小西瓜</footer>
   <a class="entry-link" aria-label="post link to Linux使用介绍" href="/posts/os/linux/"></a>
 </article>
 
@@ -223,17 +217,9 @@ graph LR system(操作系统) boot(/boot) init(init进程) run(运行级别) etc
     </h2>
   </header>
   <div class="entry-content">
-    <p>概述 Git的本地区域可以划分为如下几个部分：
-工作目录（Working Directory） 暂存目录（也叫做索引，Index) 本地仓库（Repository） 基本用法 1. 常用操作 查找某个字串：git grep -nir [word-regexp]
-基于当前分支创建新分支，并创建对应远程分支与之关联
-基于当前分支创建并切换分支：git checkout -b [branch] 创建新的远程分支：git push origin [branch] 本地分支与远程分支相互关联：git branch --set-upstream-to=origin/&lt;remote_branch&gt; &lt;local_branch&gt; 为当前工程配置本地的用户名和邮箱：
-git config --local user.name &#34;user&#34; git config --local user.email &#34;user@example.com&#34; 全局的文件过滤配置：git config --global core.excludesfile [全局的.gitignore文件]
-全局的钩子目录配置：git config --global core.hookspath [全局的钩子目录位置.git/hooks]
-迁移仓库内所有分支及tag到另一个远程空仓库里
-1.本地创建远程分支：git branch -r | grep -v &#39;\-&gt;&#39; | while read remote; do git branch --track &#34;${remote#origin/}&#34; &#34;$remote&#34;; done 2.将本地所有分支与远程保持同步: git fetch --all &amp;&amp; git pull --all 3.移除之前的origin：git remote remove origin 4.绑定现有的origin：git remote add origin [new_repo.git] 5.提交所有分支代码: git push -u origin --all &amp;&amp; git push -u origin --tags 为release分支进行tag操作
-...</p>
+    <p>Git 入门介绍：常用操作、暂存区域、diff、stash、历史查看、分支标签与 .gitignore 过滤规则。</p>
   </div>
-  <footer class="entry-footer"><span title='2024-11-15 14:30:04 +0800 CST'>November 15, 2024</span>&nbsp;·&nbsp;3 min&nbsp;·&nbsp;531 words&nbsp;·&nbsp;夏天的小西瓜</footer>
+  <footer class="entry-footer"><span title='2024-11-15 14:30:04 +0800 CST'>November 15, 2024</span>&nbsp;·&nbsp;3 min&nbsp;·&nbsp;539 words&nbsp;·&nbsp;夏天的小西瓜</footer>
   <a class="entry-link" aria-label="post link to Git入门介绍" href="/posts/tools/git/"></a>
 </article>
 
@@ -243,12 +229,9 @@ git config --local user.name &#34;user&#34; git config --local user.email &#34;u
     </h2>
   </header>
   <div class="entry-content">
-    <p>简述 adb日志操作 adb logcat日志可分为：main、system、events、radio、crash、kernel类型的log，常用日志过滤命令如下：
-adb logcat -b main adb logcat -b system adb logcat -b events adb logcat -b radio adb logcat -b crash adb logcat -b kernel logcat其它命令补充：
-adb logcat -b events：输出指定buffer的log adb logcat -s “ActivityManager”：输出指定tag的log adb logcat -L：上次重启时的log adb logcat -f [file_path]：将log保存到指定文件 adb logcat -g：缓冲区大小 adb logcat -S：log统计信息 adb shell setprop log.tag.[Tag] {VDIWE}：设置log标签的过滤级别 dmesg或者cat /proc/kmsg：adb shell进入手机后打印内核日志 adb logcat -b events | egrep -i resume_activity：查看执行到resume状态的activity 从Android O开始引入Log的chatty机制，会把中间的重复内容不再打印，而是输出类似 “uid=1000(system) Binder:1453_1D identical 7 lines” ，告知有多少行的日志是一样的，这不是错误，只是减少了重复打印的次数。
-...</p>
+    <p>adb 日常使用：logcat 日志过滤、EventLog、常用调试命令、系统配置读写、dumpsys 与问题排查。</p>
   </div>
-  <footer class="entry-footer"><span title='2024-11-15 14:20:18 +0800 CST'>November 15, 2024</span>&nbsp;·&nbsp;6 min&nbsp;·&nbsp;1158 words&nbsp;·&nbsp;夏天的小西瓜</footer>
+  <footer class="entry-footer"><span title='2024-11-15 14:20:18 +0800 CST'>November 15, 2024</span>&nbsp;·&nbsp;6 min&nbsp;·&nbsp;1166 words&nbsp;·&nbsp;夏天的小西瓜</footer>
   <a class="entry-link" aria-label="post link to adb日常使用" href="/posts/tools/adb/"></a>
 </article>
 
@@ -258,20 +241,15 @@ adb logcat -b events：输出指定buffer的log adb logcat -s “ActivityManager
     </h2>
   </header>
   <div class="entry-content">
-    <p>安装Hugo 不同系统环境安装命令：
-# Ubuntu 环境 ## apt方式。下载版本可能会旧一些 sudo apt update sudo apt install hugo ## deb包方式 uname -i # 64位：x86_64；32位：i686 sudo dpkg -i hugo*.deb # Mac 环境 brew install hugo 查看HUGO版本确认安装成功：
-hugo version 快速开始 可参考文档：Hugo快速入门
-hugo 创建站点： # 说明：my-site 是站点的名称 hugo new site my-site 创建完成后，站点目录 包含以下文件：
-. ├── archetypes/ │ └── default.md &lt;-- default.md是默认的博文模版 ├── assets/ &lt;-- 存放被 Hugo Pipes 处理的文件 ├── content/ &lt;-- 存放markdown文件作为博文内容 ├── data/ &lt;-- 存放 Hugo 处理的数据 ├── i18n/ ├── layouts/ ├── static/ &lt;-- 存放静态文件,例如 图片 CSS JS文件 ├── themes/ &lt;-- 存放不同的主题 └── config.yaml &lt;-- site configuration 创建文章 hugo new content/posts/hugo_intro.md # 指定模板创建内容 hugo new --kind &lt;template&gt; &lt;name&gt; 设置主题（子模块形式） git submodule add --depth=1 https://github.com/adityatelange/hugo-PaperMod.git themes/PaperMod git submodule update --init --recursive # needed when you reclone your repo (submodules may not get cloned automatically) # 重新clone，需要初始化子模块，等同于上面的复合命令 git submodule init git submodule update 这里使用的主题为：PaperMod
-...</p>
+    <p>Hugo 静态站点入门：安装、创建站点、配置主题、分类标签、归档与 Nginx 部署。</p>
   </div>
-  <footer class="entry-footer"><span title='2024-11-14 10:43:59 +0800 CST'>November 14, 2024</span>&nbsp;·&nbsp;2 min&nbsp;·&nbsp;342 words&nbsp;·&nbsp;夏天的小西瓜</footer>
+  <footer class="entry-footer"><span title='2024-11-14 10:43:59 +0800 CST'>November 14, 2024</span>&nbsp;·&nbsp;2 min&nbsp;·&nbsp;416 words&nbsp;·&nbsp;夏天的小西瓜</footer>
   <a class="entry-link" aria-label="post link to Hugo入门使用" href="/posts/hugo_intro/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">
     <a class="prev" href="/page/3/">
-      «&nbsp;Prev&nbsp;
+      «&nbsp;&nbsp;
     </a>
   </nav>
 </footer>

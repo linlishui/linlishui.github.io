@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="auto">
+<html lang="zh-cn" dir="auto">
 
 <head><meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -10,8 +10,6 @@
 <meta name="description" content="Android 开发工程师，持续探索 Agent 应用开发，长期关注全栈能力建设。">
 <meta name="author" content="夏天的小西瓜">
 <link rel="canonical" href="/tags/typescript/">
-<meta name="google-site-verification" content="XYZabc">
-<meta name="msvalidate.01" content="XYZabc">
 <link crossorigin="anonymous" href="/assets/css/stylesheet.44278f16c6e7e77192a15a0565fb5b0f220c56128442fcfa6937b4d84456ecf0.css" integrity="sha256-RCePFsbn53GSoVoFZftbDyIMVhKEQvz6aTe02ERW7PA=" rel="preload stylesheet" as="style">
 <link rel="icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -21,7 +19,7 @@
 <meta name="theme-color" content="#2e2e33">
 <meta name="msapplication-TileColor" content="#2e2e33">
 <link rel="alternate" type="application/rss+xml" href="/tags/typescript/index.xml">
-<link rel="alternate" hreflang="en" href="/tags/typescript/">
+<link rel="alternate" hreflang="zh-cn" href="/tags/typescript/">
 <noscript>
     <style>
         #theme-toggle,
@@ -58,11 +56,11 @@
         }
 
     </style>
-</noscript><script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+</noscript><script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
 <script>
 
 const config = {
-    startOnLoad: true,
+    startOnLoad: false,
     theme: "base",
     themeVariables: {
         primaryColor: "#f8fafc",
@@ -88,17 +86,17 @@ const config = {
     }
 };
 mermaid.initialize(config);
-
-
-window.onload = () => {
-    window.mermaid.init(undefined, document.querySelectorAll('.language-mermaid'));
-}
+document.addEventListener('DOMContentLoaded', () => {
+    if (window.mermaid) {
+        window.mermaid.run({ querySelector: '.mermaid' });
+    }
+});
 </script>
 <meta property="og:url" content="/tags/typescript/">
   <meta property="og:site_name" content="缥缈夏鸢">
   <meta property="og:title" content="TypeScript">
   <meta property="og:description" content="Android 开发工程师，持续探索 Agent 应用开发，长期关注全栈能力建设。">
-  <meta property="og:locale" content="en-us">
+  <meta property="og:locale" content="zh-cn">
   <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="TypeScript">
@@ -205,18 +203,7 @@ window.onload = () => {
     </h2>
   </header>
   <div class="entry-content">
-    <p>上一篇入门文章已经覆盖了基础类型、函数、对象、interface、type、联合类型和可空处理。继续往下学 TypeScript，重点不是记更多语法，而是学会把类型用在真实代码里：接口响应、状态结构、异步结果和公共函数都应该有清晰的类型边界。
-模块导入与文件引用 TypeScript 支持用 export 暴露变量、函数或类型，再用 import 在其他文件中引用：
-// user.ts export type User = { id: number; name: string; }; export function getUserName(user: User): string { return user.name; } // main.ts import { getUserName, type User } from &#34;./user&#34;; const user: User = { id: 1, name: &#34;Tom&#34;, }; console.log(getUserName(user)); 和 Kotlin 按包名导入不同，TypeScript 默认更多是按文件路径导入。&#34;./user&#34; 表示同级目录下的 user.ts，通常可以省略 .ts 后缀。
-如果只引用类型，推荐使用 import type：
-import type { User } from &#34;./user&#34;; 大型项目里也常见路径别名，例如 @/models/user，但这需要在 tsconfig.json 里配置 baseUrl 和 paths。
-泛型是什么 泛型可以简单理解成：把类型也作为参数传进去。
-它解决的核心问题是：代码逻辑可以复用，但类型信息不能丢。
-function wrap&lt;T&gt;(value: T): T[] { return [value]; } const names = wrap(&#34;hello&#34;); // string[] const ids = wrap(100); // number[] 如果不用泛型，很容易退回到 any：
-function wrap(value: any): any[] { return [value]; } 这段代码虽然能运行，但调用方拿不到准确类型提示。
-泛型最常见的使用场景是接口响应：
-type ApiResponse&lt;T&gt; = { code: number; message: string; data: T; }; type User = { id: number; name: string; }; const response: ApiResponse&lt;User&gt; = { code: 0, message: &#34;ok&#34;, data: { id: 1, name: &#34;Tom&#34;, }, }; 可以先记住一句话：泛型不是为了把类型写复杂，而是为了保留“输入、输出、数据结构之间的类型关系”。
-...</p>
+    <p>TypeScript 进阶用法：模块、泛型、类型收窄、工具类型、as const、异步技巧与 any/unknown。</p>
   </div>
   <footer class="entry-footer"><span title='2026-04-09 20:10:00 +0800 CST'>April 9, 2026</span>&nbsp;·&nbsp;4 min&nbsp;·&nbsp;701 words&nbsp;·&nbsp;夏天的小西瓜</footer>
   <a class="entry-link" aria-label="post link to TypeScript进阶用法" href="/posts/typescript/typescript_advanced/"></a>
@@ -228,25 +215,9 @@ type ApiResponse&lt;T&gt; = { code: number; message: string; data: T; }; type Us
     </h2>
   </header>
   <div class="entry-content">
-    <p>TypeScript 是在 JavaScript 基础上增加了类型能力的语言。对初学者来说，先不用纠结太多概念，先把最常见的基础写法掌握住就够了。
-基础类型 TypeScript 可以直接给变量标注类型：
-const name: string = &#34;Tom&#34;; const age: number = 18; const passed: boolean = true; 常见基础类型有：
-string：字符串 number：数字 boolean：布尔值 undefined null 如果类型和赋值不一致，TypeScript 会直接报错。
-const age: number = &#34;18&#34;; // 报错 1. 数组类型 数组有两种常见写法：
-const ids: number[] = [1, 2, 3]; const names: Array&lt;string&gt; = [&#34;Tom&#34;, &#34;Jerry&#34;]; 这两种写法都表示“数组中元素的类型是固定的”。
-例如：
-const scores: number[] = [95, 88, 76]; const cities: string[] = [&#34;Shanghai&#34;, &#34;Beijing&#34;, &#34;Shenzhen&#34;]; 如果往 scores 里放字符串，TypeScript 会报错：
-const scores: number[] = [95, 88, &#34;76&#34;]; // 报错 2. string 类型 string 表示字符串类型，也就是文本内容。
-const username: string = &#34;Tom&#34;; const message: string = &#34;Hello TypeScript&#34;; 一般只要变量里存的是一段文本，就可以考虑使用 string。
-例如下面这些值都属于字符串：
-const city: string = &#34;Shanghai&#34;; const phone: string = &#34;13800138000&#34;; const id: string = &#34;user_1001&#34;; 注意：即使内容看起来像数字，只要你希望它按文本处理，也应该使用 string，例如手机号、订单号、身份证号。
-3. 理解 undefined 与 null undefined 和 null 都表示“没有值”，但它们的使用场景不完全一样。
-undefined：通常表示“还没有值”或“这个字段不存在” null：通常表示“这里明确是空值” 例如：
-let nickname: string | undefined = undefined; let avatar: string | null = null; 可以先这样理解：
-undefined 更像“没提供” null 更像“有这个位置，但现在为空” 在 TypeScript 里，它们通常会和联合类型一起使用：
-...</p>
+    <p>TypeScript 基础用法：基础类型、变量、函数与对象、interface/type、可空处理与异常处理。</p>
   </div>
-  <footer class="entry-footer"><span title='2026-04-09 19:10:00 +0800 CST'>April 9, 2026</span>&nbsp;·&nbsp;4 min&nbsp;·&nbsp;787 words&nbsp;·&nbsp;夏天的小西瓜</footer>
+  <footer class="entry-footer"><span title='2026-04-09 19:10:00 +0800 CST'>April 9, 2026</span>&nbsp;·&nbsp;4 min&nbsp;·&nbsp;790 words&nbsp;·&nbsp;夏天的小西瓜</footer>
   <a class="entry-link" aria-label="post link to TypeScript基础用法" href="/posts/typescript/typescript_intro/"></a>
 </article>
     </main>

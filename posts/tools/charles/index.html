@@ -1,61 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" dir="auto">
+<html lang="zh-cn" dir="auto">
 
 <head><meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <meta name="robots" content="index, follow">
 <title>Charles网络抓包 | 缥缈夏鸢</title>
-<meta name="keywords" content="Charles">
-<meta name="description" content="下载与安装
-Charles官网下载安装包，下载成功后根据指示安装即可
-官网地址： www.charlesproxy.com
-Charles激活码：
-Registered Name: https://zhile.io
-License Key: 48891cf209c6d32bf4
-HTTP代理设置
-1. 设置PC端代理端口号
-在Proxy -&gt; Proxy settings可设置HTTP Proxy的端口号。
-2. 设置手机端代理端口号
-在应用内的Help -&gt; Local IP Address上查看本机的IP地址（en0等标识）
-3. Android手机代理设置
-设置-WLAN，进入已连接WiFi手动设置（端口需与PC端设置端口号一致）
-编辑网络，选择手动代理，输入PC端的IP地址 &#43; Charles配置的端口号。
-当手机进行数据请求时，Charles 将弹出是否允许连接此代理(选择允许 allow)，之后便可进行HTTP抓包。
-HTTPS代理设置
-HTTP的代理设置是抓取不了HTTPS，故需要进行HTTPS代理设置。
-手机上需要安装Charles SSL证书认证，证书下载地址：http://charlesproxy.com/getssl
-
-建议使用Chrome浏览器，其它浏览器有可能报错。
-
-其它下载地址推荐：https://www.charlesproxy.com/assets/legacy-ssl/charles.crt
-1. Charles配置SSL
-选中Proxy -&gt; SSL Proxying Setting选项，开启SSL代理，并添加或移除信任地址（默认端口号443）。
-
-如果拦截所有，则配置主机*，端口号 443
-
-2. Android手机安装证书
-在手机浏览器输入上面的证书下载地址，证书下载成功后，进入设置-安全-加密与凭据-安装证书-CA证书，选择已下载的证书进行安装。
-
-不同安卓手机设置里面选择不同，可自行查找系统安全进入证书安装
-
-3. Android系统证书配置
-上面的方式配置出来的证书是用户类型，如果需要抓取应用release类型的网络日志，则需要配置成系统证书。
-具体步骤如下：
-
-选中Help -&gt; SSL Proxying -&gt; Save Charles Root Certificate...选项
-保存charles-ssl-proxying-certificate.pem到指定目录
-执行openssl x509 -inform PEM -subject_hash_old -in [pem文件路径]，这里最上方一行输出的是“91b45736”
-重命名pem文件，系统的证书名称格式一般为：[pem的hash值].0名称。故笔者这里需要将pem文件命名为91b45736.0
-将重命名后的文件push到如下路径：/system/etc/security/cacerts/
-重启手机，在设置应用上找到信任的凭据,查看系统的CA证书列表，确认是否有Charles Proxy CA存在
-
-
-附上cer转换成pem的命令：openssl x509 -inform DER -in [cer文件] -out [pem文件]">
+<meta name="keywords" content="Charles, 抓包, HTTPS, 代理">
+<meta name="description" content="Charles 网络抓包入门：HTTP/HTTPS 代理配置、证书安装、常用功能与抓包排障注意事项。">
 <meta name="author" content="夏天的小西瓜">
 <link rel="canonical" href="/posts/tools/charles/">
-<meta name="google-site-verification" content="XYZabc">
-<meta name="msvalidate.01" content="XYZabc">
 <link crossorigin="anonymous" href="/assets/css/stylesheet.44278f16c6e7e77192a15a0565fb5b0f220c56128442fcfa6937b4d84456ecf0.css" integrity="sha256-RCePFsbn53GSoVoFZftbDyIMVhKEQvz6aTe02ERW7PA=" rel="preload stylesheet" as="style">
 <link rel="icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -64,7 +18,7 @@ HTTP的代理设置是抓取不了HTTPS，故需要进行HTTPS代理设置。
 <link rel="mask-icon" href="/safari-pinned-tab.svg">
 <meta name="theme-color" content="#2e2e33">
 <meta name="msapplication-TileColor" content="#2e2e33">
-<link rel="alternate" hreflang="en" href="/posts/tools/charles/">
+<link rel="alternate" hreflang="zh-cn" href="/posts/tools/charles/">
 <noscript>
     <style>
         #theme-toggle,
@@ -101,11 +55,11 @@ HTTP的代理设置是抓取不了HTTPS，故需要进行HTTPS代理设置。
         }
 
     </style>
-</noscript><script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+</noscript><script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
 <script>
 
 const config = {
-    startOnLoad: true,
+    startOnLoad: false,
     theme: "base",
     themeVariables: {
         primaryColor: "#f8fafc",
@@ -131,89 +85,28 @@ const config = {
     }
 };
 mermaid.initialize(config);
-
-
-window.onload = () => {
-    window.mermaid.init(undefined, document.querySelectorAll('.language-mermaid'));
-}
+document.addEventListener('DOMContentLoaded', () => {
+    if (window.mermaid) {
+        window.mermaid.run({ querySelector: '.mermaid' });
+    }
+});
 </script>
 <meta property="og:url" content="/posts/tools/charles/">
   <meta property="og:site_name" content="缥缈夏鸢">
   <meta property="og:title" content="Charles网络抓包">
-  <meta property="og:description" content="下载与安装 Charles官网下载安装包，下载成功后根据指示安装即可
-官网地址： www.charlesproxy.com
-Charles激活码：
-Registered Name: https://zhile.io
-License Key: 48891cf209c6d32bf4
-HTTP代理设置 1. 设置PC端代理端口号 在Proxy -&gt; Proxy settings可设置HTTP Proxy的端口号。
-2. 设置手机端代理端口号 在应用内的Help -&gt; Local IP Address上查看本机的IP地址（en0等标识）
-3. Android手机代理设置 设置-WLAN，进入已连接WiFi手动设置（端口需与PC端设置端口号一致）
-编辑网络，选择手动代理，输入PC端的IP地址 &#43; Charles配置的端口号。
-当手机进行数据请求时，Charles 将弹出是否允许连接此代理(选择允许 allow)，之后便可进行HTTP抓包。
-HTTPS代理设置 HTTP的代理设置是抓取不了HTTPS，故需要进行HTTPS代理设置。
-手机上需要安装Charles SSL证书认证，证书下载地址：http://charlesproxy.com/getssl
-建议使用Chrome浏览器，其它浏览器有可能报错。
-其它下载地址推荐：https://www.charlesproxy.com/assets/legacy-ssl/charles.crt
-1. Charles配置SSL 选中Proxy -&gt; SSL Proxying Setting选项，开启SSL代理，并添加或移除信任地址（默认端口号443）。
-如果拦截所有，则配置主机*，端口号 443
-2. Android手机安装证书 在手机浏览器输入上面的证书下载地址，证书下载成功后，进入设置-安全-加密与凭据-安装证书-CA证书，选择已下载的证书进行安装。
-不同安卓手机设置里面选择不同，可自行查找系统安全进入证书安装
-3. Android系统证书配置 上面的方式配置出来的证书是用户类型，如果需要抓取应用release类型的网络日志，则需要配置成系统证书。
-具体步骤如下：
-选中Help -&gt; SSL Proxying -&gt; Save Charles Root Certificate...选项 保存charles-ssl-proxying-certificate.pem到指定目录 执行openssl x509 -inform PEM -subject_hash_old -in [pem文件路径]，这里最上方一行输出的是“91b45736” 重命名pem文件，系统的证书名称格式一般为：[pem的hash值].0名称。故笔者这里需要将pem文件命名为91b45736.0 将重命名后的文件push到如下路径：/system/etc/security/cacerts/ 重启手机，在设置应用上找到信任的凭据,查看系统的CA证书列表，确认是否有Charles Proxy CA存在 附上cer转换成pem的命令：openssl x509 -inform DER -in [cer文件] -out [pem文件]">
-  <meta property="og:locale" content="en-us">
+  <meta property="og:description" content="Charles 网络抓包入门：HTTP/HTTPS 代理配置、证书安装、常用功能与抓包排障注意事项。">
+  <meta property="og:locale" content="zh-cn">
   <meta property="og:type" content="article">
     <meta property="article:section" content="posts">
     <meta property="article:published_time" content="2025-01-22T17:27:21+08:00">
     <meta property="article:modified_time" content="2025-01-22T17:27:21+08:00">
     <meta property="article:tag" content="Charles">
+    <meta property="article:tag" content="抓包">
+    <meta property="article:tag" content="HTTPS">
+    <meta property="article:tag" content="代理">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Charles网络抓包">
-<meta name="twitter:description" content="下载与安装
-Charles官网下载安装包，下载成功后根据指示安装即可
-官网地址： www.charlesproxy.com
-Charles激活码：
-Registered Name: https://zhile.io
-License Key: 48891cf209c6d32bf4
-HTTP代理设置
-1. 设置PC端代理端口号
-在Proxy -&gt; Proxy settings可设置HTTP Proxy的端口号。
-2. 设置手机端代理端口号
-在应用内的Help -&gt; Local IP Address上查看本机的IP地址（en0等标识）
-3. Android手机代理设置
-设置-WLAN，进入已连接WiFi手动设置（端口需与PC端设置端口号一致）
-编辑网络，选择手动代理，输入PC端的IP地址 &#43; Charles配置的端口号。
-当手机进行数据请求时，Charles 将弹出是否允许连接此代理(选择允许 allow)，之后便可进行HTTP抓包。
-HTTPS代理设置
-HTTP的代理设置是抓取不了HTTPS，故需要进行HTTPS代理设置。
-手机上需要安装Charles SSL证书认证，证书下载地址：http://charlesproxy.com/getssl
-
-建议使用Chrome浏览器，其它浏览器有可能报错。
-
-其它下载地址推荐：https://www.charlesproxy.com/assets/legacy-ssl/charles.crt
-1. Charles配置SSL
-选中Proxy -&gt; SSL Proxying Setting选项，开启SSL代理，并添加或移除信任地址（默认端口号443）。
-
-如果拦截所有，则配置主机*，端口号 443
-
-2. Android手机安装证书
-在手机浏览器输入上面的证书下载地址，证书下载成功后，进入设置-安全-加密与凭据-安装证书-CA证书，选择已下载的证书进行安装。
-
-不同安卓手机设置里面选择不同，可自行查找系统安全进入证书安装
-
-3. Android系统证书配置
-上面的方式配置出来的证书是用户类型，如果需要抓取应用release类型的网络日志，则需要配置成系统证书。
-具体步骤如下：
-
-选中Help -&gt; SSL Proxying -&gt; Save Charles Root Certificate...选项
-保存charles-ssl-proxying-certificate.pem到指定目录
-执行openssl x509 -inform PEM -subject_hash_old -in [pem文件路径]，这里最上方一行输出的是“91b45736”
-重命名pem文件，系统的证书名称格式一般为：[pem的hash值].0名称。故笔者这里需要将pem文件命名为91b45736.0
-将重命名后的文件push到如下路径：/system/etc/security/cacerts/
-重启手机，在设置应用上找到信任的凭据,查看系统的CA证书列表，确认是否有Charles Proxy CA存在
-
-
-附上cer转换成pem的命令：openssl x509 -inform DER -in [cer文件] -out [pem文件]">
+<meta name="twitter:description" content="Charles 网络抓包入门：HTTP/HTTPS 代理配置、证书安装、常用功能与抓包排障注意事项。">
 
 
 <script type="application/ld+json">
@@ -242,13 +135,13 @@ HTTP的代理设置是抓取不了HTTPS，故需要进行HTTPS代理设置。
   "@type": "BlogPosting",
   "headline": "Charles网络抓包",
   "name": "Charles网络抓包",
-  "description": "下载与安装 Charles官网下载安装包，下载成功后根据指示安装即可\n官网地址： www.charlesproxy.com\nCharles激活码：\nRegistered Name: https://zhile.io\nLicense Key: 48891cf209c6d32bf4\nHTTP代理设置 1. 设置PC端代理端口号 在Proxy -\u0026gt; Proxy settings可设置HTTP Proxy的端口号。\n2. 设置手机端代理端口号 在应用内的Help -\u0026gt; Local IP Address上查看本机的IP地址（en0等标识）\n3. Android手机代理设置 设置-WLAN，进入已连接WiFi手动设置（端口需与PC端设置端口号一致）\n编辑网络，选择手动代理，输入PC端的IP地址 + Charles配置的端口号。\n当手机进行数据请求时，Charles 将弹出是否允许连接此代理(选择允许 allow)，之后便可进行HTTP抓包。\nHTTPS代理设置 HTTP的代理设置是抓取不了HTTPS，故需要进行HTTPS代理设置。\n手机上需要安装Charles SSL证书认证，证书下载地址：http://charlesproxy.com/getssl\n建议使用Chrome浏览器，其它浏览器有可能报错。\n其它下载地址推荐：https://www.charlesproxy.com/assets/legacy-ssl/charles.crt\n1. Charles配置SSL 选中Proxy -\u0026gt; SSL Proxying Setting选项，开启SSL代理，并添加或移除信任地址（默认端口号443）。\n如果拦截所有，则配置主机*，端口号 443\n2. Android手机安装证书 在手机浏览器输入上面的证书下载地址，证书下载成功后，进入设置-安全-加密与凭据-安装证书-CA证书，选择已下载的证书进行安装。\n不同安卓手机设置里面选择不同，可自行查找系统安全进入证书安装\n3. Android系统证书配置 上面的方式配置出来的证书是用户类型，如果需要抓取应用release类型的网络日志，则需要配置成系统证书。\n具体步骤如下：\n选中Help -\u0026gt; SSL Proxying -\u0026gt; Save Charles Root Certificate...选项 保存charles-ssl-proxying-certificate.pem到指定目录 执行openssl x509 -inform PEM -subject_hash_old -in [pem文件路径]，这里最上方一行输出的是“91b45736” 重命名pem文件，系统的证书名称格式一般为：[pem的hash值].0名称。故笔者这里需要将pem文件命名为91b45736.0 将重命名后的文件push到如下路径：/system/etc/security/cacerts/ 重启手机，在设置应用上找到信任的凭据,查看系统的CA证书列表，确认是否有Charles Proxy CA存在 附上cer转换成pem的命令：openssl x509 -inform DER -in [cer文件] -out [pem文件]\n",
+  "description": "Charles 网络抓包入门：HTTP/HTTPS 代理配置、证书安装、常用功能与抓包排障注意事项。",
   "keywords": [
-    "Charles"
+    "Charles", "抓包", "HTTPS", "代理"
   ],
-  "articleBody": "下载与安装 Charles官网下载安装包，下载成功后根据指示安装即可\n官网地址： www.charlesproxy.com\nCharles激活码：\nRegistered Name: https://zhile.io\nLicense Key: 48891cf209c6d32bf4\nHTTP代理设置 1. 设置PC端代理端口号 在Proxy -\u003e Proxy settings可设置HTTP Proxy的端口号。\n2. 设置手机端代理端口号 在应用内的Help -\u003e Local IP Address上查看本机的IP地址（en0等标识）\n3. Android手机代理设置 设置-WLAN，进入已连接WiFi手动设置（端口需与PC端设置端口号一致）\n编辑网络，选择手动代理，输入PC端的IP地址 + Charles配置的端口号。\n当手机进行数据请求时，Charles 将弹出是否允许连接此代理(选择允许 allow)，之后便可进行HTTP抓包。\nHTTPS代理设置 HTTP的代理设置是抓取不了HTTPS，故需要进行HTTPS代理设置。\n手机上需要安装Charles SSL证书认证，证书下载地址：http://charlesproxy.com/getssl\n建议使用Chrome浏览器，其它浏览器有可能报错。\n其它下载地址推荐：https://www.charlesproxy.com/assets/legacy-ssl/charles.crt\n1. Charles配置SSL 选中Proxy -\u003e SSL Proxying Setting选项，开启SSL代理，并添加或移除信任地址（默认端口号443）。\n如果拦截所有，则配置主机*，端口号 443\n2. Android手机安装证书 在手机浏览器输入上面的证书下载地址，证书下载成功后，进入设置-安全-加密与凭据-安装证书-CA证书，选择已下载的证书进行安装。\n不同安卓手机设置里面选择不同，可自行查找系统安全进入证书安装\n3. Android系统证书配置 上面的方式配置出来的证书是用户类型，如果需要抓取应用release类型的网络日志，则需要配置成系统证书。\n具体步骤如下：\n选中Help -\u003e SSL Proxying -\u003e Save Charles Root Certificate...选项 保存charles-ssl-proxying-certificate.pem到指定目录 执行openssl x509 -inform PEM -subject_hash_old -in [pem文件路径]，这里最上方一行输出的是“91b45736” 重命名pem文件，系统的证书名称格式一般为：[pem的hash值].0名称。故笔者这里需要将pem文件命名为91b45736.0 将重命名后的文件push到如下路径：/system/etc/security/cacerts/ 重启手机，在设置应用上找到信任的凭据,查看系统的CA证书列表，确认是否有Charles Proxy CA存在 附上cer转换成pem的命令：openssl x509 -inform DER -in [cer文件] -out [pem文件]\nCharles的使用 浏览视图可分为：Structure 和 Sequence\n常用的操作有：\n专注视图：在侧边栏对某个地址进行右键 -\u003e Focus操作，这样会按当前host及其它host进行分类，从而更专注于当前的host类别请求内容。 重复请求：在侧边栏对某个地址进行右键 -\u003e Repeat操作，可重复选中的请求。另外Repeat Advanced可配置多次重复请求，相当于简单的压测。 重定向：打开Tools -\u003e Map Remote页面，开启重定向，添加需要映射的host地址，这样在不改变包体的情况下完成host切换。 网速模拟：打开Proxy -\u003e Throttle Settings页面，进行网速模拟配置。再通过Proxy -\u003e start(stop) Throttling开启或关闭网速模拟环境。 修改请求：在侧边栏对某个地址进行右键 -\u003e Compose操作，可重新组装参数并请求。 ",
-  "wordCount" : "114",
-  "inLanguage": "en",
+  "articleBody": "Charles 是常用的 HTTP/HTTPS 抓包与调试代理工具，适合排查接口请求、响应内容、重定向和弱网表现。本文整理从安装、代理配置到 HTTPS 证书与常见问题的基本流程。\n下载与安装 Charles 官网下载安装包，根据提示安装即可。\n官网地址：www.charlesproxy.com\nHTTP代理设置 1. 设置PC端代理端口号 在 Proxy -\u003e Proxy Settings 中设置 HTTP Proxy 的端口号（默认通常为 8888）。\n2. 设置手机端代理地址 在 Help -\u003e Local IP Address 中查看本机 IP 地址（如 en0 对应的地址）。\n3. Android手机代理设置 在手机「设置 -\u003e WLAN」中进入已连接 Wi-Fi 的手动代理配置，输入 PC 端 IP 地址和 Charles 配置的端口号，端口需与 PC 端一致。\n手机发起请求时，Charles 会弹出是否允许连接此代理的提示，选择 Allow 后即可开始抓包。注意手机与电脑需要在同一局域网内，且手机开启代理后可能无法通过移动数据上网。\nHTTPS代理设置 HTTP 代理无法直接查看 HTTPS 明文，需要安装并信任 Charles 根证书。\n手机浏览器访问证书下载地址：http://charlesproxy.com/getssl，或在 Charles 中选择 Help -\u003e SSL Proxying -\u003e Save Charles Root Certificate... 导出证书。\n1. Charles配置SSL 选中 Proxy -\u003e SSL Proxying Settings，开启 SSL Proxying，并添加需要拦截的主机和端口（默认端口 443）。\n如果希望拦截所有 HTTPS 请求，可配置主机 *、端口 443；实际调试时建议只添加目标域名，避免无关流量过多。\n2. Android手机安装证书 在手机浏览器下载证书后，进入「设置 -\u003e 安全 -\u003e 加密与凭据 -\u003e 安装证书 -\u003e CA 证书」选择已下载的证书安装。\n不同 Android 品牌的菜单位置略有差异，可在系统设置中搜索「证书」进入。\n3. Android系统证书配置 通过系统设置安装的证书属于用户证书。Android 7.0（API 24）及以上版本中，应用默认只信任系统证书，普通 release 包不会信任用户证书。需要抓取应用 HTTPS 请求时，可考虑以下方式：\n在 debug 包的 network_security_config.xml 中配置信任用户证书（ 或指定 ），适合调试自有应用。 在已 root 的设备上将证书安装为系统证书。 系统证书安装步骤：\n选中 Help -\u003e SSL Proxying -\u003e Save Charles Root Certificate...，保存 charles-ssl-proxying-certificate.pem 到指定目录。 执行 openssl x509 -inform PEM -subject_hash_old -in [pem文件路径]，取最上方一行输出的 hash，例如 91b45736。 将 pem 文件重命名为 [hash].0，例如 91b45736.0。 将文件 push 到 /system/etc/security/cacerts/（Android 10+ 使用动态分区时需相应处理挂载）。 重启手机，在「信任的凭据」中确认 Charles Proxy CA 已存在。 附：cer 转 pem 命令：openssl x509 -inform DER -in [cer文件] -out [pem文件]\n4. iOS设备说明 iOS 安装证书后还需要在「设置 -\u003e 通用 -\u003e 关于本机 -\u003e 证书信任设置」中手动开启对 Charles 根证书的完全信任。\nCharles的使用 浏览视图可分为 Structure 和 Sequence，常用的操作有：\n专注视图：在侧边栏对某个地址 右键 -\u003e Focus，按当前 host 分类展示，便于专注目标域名请求。 重复请求：在侧边栏对某个地址 右键 -\u003e Repeat 可重复选中请求；Repeat Advanced 可配置多次重复请求，相当于简单压测。 重定向：打开 Tools -\u003e Map Remote，添加映射地址，可以在不改包体的情况下完成 host 切换。 网速模拟：打开 Proxy -\u003e Throttle Settings 配置网速模拟，再通过 Proxy -\u003e Start/Stop Throttling 开启或关闭。 修改请求：在侧边栏对某个地址 右键 -\u003e Compose，可重新组装参数并发送请求。 常见坑点 手机无法上网或全部请求失败：检查手机与电脑是否在同一局域网、代理 IP/端口是否正确、Charles 是否允许了该设备连接，以及电脑防火墙是否拦截代理端口。 HTTPS 请求显示 unknown 或无法解密：确认 SSL Proxying Settings 已添加目标 host，手机已安装并信任证书，且应用没有使用 SSL Pinning。 Android 应用不信任用户证书：Android 7.0+ 默认不信任用户证书；需要按前文配置 network_security_config.xml、使用系统证书或选择测试包。 只抓到部分域名：检查是否只开启了指定 host 的 SSL 代理，或在侧边栏使用了 Focus 过滤。 关闭 Charles 后无法上网：清理手机和电脑的代理设置，避免指向已关闭的代理端口。 小结 Charles 抓包的核心流程是：配置代理 -\u003e 安装并信任证书 -\u003e 开启 SSL Proxying -\u003e 按目标域名过滤并分析请求。遇到抓不到 HTTPS 或应用请求失败时，优先排查代理连通性、证书信任范围和 SSL Pinning。\n",
+  "wordCount" : "274",
+  "inLanguage": "zh-cn",
   "datePublished": "2025-01-22T17:27:21+08:00",
   "dateModified": "2025-01-22T17:27:21+08:00",
   "author":[{
@@ -357,7 +250,7 @@ HTTP的代理设置是抓取不了HTTPS，故需要进行HTTPS代理设置。
     <h1 class="post-title entry-hint-parent">
       Charles网络抓包
     </h1>
-    <div class="post-meta"><span title='2025-01-22 17:27:21 +0800 CST'>January 22, 2025</span>&nbsp;·&nbsp;1 min&nbsp;·&nbsp;114 words&nbsp;·&nbsp;夏天的小西瓜
+    <div class="post-meta"><span title='2025-01-22 17:27:21 +0800 CST'>January 22, 2025</span>&nbsp;·&nbsp;2 min&nbsp;·&nbsp;274 words&nbsp;·&nbsp;夏天的小西瓜
 
 </div>
   </header> <aside id="toc-container" class="toc-container wide">
@@ -376,7 +269,7 @@ HTTP的代理设置是抓取不了HTTPS，故需要进行HTTPS代理设置。
                     <li>
                         <a href="#1-%e8%ae%be%e7%bd%aepc%e7%ab%af%e4%bb%a3%e7%90%86%e7%ab%af%e5%8f%a3%e5%8f%b7" aria-label="1. 设置PC端代理端口号">1. 设置PC端代理端口号</a></li>
                     <li>
-                        <a href="#2-%e8%ae%be%e7%bd%ae%e6%89%8b%e6%9c%ba%e7%ab%af%e4%bb%a3%e7%90%86%e7%ab%af%e5%8f%a3%e5%8f%b7" aria-label="2. 设置手机端代理端口号">2. 设置手机端代理端口号</a></li>
+                        <a href="#2-%e8%ae%be%e7%bd%ae%e6%89%8b%e6%9c%ba%e7%ab%af%e4%bb%a3%e7%90%86%e5%9c%b0%e5%9d%80" aria-label="2. 设置手机端代理地址">2. 设置手机端代理地址</a></li>
                     <li>
                         <a href="#3-android%e6%89%8b%e6%9c%ba%e4%bb%a3%e7%90%86%e8%ae%be%e7%bd%ae" aria-label="3. Android手机代理设置">3. Android手机代理设置</a></li></ul>
                     </li>
@@ -388,10 +281,16 @@ HTTP的代理设置是抓取不了HTTPS，故需要进行HTTPS代理设置。
                     <li>
                         <a href="#2-android%e6%89%8b%e6%9c%ba%e5%ae%89%e8%a3%85%e8%af%81%e4%b9%a6" aria-label="2. Android手机安装证书">2. Android手机安装证书</a></li>
                     <li>
-                        <a href="#3-android%e7%b3%bb%e7%bb%9f%e8%af%81%e4%b9%a6%e9%85%8d%e7%bd%ae" aria-label="3. Android系统证书配置">3. Android系统证书配置</a></li></ul>
+                        <a href="#3-android%e7%b3%bb%e7%bb%9f%e8%af%81%e4%b9%a6%e9%85%8d%e7%bd%ae" aria-label="3. Android系统证书配置">3. Android系统证书配置</a></li>
+                    <li>
+                        <a href="#4-ios%e8%ae%be%e5%a4%87%e8%af%b4%e6%98%8e" aria-label="4. iOS设备说明">4. iOS设备说明</a></li></ul>
                     </li>
                     <li>
-                        <a href="#charles%e7%9a%84%e4%bd%bf%e7%94%a8" aria-label="Charles的使用">Charles的使用</a>
+                        <a href="#charles%e7%9a%84%e4%bd%bf%e7%94%a8" aria-label="Charles的使用">Charles的使用</a></li>
+                    <li>
+                        <a href="#%e5%b8%b8%e8%a7%81%e5%9d%91%e7%82%b9" aria-label="常见坑点">常见坑点</a></li>
+                    <li>
+                        <a href="#%e5%b0%8f%e7%bb%93" aria-label="小结">小结</a>
                     </li>
                 </ul>
             </div>
@@ -458,62 +357,65 @@ HTTP的代理设置是抓取不了HTTPS，故需要进行HTTPS代理设置。
     }
 </script>
 
-  <div class="post-content"><h2 id="下载与安装">下载与安装<a hidden class="anchor" aria-hidden="true" href="#下载与安装">#</a></h2>
-<p>Charles官网下载安装包，下载成功后根据指示安装即可</p>
-<p>官网地址： <a href="https://www.charlesproxy.com/">www.charlesproxy.com</a></p>
-<p>Charles激活码：</p>
-<p>Registered Name: <code>https://zhile.io</code></p>
-<p>License Key: <code>48891cf209c6d32bf4</code></p>
+  <div class="post-content"><p>Charles 是常用的 HTTP/HTTPS 抓包与调试代理工具，适合排查接口请求、响应内容、重定向和弱网表现。本文整理从安装、代理配置到 HTTPS 证书与常见问题的基本流程。</p>
+<h2 id="下载与安装">下载与安装<a hidden class="anchor" aria-hidden="true" href="#下载与安装">#</a></h2>
+<p>Charles 官网下载安装包，根据提示安装即可。</p>
+<p>官网地址：<a href="https://www.charlesproxy.com/">www.charlesproxy.com</a></p>
 <h2 id="http代理设置">HTTP代理设置<a hidden class="anchor" aria-hidden="true" href="#http代理设置">#</a></h2>
 <h3 id="1-设置pc端代理端口号">1. 设置PC端代理端口号<a hidden class="anchor" aria-hidden="true" href="#1-设置pc端代理端口号">#</a></h3>
-<p>在<code>Proxy -&gt; Proxy settings</code>可设置HTTP Proxy的端口号。</p>
-<h3 id="2-设置手机端代理端口号">2. 设置手机端代理端口号<a hidden class="anchor" aria-hidden="true" href="#2-设置手机端代理端口号">#</a></h3>
-<p>在应用内的<code>Help -&gt; Local IP Address</code>上查看本机的IP地址（en0等标识）</p>
+<p>在 <code>Proxy -&gt; Proxy Settings</code> 中设置 HTTP Proxy 的端口号（默认通常为 <code>8888</code>）。</p>
+<h3 id="2-设置手机端代理地址">2. 设置手机端代理地址<a hidden class="anchor" aria-hidden="true" href="#2-设置手机端代理地址">#</a></h3>
+<p>在 <code>Help -&gt; Local IP Address</code> 中查看本机 IP 地址（如 <code>en0</code> 对应的地址）。</p>
 <h3 id="3-android手机代理设置">3. Android手机代理设置<a hidden class="anchor" aria-hidden="true" href="#3-android手机代理设置">#</a></h3>
-<p>设置-WLAN，进入已连接WiFi手动设置（端口需与PC端设置端口号一致）</p>
-<p>编辑网络，选择手动代理，输入PC端的IP地址 + Charles配置的端口号。</p>
-<p>当手机进行数据请求时，Charles 将弹出是否允许连接此代理(选择允许 allow)，之后便可进行HTTP抓包。</p>
+<p>在手机「设置 -&gt; WLAN」中进入已连接 Wi-Fi 的手动代理配置，输入 PC 端 IP 地址和 Charles 配置的端口号，端口需与 PC 端一致。</p>
+<p>手机发起请求时，Charles 会弹出是否允许连接此代理的提示，选择 <code>Allow</code> 后即可开始抓包。注意手机与电脑需要在同一局域网内，且手机开启代理后可能无法通过移动数据上网。</p>
 <h2 id="https代理设置">HTTPS代理设置<a hidden class="anchor" aria-hidden="true" href="#https代理设置">#</a></h2>
-<p>HTTP的代理设置是抓取不了HTTPS，故需要进行HTTPS代理设置。</p>
-<p>手机上需要安装Charles SSL证书认证，证书下载地址：<code>http://charlesproxy.com/getssl</code></p>
-<blockquote>
-<p>建议使用Chrome浏览器，其它浏览器有可能报错。</p>
-</blockquote>
-<p>其它下载地址推荐：https://www.charlesproxy.com/assets/legacy-ssl/charles.crt</p>
+<p>HTTP 代理无法直接查看 HTTPS 明文，需要安装并信任 Charles 根证书。</p>
+<p>手机浏览器访问证书下载地址：<code>http://charlesproxy.com/getssl</code>，或在 Charles 中选择 <code>Help -&gt; SSL Proxying -&gt; Save Charles Root Certificate...</code> 导出证书。</p>
 <h3 id="1-charles配置ssl">1. Charles配置SSL<a hidden class="anchor" aria-hidden="true" href="#1-charles配置ssl">#</a></h3>
-<p>选中<code>Proxy -&gt; SSL Proxying Setting</code>选项，开启SSL代理，并添加或移除信任地址（默认端口号443）。</p>
-<blockquote>
-<p>如果拦截所有，则配置主机<code>*</code>，端口号 <strong>443</strong></p>
-</blockquote>
+<p>选中 <code>Proxy -&gt; SSL Proxying Settings</code>，开启 SSL Proxying，并添加需要拦截的主机和端口（默认端口 <code>443</code>）。</p>
+<p>如果希望拦截所有 HTTPS 请求，可配置主机 <code>*</code>、端口 <code>443</code>；实际调试时建议只添加目标域名，避免无关流量过多。</p>
 <h3 id="2-android手机安装证书">2. Android手机安装证书<a hidden class="anchor" aria-hidden="true" href="#2-android手机安装证书">#</a></h3>
-<p>在手机浏览器输入上面的证书下载地址，证书下载成功后，进入<code>设置-安全-加密与凭据-安装证书-CA证书</code>，选择已下载的证书进行安装。</p>
-<blockquote>
-<p>不同安卓手机设置里面选择不同，可自行查找系统安全进入证书安装</p>
-</blockquote>
+<p>在手机浏览器下载证书后，进入「设置 -&gt; 安全 -&gt; 加密与凭据 -&gt; 安装证书 -&gt; CA 证书」选择已下载的证书安装。</p>
+<p>不同 Android 品牌的菜单位置略有差异，可在系统设置中搜索「证书」进入。</p>
 <h3 id="3-android系统证书配置">3. Android系统证书配置<a hidden class="anchor" aria-hidden="true" href="#3-android系统证书配置">#</a></h3>
-<p>上面的方式配置出来的证书是用户类型，如果需要抓取应用release类型的网络日志，则需要配置成系统证书。</p>
-<p>具体步骤如下：</p>
+<p>通过系统设置安装的证书属于<strong>用户证书</strong>。Android 7.0（API 24）及以上版本中，应用默认只信任系统证书，普通 release 包不会信任用户证书。需要抓取应用 HTTPS 请求时，可考虑以下方式：</p>
 <ol>
-<li>选中<code>Help -&gt; SSL Proxying -&gt; Save Charles Root Certificate...</code>选项</li>
-<li>保存<code>charles-ssl-proxying-certificate.pem</code>到指定目录</li>
-<li>执行<code>openssl x509 -inform PEM -subject_hash_old -in [pem文件路径]</code>，这里最上方一行输出的是“91b45736”</li>
-<li>重命名pem文件，系统的证书名称格式一般为：<code>[pem的hash值].0</code>名称。故笔者这里需要将pem文件命名为<code>91b45736.0</code></li>
-<li>将重命名后的文件push到如下路径：<strong>/system/etc/security/cacerts/</strong></li>
-<li>重启手机，在设置应用上找到<code>信任的凭据</code>,查看系统的CA证书列表，确认是否有Charles Proxy CA存在</li>
+<li>在 debug 包的 <code>network_security_config.xml</code> 中配置信任用户证书（<code>&lt;debug-overrides&gt;</code> 或指定 <code>&lt;certificates src=&quot;user&quot; /&gt;</code>），适合调试自有应用。</li>
+<li>在已 root 的设备上将证书安装为系统证书。</li>
+</ol>
+<p>系统证书安装步骤：</p>
+<ol>
+<li>选中 <code>Help -&gt; SSL Proxying -&gt; Save Charles Root Certificate...</code>，保存 <code>charles-ssl-proxying-certificate.pem</code> 到指定目录。</li>
+<li>执行 <code>openssl x509 -inform PEM -subject_hash_old -in [pem文件路径]</code>，取最上方一行输出的 hash，例如 <code>91b45736</code>。</li>
+<li>将 pem 文件重命名为 <code>[hash].0</code>，例如 <code>91b45736.0</code>。</li>
+<li>将文件 push 到 <code>/system/etc/security/cacerts/</code>（Android 10+ 使用动态分区时需相应处理挂载）。</li>
+<li>重启手机，在「信任的凭据」中确认 Charles Proxy CA 已存在。</li>
 </ol>
 <blockquote>
-<p>附上cer转换成pem的命令：<code>openssl x509 -inform DER -in [cer文件] -out [pem文件]</code></p>
+<p>附：cer 转 pem 命令：<code>openssl x509 -inform DER -in [cer文件] -out [pem文件]</code></p>
 </blockquote>
+<h3 id="4-ios设备说明">4. iOS设备说明<a hidden class="anchor" aria-hidden="true" href="#4-ios设备说明">#</a></h3>
+<p>iOS 安装证书后还需要在「设置 -&gt; 通用 -&gt; 关于本机 -&gt; 证书信任设置」中手动开启对 Charles 根证书的完全信任。</p>
 <h2 id="charles的使用">Charles的使用<a hidden class="anchor" aria-hidden="true" href="#charles的使用">#</a></h2>
-<p>浏览视图可分为：Structure 和 Sequence</p>
-<p>常用的操作有：</p>
+<p>浏览视图可分为 <code>Structure</code> 和 <code>Sequence</code>，常用的操作有：</p>
 <ul>
-<li>专注视图：在侧边栏对某个地址进行<code>右键 -&gt; Focus</code>操作，这样会按当前host及其它host进行分类，从而更专注于当前的host类别请求内容。</li>
-<li>重复请求：在侧边栏对某个地址进行<code>右键 -&gt; Repeat</code>操作，可重复选中的请求。另外<code>Repeat Advanced</code>可配置多次重复请求，相当于简单的压测。</li>
-<li>重定向：打开<code>Tools -&gt; Map Remote</code>页面，开启重定向，添加需要映射的host地址，这样在不改变包体的情况下完成host切换。</li>
-<li>网速模拟：打开<code>Proxy -&gt; Throttle Settings</code>页面，进行网速模拟配置。再通过<code>Proxy -&gt; start(stop) Throttling</code>开启或关闭网速模拟环境。</li>
-<li>修改请求：在侧边栏对某个地址进行<code>右键 -&gt; Compose</code>操作，可重新组装参数并请求。</li>
+<li><strong>专注视图</strong>：在侧边栏对某个地址 <code>右键 -&gt; Focus</code>，按当前 host 分类展示，便于专注目标域名请求。</li>
+<li><strong>重复请求</strong>：在侧边栏对某个地址 <code>右键 -&gt; Repeat</code> 可重复选中请求；<code>Repeat Advanced</code> 可配置多次重复请求，相当于简单压测。</li>
+<li><strong>重定向</strong>：打开 <code>Tools -&gt; Map Remote</code>，添加映射地址，可以在不改包体的情况下完成 host 切换。</li>
+<li><strong>网速模拟</strong>：打开 <code>Proxy -&gt; Throttle Settings</code> 配置网速模拟，再通过 <code>Proxy -&gt; Start/Stop Throttling</code> 开启或关闭。</li>
+<li><strong>修改请求</strong>：在侧边栏对某个地址 <code>右键 -&gt; Compose</code>，可重新组装参数并发送请求。</li>
 </ul>
+<h2 id="常见坑点">常见坑点<a hidden class="anchor" aria-hidden="true" href="#常见坑点">#</a></h2>
+<ol>
+<li><strong>手机无法上网或全部请求失败</strong>：检查手机与电脑是否在同一局域网、代理 IP/端口是否正确、Charles 是否允许了该设备连接，以及电脑防火墙是否拦截代理端口。</li>
+<li><strong>HTTPS 请求显示 <code>unknown</code> 或无法解密</strong>：确认 SSL Proxying Settings 已添加目标 host，手机已安装并信任证书，且应用没有使用 SSL Pinning。</li>
+<li><strong>Android 应用不信任用户证书</strong>：Android 7.0+ 默认不信任用户证书；需要按前文配置 <code>network_security_config.xml</code>、使用系统证书或选择测试包。</li>
+<li><strong>只抓到部分域名</strong>：检查是否只开启了指定 host 的 SSL 代理，或在侧边栏使用了 Focus 过滤。</li>
+<li><strong>关闭 Charles 后无法上网</strong>：清理手机和电脑的代理设置，避免指向已关闭的代理端口。</li>
+</ol>
+<h2 id="小结">小结<a hidden class="anchor" aria-hidden="true" href="#小结">#</a></h2>
+<p>Charles 抓包的核心流程是：配置代理 -&gt; 安装并信任证书 -&gt; 开启 SSL Proxying -&gt; 按目标域名过滤并分析请求。遇到抓不到 HTTPS 或应用请求失败时，优先排查代理连通性、证书信任范围和 SSL Pinning。</p>
 
 
   </div>
@@ -521,17 +423,20 @@ HTTP的代理设置是抓取不了HTTPS，故需要进行HTTPS代理设置。
   <footer class="post-footer">
     <ul class="post-tags">
       <li><a href="/tags/charles/">Charles</a></li>
+      <li><a href="/tags/%E6%8A%93%E5%8C%85/">抓包</a></li>
+      <li><a href="/tags/https/">HTTPS</a></li>
+      <li><a href="/tags/%E4%BB%A3%E7%90%86/">代理</a></li>
     </ul>
 <nav class="paginav">
   <a class="prev" href="/posts/android/view_basic/">
-    <span class="title">« Prev</span>
+    <span class="title">« </span>
     <br>
     <span>Android View基础知识</span>
   </a>
   <a class="next" href="/posts/tools/openvpn/">
-    <span class="title">Next »</span>
+    <span class="title"> »</span>
     <br>
-    <span>openVPN</span>
+    <span>OpenVPN 服务端与客户端配置入门</span>
   </a>
 </nav>
 

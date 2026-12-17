@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>编辑器 on 缥缈夏鸢</title>
+    <link>/tags/%E7%BC%96%E8%BE%91%E5%99%A8/</link>
+    <description>Recent content in 编辑器 on 缥缈夏鸢</description>
+    <generator>Hugo -- 0.138.0</generator>
+    <language>zh-cn</language>
+    <lastBuildDate>Fri, 30 May 2025 14:41:49 +0800</lastBuildDate>
+    <atom:link href="/tags/%E7%BC%96%E8%BE%91%E5%99%A8/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Vim基础使用</title>
+      <link>/posts/tools/vim/</link>
+      <pubDate>Fri, 30 May 2025 14:41:49 +0800</pubDate>
+      <guid>/posts/tools/vim/</guid>
+      <description>Vim 基础使用速查：移动、编辑、删除撤销、复制粘贴、查找替换、保存与键位图。</description>
+    </item>
+  </channel>
+</rss>

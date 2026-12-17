@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Requests on 缥缈夏鸢</title>
+    <link>/tags/requests/</link>
+    <description>Recent content in Requests on 缥缈夏鸢</description>
+    <generator>Hugo -- 0.138.0</generator>
+    <language>zh-cn</language>
+    <lastBuildDate>Sun, 12 Apr 2026 23:14:08 +0800</lastBuildDate>
+    <atom:link href="/tags/requests/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Python常用模块与网络请求</title>
+      <link>/posts/python/python_modules_network/</link>
+      <pubDate>Sun, 12 Apr 2026 23:14:08 +0800</pubDate>
+      <guid>/posts/python/python_modules_network/</guid>
+      <description>Python 常用模块与网络请求：模块导入、标准库（os/pathlib/json 等）以及 requests/urllib 用法。</description>
+    </item>
+  </channel>
+</rss>

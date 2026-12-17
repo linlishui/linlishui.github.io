@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>环境配置 on 缥缈夏鸢</title>
+    <link>/tags/%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE/</link>
+    <description>Recent content in 环境配置 on 缥缈夏鸢</description>
+    <generator>Hugo -- 0.138.0</generator>
+    <language>zh-cn</language>
+    <lastBuildDate>Sun, 12 Apr 2026 23:14:08 +0800</lastBuildDate>
+    <atom:link href="/tags/%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Python环境设置</title>
+      <link>/posts/python/python_setup/</link>
+      <pubDate>Sun, 12 Apr 2026 23:14:08 +0800</pubDate>
+      <guid>/posts/python/python_setup/</guid>
+      <description>Python 环境设置：python3/pip3、pipx、虚拟环境 venv 的创建、激活与依赖管理流程。</description>
+    </item>
+  </channel>
+</rss>

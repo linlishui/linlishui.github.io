@@ -1,68 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" dir="auto">
+<html lang="zh-cn" dir="auto">
 
 <head><meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <meta name="robots" content="index, follow">
 <title>Shell入门 | 缥缈夏鸢</title>
-<meta name="keywords" content="Shell">
-<meta name="description" content="概述
-Shell 是操作系统的命令行解释器，是用户与操作系统内核交互的接口。常见的 Shell 类型包括：
-
-Bash：Linux 默认 Shell，功能丰富
-Zsh：增强版 Shell，支持更多特性
-
-入门
-shell脚本基本结构
-#!/bin/bash
-# 脚本注释
-echo &#34;Hello World&#34;
-1. 参数
-脚本参数小知识
-#!/bin/bash
-
-# 1. 位置参数
-## 脚本名: script.sh
-echo &#34;脚本名称: $0&#34;
-echo &#34;第一个参数: $1&#34;
-echo &#34;第二个参数: $2&#34;
-echo &#34;第三个参数: $3&#34;
-
-## 使用方式: ./script.sh arg1 arg2 arg3
-
-# 2. 特殊参数变量
-echo &#34;参数总数: $#&#34;
-echo &#34;所有参数(作为单个字符串): $*&#34;
-echo &#34;所有参数(作为独立字符串): $@&#34;
-echo &#34;脚本进程ID: $$&#34;
-echo &#34;上一个命令退出状态: $?&#34;
-
-# 3. 参数检查
-if [ $# -eq 0 ]; then
-    echo &#34;用法: $0 &lt;文件名&gt; [选项]&#34;
-    exit 1
-fi
-
-if [ $# -lt 2 ]; then
-    echo &#34;错误: 需要至少2个参数&#34;
-    exit 1
-fi
-
-# 4. 参数默认值
-filename=${1:-&#34;default.txt&#34;}
-action=${2:-&#34;read&#34;}
-verbose=${3:-&#34;false&#34;}
-
-echo &#34;文件名: $filename&#34;
-echo &#34;操作: $action&#34;
-echo &#34;详细模式: $verbose&#34;
-2. 变量
-变量操作">
+<meta name="keywords" content="Shell, Bash, 脚本">
+<meta name="description" content="Shell 入门：参数、变量、条件判断、循环、函数与文件操作，附常用脚本示例。">
 <meta name="author" content="夏天的小西瓜">
 <link rel="canonical" href="/posts/tools/shell/">
-<meta name="google-site-verification" content="XYZabc">
-<meta name="msvalidate.01" content="XYZabc">
 <link crossorigin="anonymous" href="/assets/css/stylesheet.44278f16c6e7e77192a15a0565fb5b0f220c56128442fcfa6937b4d84456ecf0.css" integrity="sha256-RCePFsbn53GSoVoFZftbDyIMVhKEQvz6aTe02ERW7PA=" rel="preload stylesheet" as="style">
 <link rel="icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -71,7 +18,7 @@ echo &#34;详细模式: $verbose&#34;
 <link rel="mask-icon" href="/safari-pinned-tab.svg">
 <meta name="theme-color" content="#2e2e33">
 <meta name="msapplication-TileColor" content="#2e2e33">
-<link rel="alternate" hreflang="en" href="/posts/tools/shell/">
+<link rel="alternate" hreflang="zh-cn" href="/posts/tools/shell/">
 <noscript>
     <style>
         #theme-toggle,
@@ -108,11 +55,11 @@ echo &#34;详细模式: $verbose&#34;
         }
 
     </style>
-</noscript><script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+</noscript><script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
 <script>
 
 const config = {
-    startOnLoad: true,
+    startOnLoad: false,
     theme: "base",
     themeVariables: {
         primaryColor: "#f8fafc",
@@ -138,79 +85,27 @@ const config = {
     }
 };
 mermaid.initialize(config);
-
-
-window.onload = () => {
-    window.mermaid.init(undefined, document.querySelectorAll('.language-mermaid'));
-}
+document.addEventListener('DOMContentLoaded', () => {
+    if (window.mermaid) {
+        window.mermaid.run({ querySelector: '.mermaid' });
+    }
+});
 </script>
 <meta property="og:url" content="/posts/tools/shell/">
   <meta property="og:site_name" content="缥缈夏鸢">
   <meta property="og:title" content="Shell入门">
-  <meta property="og:description" content="概述 Shell 是操作系统的命令行解释器，是用户与操作系统内核交互的接口。常见的 Shell 类型包括：
-Bash：Linux 默认 Shell，功能丰富 Zsh：增强版 Shell，支持更多特性 入门 shell脚本基本结构
-#!/bin/bash # 脚本注释 echo &#34;Hello World&#34; 1. 参数 脚本参数小知识
-#!/bin/bash # 1. 位置参数 ## 脚本名: script.sh echo &#34;脚本名称: $0&#34; echo &#34;第一个参数: $1&#34; echo &#34;第二个参数: $2&#34; echo &#34;第三个参数: $3&#34; ## 使用方式: ./script.sh arg1 arg2 arg3 # 2. 特殊参数变量 echo &#34;参数总数: $#&#34; echo &#34;所有参数(作为单个字符串): $*&#34; echo &#34;所有参数(作为独立字符串): $@&#34; echo &#34;脚本进程ID: $$&#34; echo &#34;上一个命令退出状态: $?&#34; # 3. 参数检查 if [ $# -eq 0 ]; then echo &#34;用法: $0 &lt;文件名&gt; [选项]&#34; exit 1 fi if [ $# -lt 2 ]; then echo &#34;错误: 需要至少2个参数&#34; exit 1 fi # 4. 参数默认值 filename=${1:-&#34;default.txt&#34;} action=${2:-&#34;read&#34;} verbose=${3:-&#34;false&#34;} echo &#34;文件名: $filename&#34; echo &#34;操作: $action&#34; echo &#34;详细模式: $verbose&#34; 2. 变量 变量操作">
-  <meta property="og:locale" content="en-us">
+  <meta property="og:description" content="Shell 入门：参数、变量、条件判断、循环、函数与文件操作，附常用脚本示例。">
+  <meta property="og:locale" content="zh-cn">
   <meta property="og:type" content="article">
     <meta property="article:section" content="posts">
     <meta property="article:published_time" content="2025-07-07T20:28:24+08:00">
     <meta property="article:modified_time" content="2025-07-07T20:28:24+08:00">
     <meta property="article:tag" content="Shell">
+    <meta property="article:tag" content="Bash">
+    <meta property="article:tag" content="脚本">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Shell入门">
-<meta name="twitter:description" content="概述
-Shell 是操作系统的命令行解释器，是用户与操作系统内核交互的接口。常见的 Shell 类型包括：
-
-Bash：Linux 默认 Shell，功能丰富
-Zsh：增强版 Shell，支持更多特性
-
-入门
-shell脚本基本结构
-#!/bin/bash
-# 脚本注释
-echo &#34;Hello World&#34;
-1. 参数
-脚本参数小知识
-#!/bin/bash
-
-# 1. 位置参数
-## 脚本名: script.sh
-echo &#34;脚本名称: $0&#34;
-echo &#34;第一个参数: $1&#34;
-echo &#34;第二个参数: $2&#34;
-echo &#34;第三个参数: $3&#34;
-
-## 使用方式: ./script.sh arg1 arg2 arg3
-
-# 2. 特殊参数变量
-echo &#34;参数总数: $#&#34;
-echo &#34;所有参数(作为单个字符串): $*&#34;
-echo &#34;所有参数(作为独立字符串): $@&#34;
-echo &#34;脚本进程ID: $$&#34;
-echo &#34;上一个命令退出状态: $?&#34;
-
-# 3. 参数检查
-if [ $# -eq 0 ]; then
-    echo &#34;用法: $0 &lt;文件名&gt; [选项]&#34;
-    exit 1
-fi
-
-if [ $# -lt 2 ]; then
-    echo &#34;错误: 需要至少2个参数&#34;
-    exit 1
-fi
-
-# 4. 参数默认值
-filename=${1:-&#34;default.txt&#34;}
-action=${2:-&#34;read&#34;}
-verbose=${3:-&#34;false&#34;}
-
-echo &#34;文件名: $filename&#34;
-echo &#34;操作: $action&#34;
-echo &#34;详细模式: $verbose&#34;
-2. 变量
-变量操作">
+<meta name="twitter:description" content="Shell 入门：参数、变量、条件判断、循环、函数与文件操作，附常用脚本示例。">
 
 
 <script type="application/ld+json">
@@ -239,13 +134,13 @@ echo &#34;详细模式: $verbose&#34;
   "@type": "BlogPosting",
   "headline": "Shell入门",
   "name": "Shell入门",
-  "description": "概述 Shell 是操作系统的命令行解释器，是用户与操作系统内核交互的接口。常见的 Shell 类型包括：\nBash：Linux 默认 Shell，功能丰富 Zsh：增强版 Shell，支持更多特性 入门 shell脚本基本结构\n#!/bin/bash # 脚本注释 echo \u0026#34;Hello World\u0026#34; 1. 参数 脚本参数小知识\n#!/bin/bash # 1. 位置参数 ## 脚本名: script.sh echo \u0026#34;脚本名称: $0\u0026#34; echo \u0026#34;第一个参数: $1\u0026#34; echo \u0026#34;第二个参数: $2\u0026#34; echo \u0026#34;第三个参数: $3\u0026#34; ## 使用方式: ./script.sh arg1 arg2 arg3 # 2. 特殊参数变量 echo \u0026#34;参数总数: $#\u0026#34; echo \u0026#34;所有参数(作为单个字符串): $*\u0026#34; echo \u0026#34;所有参数(作为独立字符串): $@\u0026#34; echo \u0026#34;脚本进程ID: $$\u0026#34; echo \u0026#34;上一个命令退出状态: $?\u0026#34; # 3. 参数检查 if [ $# -eq 0 ]; then echo \u0026#34;用法: $0 \u0026lt;文件名\u0026gt; [选项]\u0026#34; exit 1 fi if [ $# -lt 2 ]; then echo \u0026#34;错误: 需要至少2个参数\u0026#34; exit 1 fi # 4. 参数默认值 filename=${1:-\u0026#34;default.txt\u0026#34;} action=${2:-\u0026#34;read\u0026#34;} verbose=${3:-\u0026#34;false\u0026#34;} echo \u0026#34;文件名: $filename\u0026#34; echo \u0026#34;操作: $action\u0026#34; echo \u0026#34;详细模式: $verbose\u0026#34; 2. 变量 变量操作\n",
+  "description": "Shell 入门：参数、变量、条件判断、循环、函数与文件操作，附常用脚本示例。",
   "keywords": [
-    "Shell"
+    "Shell", "Bash", "脚本"
   ],
   "articleBody": "概述 Shell 是操作系统的命令行解释器，是用户与操作系统内核交互的接口。常见的 Shell 类型包括：\nBash：Linux 默认 Shell，功能丰富 Zsh：增强版 Shell，支持更多特性 入门 shell脚本基本结构\n#!/bin/bash # 脚本注释 echo \"Hello World\" 1. 参数 脚本参数小知识\n#!/bin/bash # 1. 位置参数 ## 脚本名: script.sh echo \"脚本名称: $0\" echo \"第一个参数: $1\" echo \"第二个参数: $2\" echo \"第三个参数: $3\" ## 使用方式: ./script.sh arg1 arg2 arg3 # 2. 特殊参数变量 echo \"参数总数: $#\" echo \"所有参数(作为单个字符串): $*\" echo \"所有参数(作为独立字符串): $@\" echo \"脚本进程ID: $$\" echo \"上一个命令退出状态: $?\" # 3. 参数检查 if [ $# -eq 0 ]; then echo \"用法: $0 \u003c文件名\u003e [选项]\" exit 1 fi if [ $# -lt 2 ]; then echo \"错误: 需要至少2个参数\" exit 1 fi # 4. 参数默认值 filename=${1:-\"default.txt\"} action=${2:-\"read\"} verbose=${3:-\"false\"} echo \"文件名: $filename\" echo \"操作: $action\" echo \"详细模式: $verbose\" 2. 变量 变量操作\n# 变量定义(等号两边不能有空格) name=\"张三\" age=25 # 变量使用（推进用大括号方式） echo \"姓名: $name, 年龄: ${age}岁\" # 变量作用域 global_var=\"全局变量\" function test_scope() { local local_var=\"局部变量\" global_var=\"修改后的全局变量\" echo \"函数内: $local_var\" } test_scope echo \"函数外: $global_var\" ## echo \"$local_var\" # 错误：局部变量不可访问 # 命令替换说明 ## 方法1：$() 推荐使用，支持嵌套 current_date=$(date) file_count=$(ls -1 | wc -l) nested_result=$(echo \"当前目录文件数: $(ls | wc -l)\") ## 方法2：反引号`` 传统方式，不支持嵌套 old_style=`date` ## 实际应用示例 backup_name=\"backup_$(date +%Y%m%d_%H%M%S).tar.gz\" echo \"备份文件名: $backup_name\" 3. 条件判断 数值比较操作符\nnum1=10 num2=20 # 数值比较 if [ $num1 -eq $num2 ]; then echo \"相等\"; fi if [ $num1 -ne $num2 ]; then echo \"不相等\"; fi if [ $num1 -lt $num2 ]; then echo \"$num1 小于 $num2\"; fi if [ $num1 -le $num2 ]; then echo \"$num1 小于等于 $num2\"; fi if [ $num1 -gt $num2 ]; then echo \"$num1 大于 $num2\"; fi if [ $num1 -ge $num2 ]; then echo \"$num1 大于等于 $num2\"; fi # if-elif-else if [ $age -gt 18 ]; then echo \"成年人\" elif [ $age -eq 18 ]; then echo \"刚好18岁\" else echo \"未成年\" fi 文件操作操作符\nfile_path=\"/path/to/file.txt\" # 文件存在判断 if [ -f \"$file_path\" ]; then echo \"文件存在\" else echo \"文件不存在\" fi # 目录判断 if [ -d \"/path/to/directory\" ]; then echo \"目录存在\" fi # 文件可读写判断 if [ -r \"$file_path\" ]; then echo \"文件可读\" fi if [ -w \"$file_path\" ]; then echo \"文件可写\" fi # 文件非空判断 if [ -s \"$file_path\" ]; then echo \"文件非空\" else echo \"文件为空或不存在\" fi 4. 循环结构 算数运算解释\n# 为什么使用 ((count++))？ count=1 # 方法1：((表达式)) - 算术扩展，支持C风格运算 ((count++)) # count = count + 1 ((count += 2)) # count = count + 2 ((count *= 3)) # count = count * 3 # 方法2：$((表达式)) - 算术替换 count=$((count + 1)) new_value=$((count * 2)) # 方法3：let命令 let count++ let \"count += 5\" # 方法4：expr命令（较老的方式） count=$(expr $count + 1) 循环实例详解\n# for循环的多种形式 # 1. 数字序列 for i in {1..10}; do echo \"数字: $i\" done # 2. 带步长的序列 for i in {1..20..2}; do # 1到20，步长为2 echo \"奇数: $i\" done # 3. 数组遍历 fruits=(\"苹果\" \"香蕉\" \"橙子\") for fruit in \"${fruits[@]}\"; do echo \"水果: $fruit\" done # 4. 文件遍历 for file in *.txt; do if [ -f \"$file\" ]; then echo \"处理文件: $file\" fi done # C风格for循环 for ((i=1; i\u003c=5; i++)); do echo \"C风格循环: $i\" done 5. 函数 函数定义\nfunction greet() { local name=$1 echo \"你好, $name!\" } greet \"开发者\" 带参数和返回值的函数\n# 函数定义方式1 function calculate_sum() { local num1=$1 # 第一个参数 local num2=$2 # 第二个参数 local result=$((num1 + num2)) echo \"计算 $num1 + $num2 = $result\" return $result # 返回值（0-255） } # 函数定义方式2 multiply() { local a=$1 local b=$2 echo $((a * b)) # 通过echo返回结果 } # 函数调用和返回值处理 calculate_sum 10 20 sum_result=$? # 获取return的返回值 product_result=$(multiply 6 7) # 获取echo的输出 echo \"乘积结果: $product_result\" # 处理多个参数 process_files() { echo \"参数个数: $#\" echo \"所有参数: $@\" echo \"脚本名: $0\" for arg in \"$@\"; do echo \"处理参数: $arg\" done } process_files file1.txt file2.txt file3.txt 函数返回字符串的技巧\nget_user_info() { local username=$1 local user_info=\"用户名:${username},状态:在线,权限:管理员\" echo \"$user_info\" # 通过echo返回字符串 } # 使用函数返回的字符串 user_data=$(get_user_info \"admin\") echo \"用户信息: $user_data\" 6. 文件操作 文件读取的多种方式\n# 方法1：while read逐行读取 read_file_line_by_line() { local filename=$1 local line_number=1 if [ ! -f \"$filename\" ]; then echo \"错误: 文件 $filename 不存在\" return 1 fi while IFS= read -r line; do echo \"第${line_number}行: $line\" ((line_number++)) done \u003c \"$filename\" } # 方法2：读取到数组 read_file_to_array() { local filename=$1 local -a file_lines=() while IFS= read -r line; do file_lines+=(\"$line\") done \u003c \"$filename\" echo \"文件共 ${#file_lines[@]} 行\" for i in \"${!file_lines[@]}\"; do echo \"行$((i+1)): ${file_lines[i]}\" done } # 方法3：处理CSV文件 process_csv() { local csv_file=$1 local line_num=0 while IFS=',' read -r col1 col2 col3; do ((line_num++)) if [ $line_num -eq 1 ]; then echo \"表头: $col1 | $col2 | $col3\" else echo \"数据: $col1 | $col2 | $col3\" fi done \u003c \"$csv_file\" } # 使用示例 echo -e \"姓名,年龄,城市\\n张三,25,北京\\n李四,30,上海\" \u003e sample.csv process_csv \"sample.csv\" 文件写入操作\n# 文件写入示例 write_log() { local message=$1 local log_file=\"application.log\" local timestamp=$(date '+%Y-%m-%d %H:%M:%S') # 追加写入 echo \"[$timestamp] $message\" \u003e\u003e \"$log_file\" # 覆盖写入 # echo \"[$timestamp] $message\" \u003e \"$log_file\" } # 创建配置文件 create_config() { local config_file=\"app.conf\" cat \u003e \"$config_file\" \u003c\u003c EOF # 应用配置文件 app_name=MyApp version=1.0.0 debug=true port=8080 EOF echo \"配置文件 $config_file 创建完成\" } 文件操作实用函数\n# 安全的文件操作函数 safe_file_operation() { local source_file=$1 local operation=$2 # 检查文件是否存在 if [ ! -f \"$source_file\" ]; then echo \"错误: 源文件 $source_file 不存在\" return 1 fi # 检查文件是否可读 if [ ! -r \"$source_file\" ]; then echo \"错误: 文件 $source_file 不可读\" return 2 fi case $operation in \"backup\") local backup_file=\"${source_file}.bak.$(date +%Y%m%d)\" cp \"$source_file\" \"$backup_file\" echo \"备份完成: $backup_file\" ;; \"size\") local file_size=$(stat -f%z \"$source_file\" 2\u003e/dev/null || stat -c%s \"$source_file\" 2\u003e/dev/null) echo \"文件大小: $file_size 字节\" ;; *) echo \"不支持的操作: $operation\" return 3 ;; esac } # 使用示例 safe_file_operation \"sample.csv\" \"backup\" safe_file_operation \"sample.csv\" \"size\" ",
   "wordCount" : "858",
-  "inLanguage": "en",
+  "inLanguage": "zh-cn",
   "datePublished": "2025-07-07T20:28:24+08:00",
   "dateModified": "2025-07-07T20:28:24+08:00",
   "author":[{
@@ -816,15 +711,17 @@ echo &#34;详细模式: $verbose&#34;
   <footer class="post-footer">
     <ul class="post-tags">
       <li><a href="/tags/shell/">Shell</a></li>
+      <li><a href="/tags/bash/">Bash</a></li>
+      <li><a href="/tags/%E8%84%9A%E6%9C%AC/">脚本</a></li>
     </ul>
 <nav class="paginav">
   <a class="prev" href="/posts/tools/curl/">
-    <span class="title">« Prev</span>
+    <span class="title">« </span>
     <br>
     <span>curl入门</span>
   </a>
   <a class="next" href="/posts/tools/vim/">
-    <span class="title">Next »</span>
+    <span class="title"> »</span>
     <br>
     <span>Vim基础使用</span>
   </a>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="auto">
+<html lang="zh-cn" dir="auto">
 
 <head><meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -7,33 +7,9 @@
 <meta name="robots" content="index, follow">
 <title>Mac 环境下使用 OrbStack 运行 Docker | 缥缈夏鸢</title>
 <meta name="keywords" content="OrbStack, Docker, macOS, Docker Compose">
-<meta name="description" content="概述
-在 Mac 上跑 Docker，很多人第一反应还是 Docker Desktop。但如果你的诉求主要是本地容器开发，而不是完整的桌面管理功能，OrbStack 通常是更轻量的一种选择。
-结论先说在前面：
-
-OrbStack 本质上提供的是一套兼容 Docker CLI 的运行环境
-日常使用时，docker、docker compose、镜像构建、端口映射这些命令基本不用改
-真正需要关注的是 Docker context、已有 Docker Desktop 的并存关系，以及卷挂载和网络行为
-
-本文只讨论在 Mac 环境下，如何把 OrbStack 当成 Docker 运行时来使用。
-为什么在 Mac 上用 OrbStack
-Mac 不能像 Linux 一样直接原生运行 Docker Engine，通常都要借助虚拟化层。Docker Desktop 和 OrbStack 都是在解决这个问题，只是侧重点不同。
-OrbStack 更适合下面这类场景：
-
-主要需求是本地开发、调试和运行容器
-希望启动速度更快，常驻资源占用更小
-希望继续保留熟悉的 Docker 命令行工作流
-经常使用 docker compose 启多个本地服务
-
-如果你的团队脚本、Makefile、CI 辅助命令已经大量使用 docker，那么迁移到 OrbStack 的成本通常比较低，因为多数命令不用改。
-安装 OrbStack
-在 Mac 上更推荐直接用 Homebrew 安装：
-brew install --cask orbstack
-安装完成后启动 OrbStack，按提示完成初始化即可。">
+<meta name="description" content="在 Mac 环境下使用 OrbStack 运行 Docker：安装验证、常用命令、Compose 与常见坑点。">
 <meta name="author" content="夏天的小西瓜">
 <link rel="canonical" href="/posts/tools/orbstack_docker_on_mac/">
-<meta name="google-site-verification" content="XYZabc">
-<meta name="msvalidate.01" content="XYZabc">
 <link crossorigin="anonymous" href="/assets/css/stylesheet.44278f16c6e7e77192a15a0565fb5b0f220c56128442fcfa6937b4d84456ecf0.css" integrity="sha256-RCePFsbn53GSoVoFZftbDyIMVhKEQvz6aTe02ERW7PA=" rel="preload stylesheet" as="style">
 <link rel="icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -42,7 +18,7 @@ brew install --cask orbstack
 <link rel="mask-icon" href="/safari-pinned-tab.svg">
 <meta name="theme-color" content="#2e2e33">
 <meta name="msapplication-TileColor" content="#2e2e33">
-<link rel="alternate" hreflang="en" href="/posts/tools/orbstack_docker_on_mac/">
+<link rel="alternate" hreflang="zh-cn" href="/posts/tools/orbstack_docker_on_mac/">
 <noscript>
     <style>
         #theme-toggle,
@@ -79,11 +55,11 @@ brew install --cask orbstack
         }
 
     </style>
-</noscript><script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+</noscript><script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
 <script>
 
 const config = {
-    startOnLoad: true,
+    startOnLoad: false,
     theme: "base",
     themeVariables: {
         primaryColor: "#f8fafc",
@@ -109,24 +85,17 @@ const config = {
     }
 };
 mermaid.initialize(config);
-
-
-window.onload = () => {
-    window.mermaid.init(undefined, document.querySelectorAll('.language-mermaid'));
-}
+document.addEventListener('DOMContentLoaded', () => {
+    if (window.mermaid) {
+        window.mermaid.run({ querySelector: '.mermaid' });
+    }
+});
 </script>
 <meta property="og:url" content="/posts/tools/orbstack_docker_on_mac/">
   <meta property="og:site_name" content="缥缈夏鸢">
   <meta property="og:title" content="Mac 环境下使用 OrbStack 运行 Docker">
-  <meta property="og:description" content="概述 在 Mac 上跑 Docker，很多人第一反应还是 Docker Desktop。但如果你的诉求主要是本地容器开发，而不是完整的桌面管理功能，OrbStack 通常是更轻量的一种选择。
-结论先说在前面：
-OrbStack 本质上提供的是一套兼容 Docker CLI 的运行环境 日常使用时，docker、docker compose、镜像构建、端口映射这些命令基本不用改 真正需要关注的是 Docker context、已有 Docker Desktop 的并存关系，以及卷挂载和网络行为 本文只讨论在 Mac 环境下，如何把 OrbStack 当成 Docker 运行时来使用。
-为什么在 Mac 上用 OrbStack Mac 不能像 Linux 一样直接原生运行 Docker Engine，通常都要借助虚拟化层。Docker Desktop 和 OrbStack 都是在解决这个问题，只是侧重点不同。
-OrbStack 更适合下面这类场景：
-主要需求是本地开发、调试和运行容器 希望启动速度更快，常驻资源占用更小 希望继续保留熟悉的 Docker 命令行工作流 经常使用 docker compose 启多个本地服务 如果你的团队脚本、Makefile、CI 辅助命令已经大量使用 docker，那么迁移到 OrbStack 的成本通常比较低，因为多数命令不用改。
-安装 OrbStack 在 Mac 上更推荐直接用 Homebrew 安装：
-brew install --cask orbstack 安装完成后启动 OrbStack，按提示完成初始化即可。">
-  <meta property="og:locale" content="en-us">
+  <meta property="og:description" content="在 Mac 环境下使用 OrbStack 运行 Docker：安装验证、常用命令、Compose 与常见坑点。">
+  <meta property="og:locale" content="zh-cn">
   <meta property="og:type" content="article">
     <meta property="article:section" content="posts">
     <meta property="article:published_time" content="2026-04-13T19:48:36+08:00">
@@ -137,29 +106,7 @@ brew install --cask orbstack 安装完成后启动 OrbStack，按提示完成初
     <meta property="article:tag" content="Docker Compose">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Mac 环境下使用 OrbStack 运行 Docker">
-<meta name="twitter:description" content="概述
-在 Mac 上跑 Docker，很多人第一反应还是 Docker Desktop。但如果你的诉求主要是本地容器开发，而不是完整的桌面管理功能，OrbStack 通常是更轻量的一种选择。
-结论先说在前面：
-
-OrbStack 本质上提供的是一套兼容 Docker CLI 的运行环境
-日常使用时，docker、docker compose、镜像构建、端口映射这些命令基本不用改
-真正需要关注的是 Docker context、已有 Docker Desktop 的并存关系，以及卷挂载和网络行为
-
-本文只讨论在 Mac 环境下，如何把 OrbStack 当成 Docker 运行时来使用。
-为什么在 Mac 上用 OrbStack
-Mac 不能像 Linux 一样直接原生运行 Docker Engine，通常都要借助虚拟化层。Docker Desktop 和 OrbStack 都是在解决这个问题，只是侧重点不同。
-OrbStack 更适合下面这类场景：
-
-主要需求是本地开发、调试和运行容器
-希望启动速度更快，常驻资源占用更小
-希望继续保留熟悉的 Docker 命令行工作流
-经常使用 docker compose 启多个本地服务
-
-如果你的团队脚本、Makefile、CI 辅助命令已经大量使用 docker，那么迁移到 OrbStack 的成本通常比较低，因为多数命令不用改。
-安装 OrbStack
-在 Mac 上更推荐直接用 Homebrew 安装：
-brew install --cask orbstack
-安装完成后启动 OrbStack，按提示完成初始化即可。">
+<meta name="twitter:description" content="在 Mac 环境下使用 OrbStack 运行 Docker：安装验证、常用命令、Compose 与常见坑点。">
 
 
 <script type="application/ld+json">
@@ -188,13 +135,13 @@ brew install --cask orbstack
   "@type": "BlogPosting",
   "headline": "Mac 环境下使用 OrbStack 运行 Docker",
   "name": "Mac 环境下使用 OrbStack 运行 Docker",
-  "description": "概述 在 Mac 上跑 Docker，很多人第一反应还是 Docker Desktop。但如果你的诉求主要是本地容器开发，而不是完整的桌面管理功能，OrbStack 通常是更轻量的一种选择。\n结论先说在前面：\nOrbStack 本质上提供的是一套兼容 Docker CLI 的运行环境 日常使用时，docker、docker compose、镜像构建、端口映射这些命令基本不用改 真正需要关注的是 Docker context、已有 Docker Desktop 的并存关系，以及卷挂载和网络行为 本文只讨论在 Mac 环境下，如何把 OrbStack 当成 Docker 运行时来使用。\n为什么在 Mac 上用 OrbStack Mac 不能像 Linux 一样直接原生运行 Docker Engine，通常都要借助虚拟化层。Docker Desktop 和 OrbStack 都是在解决这个问题，只是侧重点不同。\nOrbStack 更适合下面这类场景：\n主要需求是本地开发、调试和运行容器 希望启动速度更快，常驻资源占用更小 希望继续保留熟悉的 Docker 命令行工作流 经常使用 docker compose 启多个本地服务 如果你的团队脚本、Makefile、CI 辅助命令已经大量使用 docker，那么迁移到 OrbStack 的成本通常比较低，因为多数命令不用改。\n安装 OrbStack 在 Mac 上更推荐直接用 Homebrew 安装：\nbrew install --cask orbstack 安装完成后启动 OrbStack，按提示完成初始化即可。\n",
+  "description": "在 Mac 环境下使用 OrbStack 运行 Docker：安装验证、常用命令、Compose 与常见坑点。",
   "keywords": [
     "OrbStack", "Docker", "macOS", "Docker Compose"
   ],
   "articleBody": "概述 在 Mac 上跑 Docker，很多人第一反应还是 Docker Desktop。但如果你的诉求主要是本地容器开发，而不是完整的桌面管理功能，OrbStack 通常是更轻量的一种选择。\n结论先说在前面：\nOrbStack 本质上提供的是一套兼容 Docker CLI 的运行环境 日常使用时，docker、docker compose、镜像构建、端口映射这些命令基本不用改 真正需要关注的是 Docker context、已有 Docker Desktop 的并存关系，以及卷挂载和网络行为 本文只讨论在 Mac 环境下，如何把 OrbStack 当成 Docker 运行时来使用。\n为什么在 Mac 上用 OrbStack Mac 不能像 Linux 一样直接原生运行 Docker Engine，通常都要借助虚拟化层。Docker Desktop 和 OrbStack 都是在解决这个问题，只是侧重点不同。\nOrbStack 更适合下面这类场景：\n主要需求是本地开发、调试和运行容器 希望启动速度更快，常驻资源占用更小 希望继续保留熟悉的 Docker 命令行工作流 经常使用 docker compose 启多个本地服务 如果你的团队脚本、Makefile、CI 辅助命令已经大量使用 docker，那么迁移到 OrbStack 的成本通常比较低，因为多数命令不用改。\n安装 OrbStack 在 Mac 上更推荐直接用 Homebrew 安装：\nbrew install --cask orbstack 安装完成后启动 OrbStack，按提示完成初始化即可。\n如果你机器上之前装过 Docker Desktop，第一次切换时先确认当前 Docker context 是否已经指向 OrbStack。\n安装后先确认什么 安装并启动 OrbStack 后，先确认当前终端是否已经接到 OrbStack 提供的 Docker 环境。\ndocker version docker info docker context ls 重点看两件事：\ndocker 命令是否能正常返回服务端信息 当前激活的 context 是否已经切到 OrbStack 如果能正常看到服务端版本信息，说明 OrbStack 提供的 Docker daemon 已经可用。\n可以再跑一个最小验证：\ndocker run --rm hello-world 如果这个命令能正常执行，说明最基础的镜像拉取、容器启动、标准输出都已经打通。\n常用 Docker 命令怎么用 OrbStack 下的日常用法，和你在 Linux 或 Docker Desktop 上基本一致。\n1. 拉镜像与运行容器 docker pull nginx:latest docker run -d --name web -p 8080:80 nginx:latest docker ps docker logs web docker rm -f web 访问 http://localhost:8080，如果能看到 nginx 默认页，说明端口映射正常。\n2. 使用 Docker Compose 本地多服务联调时，还是直接用 docker compose。\ndocker compose up -d docker compose ps docker compose logs -f docker compose down 对大多数已有项目来说，compose.yaml 或 docker-compose.yml 不需要因为 OrbStack 做额外修改。\n3. 构建本地镜像 docker build -t my_app:local . docker run --rm -p 3000:3000 my_app:local 如果你原来就在 Mac 上使用 Docker Desktop，这部分体验通常是平移的。\n一个最小实践示例 假设当前目录下有如下 Dockerfile：\nFROM nginx:alpine COPY . /usr/share/nginx/html 在项目目录执行：\ndocker build -t demo-web:latest . docker run --rm -p 8080:80 demo-web:latest 然后浏览器访问 http://localhost:8080。这类静态站点、前后端本地调试服务，使用 OrbStack 跑起来通常没有额外心智负担。\n常见问题与坑点 1. 不要和 Docker Desktop 长时间混用 如果机器里同时装了 Docker Desktop 和 OrbStack，最常见的问题不是命令报错，而是你以为自己连的是 A，实际连的是 B。\n建议至少检查一次：\ndocker context ls docker context show 如果团队脚本依赖固定 context，切换环境后要先确认当前上下文，避免镜像、容器、网络都跑到另一个后端里。\n2. 关注项目目录的挂载方式 虽然 OrbStack 在文件共享体验上通常比传统方案更顺手，但容器挂载目录时，仍然建议优先使用常规项目目录，不要把工程散落在权限复杂或同步盘目录里。\n典型风险有：\n容器内文件监听不稳定 权限表现和预期不一致 热更新延迟偏大 如果你在跑前端 dev server、Node.js watcher、Python 热重载服务，目录挂载方式往往比容器本身更容易出问题。\n3. 端口冲突仍然是老问题 OrbStack 并不会消除端口冲突。只要本机已有进程占用了对应端口，下面这种命令仍然会失败：\ndocker run -p 5432:5432 postgres:latest 如果本机已经启动了 PostgreSQL，或者另一个容器已经映射了 5432，就需要换端口或者先停掉已有服务。\n4. 脚本里不要写死宿主实现细节 如果脚本只依赖 docker 命令本身，通常兼容性最好。相反，如果脚本里写死了某些 Docker Desktop 特有路径、桌面行为，迁移到 OrbStack 后更容易出问题。\n更稳妥的做法是：\n优先依赖 docker 和 docker compose 命令 通过环境变量传递镜像名、端口、容器名 不把本地桌面实现细节写进项目脚本 小结 在 Mac 上使用 OrbStack 跑 Docker，可以理解为把“容器后端”换成了一个更轻量的实现，而不是换了一套新的 Docker 用法。\n对多数开发场景来说，核心结论很简单：\n命令习惯基本不变 docker compose 工作流基本不变 迁移时重点检查 docker context 遇到问题优先排查并存环境、目录挂载和端口冲突 如果你的目标是本地开发提效，而不是依赖 Docker Desktop 的图形管理能力，OrbStack 是一个很实用的选择。\n",
   "wordCount" : "308",
-  "inLanguage": "en",
+  "inLanguage": "zh-cn",
   "datePublished": "2026-04-13T19:48:36+08:00",
   "dateModified": "2026-04-13T19:48:36+08:00",
   "author":[{
@@ -531,12 +478,12 @@ brew install --cask orbstack
     </ul>
 <nav class="paginav">
   <a class="prev" href="/posts/tools/docker_intro_to_practice/">
-    <span class="title">« Prev</span>
+    <span class="title">« </span>
     <br>
     <span>Docker 从入门到实践</span>
   </a>
   <a class="next" href="/posts/python/fastapi_quick_start/">
-    <span class="title">Next »</span>
+    <span class="title"> »</span>
     <br>
     <span>FastAPI快速入门：写第一个REST API</span>
   </a>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="auto">
+<html lang="zh-cn" dir="auto">
 
 <head><meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -10,8 +10,6 @@
 <meta name="description" content="Android 开发工程师，持续探索 Agent 应用开发，长期关注全栈能力建设。">
 <meta name="author" content="夏天的小西瓜">
 <link rel="canonical" href="/tags/list/">
-<meta name="google-site-verification" content="XYZabc">
-<meta name="msvalidate.01" content="XYZabc">
 <link crossorigin="anonymous" href="/assets/css/stylesheet.44278f16c6e7e77192a15a0565fb5b0f220c56128442fcfa6937b4d84456ecf0.css" integrity="sha256-RCePFsbn53GSoVoFZftbDyIMVhKEQvz6aTe02ERW7PA=" rel="preload stylesheet" as="style">
 <link rel="icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -21,7 +19,7 @@
 <meta name="theme-color" content="#2e2e33">
 <meta name="msapplication-TileColor" content="#2e2e33">
 <link rel="alternate" type="application/rss+xml" href="/tags/list/index.xml">
-<link rel="alternate" hreflang="en" href="/tags/list/">
+<link rel="alternate" hreflang="zh-cn" href="/tags/list/">
 <noscript>
     <style>
         #theme-toggle,
@@ -58,11 +56,11 @@
         }
 
     </style>
-</noscript><script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+</noscript><script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
 <script>
 
 const config = {
-    startOnLoad: true,
+    startOnLoad: false,
     theme: "base",
     themeVariables: {
         primaryColor: "#f8fafc",
@@ -88,17 +86,17 @@ const config = {
     }
 };
 mermaid.initialize(config);
-
-
-window.onload = () => {
-    window.mermaid.init(undefined, document.querySelectorAll('.language-mermaid'));
-}
+document.addEventListener('DOMContentLoaded', () => {
+    if (window.mermaid) {
+        window.mermaid.run({ querySelector: '.mermaid' });
+    }
+});
 </script>
 <meta property="og:url" content="/tags/list/">
   <meta property="og:site_name" content="缥缈夏鸢">
   <meta property="og:title" content="List">
   <meta property="og:description" content="Android 开发工程师，持续探索 Agent 应用开发，长期关注全栈能力建设。">
-  <meta property="og:locale" content="en-us">
+  <meta property="og:locale" content="zh-cn">
   <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="List">
@@ -205,20 +203,9 @@ window.onload = () => {
     </h2>
   </header>
   <div class="entry-content">
-    <p>上一篇 SwiftUI 文章重点讲“状态驱动界面”。这篇继续往实际页面推进，聚焦两个最常见的能力：列表和导航。
-大多数 App 都离不开这类页面：展示一组数据，点击某一项进入详情页。SwiftUI 中对应的核心组件是 List、ForEach、NavigationStack 和 NavigationLink。
-这篇文章的目标不是罗列所有 API，而是写清楚一条常见数据流：
-ViewModel 加载数据 -&gt; View 根据状态切换 UI -&gt; List 渲染数据 -&gt; NavigationLink 进入详情 数据模型与稳定 id 列表页面首先需要一个数据模型。比如文章列表：
-struct Article: Identifiable, Hashable { let id: UUID let title: String let summary: String let author: String } 这里同时遵守了两个协议：
-Identifiable：让 List 能识别每一项 Hashable：后面做基于值的导航时会用到 Identifiable 很重要。SwiftUI 需要通过稳定的 id 判断哪些行被新增、删除或更新。
-如果数据来自服务端，通常应该直接使用服务端返回的业务 id：
-struct Article: Identifiable, Hashable { let id: String let title: String let summary: String } 不要随手用数组下标当作长期稳定 id。插入、删除、排序后，下标会变化，容易导致列表刷新异常。
-用 List 展示集合数据 一个最小列表可以这样写：
-struct ArticleListView: View { let articles: [Article] var body: some View { List(articles) { article in Text(article.title) } } } 这段代码表达的是：对 articles 中的每个元素生成一行 View。
-如果列表结构很简单，List(items) { item in ... } 就够了。
-...</p>
+    <p>SwiftUI 列表与导航基础：List、状态页面、NavigationStack、NavigationLink 与 NavigationPath。</p>
   </div>
-  <footer class="entry-footer"><span title='2026-07-08 14:20:30 +0800 CST'>July 8, 2026</span>&nbsp;·&nbsp;5 min&nbsp;·&nbsp;1060 words&nbsp;·&nbsp;夏天的小西瓜</footer>
+  <footer class="entry-footer"><span title='2026-07-08 14:20:30 +0800 CST'>July 8, 2026</span>&nbsp;·&nbsp;5 min&nbsp;·&nbsp;1056 words&nbsp;·&nbsp;夏天的小西瓜</footer>
   <a class="entry-link" aria-label="post link to SwiftUI列表与导航基础" href="/posts/ios/swiftui_list_navigation_basic/"></a>
 </article>
     </main>

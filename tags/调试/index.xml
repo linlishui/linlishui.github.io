@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>调试 on 缥缈夏鸢</title>
+    <link>/tags/%E8%B0%83%E8%AF%95/</link>
+    <description>Recent content in 调试 on 缥缈夏鸢</description>
+    <generator>Hugo -- 0.138.0</generator>
+    <language>zh-cn</language>
+    <lastBuildDate>Fri, 15 Nov 2024 14:20:18 +0800</lastBuildDate>
+    <atom:link href="/tags/%E8%B0%83%E8%AF%95/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>adb日常使用</title>
+      <link>/posts/tools/adb/</link>
+      <pubDate>Fri, 15 Nov 2024 14:20:18 +0800</pubDate>
+      <guid>/posts/tools/adb/</guid>
+      <description>adb 日常使用：logcat 日志过滤、EventLog、常用调试命令、系统配置读写、dumpsys 与问题排查。</description>
+    </item>
+  </channel>
+</rss>

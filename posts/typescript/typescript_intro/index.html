@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="auto">
+<html lang="zh-cn" dir="auto">
 
 <head><meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -7,61 +7,9 @@
 <meta name="robots" content="index, follow">
 <title>TypeScript基础用法 | 缥缈夏鸢</title>
 <meta name="keywords" content="TypeScript, JavaScript, 类型系统">
-<meta name="description" content="TypeScript 是在 JavaScript 基础上增加了类型能力的语言。对初学者来说，先不用纠结太多概念，先把最常见的基础写法掌握住就够了。
-基础类型
-TypeScript 可以直接给变量标注类型：
-const name: string = &#34;Tom&#34;;
-const age: number = 18;
-const passed: boolean = true;
-常见基础类型有：
-
-string：字符串
-number：数字
-boolean：布尔值
-undefined
-null
-
-如果类型和赋值不一致，TypeScript 会直接报错。
-const age: number = &#34;18&#34;; // 报错
-1. 数组类型
-数组有两种常见写法：
-const ids: number[] = [1, 2, 3];
-const names: Array&lt;string&gt; = [&#34;Tom&#34;, &#34;Jerry&#34;];
-这两种写法都表示“数组中元素的类型是固定的”。
-例如：
-const scores: number[] = [95, 88, 76];
-const cities: string[] = [&#34;Shanghai&#34;, &#34;Beijing&#34;, &#34;Shenzhen&#34;];
-如果往 scores 里放字符串，TypeScript 会报错：
-const scores: number[] = [95, 88, &#34;76&#34;]; // 报错
-2. string 类型
-string 表示字符串类型，也就是文本内容。
-const username: string = &#34;Tom&#34;;
-const message: string = &#34;Hello TypeScript&#34;;
-一般只要变量里存的是一段文本，就可以考虑使用 string。
-例如下面这些值都属于字符串：
-const city: string = &#34;Shanghai&#34;;
-const phone: string = &#34;13800138000&#34;;
-const id: string = &#34;user_1001&#34;;
-注意：即使内容看起来像数字，只要你希望它按文本处理，也应该使用 string，例如手机号、订单号、身份证号。
-3. 理解 undefined 与 null
-undefined 和 null 都表示“没有值”，但它们的使用场景不完全一样。
-
-undefined：通常表示“还没有值”或“这个字段不存在”
-null：通常表示“这里明确是空值”
-
-例如：
-let nickname: string | undefined = undefined;
-let avatar: string | null = null;
-可以先这样理解：
-
-undefined 更像“没提供”
-null 更像“有这个位置，但现在为空”
-
-在 TypeScript 里，它们通常会和联合类型一起使用：">
+<meta name="description" content="TypeScript 基础用法：基础类型、变量、函数与对象、interface/type、可空处理与异常处理。">
 <meta name="author" content="夏天的小西瓜">
 <link rel="canonical" href="/posts/typescript/typescript_intro/">
-<meta name="google-site-verification" content="XYZabc">
-<meta name="msvalidate.01" content="XYZabc">
 <link crossorigin="anonymous" href="/assets/css/stylesheet.44278f16c6e7e77192a15a0565fb5b0f220c56128442fcfa6937b4d84456ecf0.css" integrity="sha256-RCePFsbn53GSoVoFZftbDyIMVhKEQvz6aTe02ERW7PA=" rel="preload stylesheet" as="style">
 <link rel="icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -70,7 +18,7 @@ null 更像“有这个位置，但现在为空”
 <link rel="mask-icon" href="/safari-pinned-tab.svg">
 <meta name="theme-color" content="#2e2e33">
 <meta name="msapplication-TileColor" content="#2e2e33">
-<link rel="alternate" hreflang="en" href="/posts/typescript/typescript_intro/">
+<link rel="alternate" hreflang="zh-cn" href="/posts/typescript/typescript_intro/">
 <noscript>
     <style>
         #theme-toggle,
@@ -107,11 +55,11 @@ null 更像“有这个位置，但现在为空”
         }
 
     </style>
-</noscript><script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+</noscript><script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
 <script>
 
 const config = {
-    startOnLoad: true,
+    startOnLoad: false,
     theme: "base",
     themeVariables: {
         primaryColor: "#f8fafc",
@@ -137,32 +85,17 @@ const config = {
     }
 };
 mermaid.initialize(config);
-
-
-window.onload = () => {
-    window.mermaid.init(undefined, document.querySelectorAll('.language-mermaid'));
-}
+document.addEventListener('DOMContentLoaded', () => {
+    if (window.mermaid) {
+        window.mermaid.run({ querySelector: '.mermaid' });
+    }
+});
 </script>
 <meta property="og:url" content="/posts/typescript/typescript_intro/">
   <meta property="og:site_name" content="缥缈夏鸢">
   <meta property="og:title" content="TypeScript基础用法">
-  <meta property="og:description" content="TypeScript 是在 JavaScript 基础上增加了类型能力的语言。对初学者来说，先不用纠结太多概念，先把最常见的基础写法掌握住就够了。
-基础类型 TypeScript 可以直接给变量标注类型：
-const name: string = &#34;Tom&#34;; const age: number = 18; const passed: boolean = true; 常见基础类型有：
-string：字符串 number：数字 boolean：布尔值 undefined null 如果类型和赋值不一致，TypeScript 会直接报错。
-const age: number = &#34;18&#34;; // 报错 1. 数组类型 数组有两种常见写法：
-const ids: number[] = [1, 2, 3]; const names: Array&lt;string&gt; = [&#34;Tom&#34;, &#34;Jerry&#34;]; 这两种写法都表示“数组中元素的类型是固定的”。
-例如：
-const scores: number[] = [95, 88, 76]; const cities: string[] = [&#34;Shanghai&#34;, &#34;Beijing&#34;, &#34;Shenzhen&#34;]; 如果往 scores 里放字符串，TypeScript 会报错：
-const scores: number[] = [95, 88, &#34;76&#34;]; // 报错 2. string 类型 string 表示字符串类型，也就是文本内容。
-const username: string = &#34;Tom&#34;; const message: string = &#34;Hello TypeScript&#34;; 一般只要变量里存的是一段文本，就可以考虑使用 string。
-例如下面这些值都属于字符串：
-const city: string = &#34;Shanghai&#34;; const phone: string = &#34;13800138000&#34;; const id: string = &#34;user_1001&#34;; 注意：即使内容看起来像数字，只要你希望它按文本处理，也应该使用 string，例如手机号、订单号、身份证号。
-3. 理解 undefined 与 null undefined 和 null 都表示“没有值”，但它们的使用场景不完全一样。
-undefined：通常表示“还没有值”或“这个字段不存在” null：通常表示“这里明确是空值” 例如：
-let nickname: string | undefined = undefined; let avatar: string | null = null; 可以先这样理解：
-undefined 更像“没提供” null 更像“有这个位置，但现在为空” 在 TypeScript 里，它们通常会和联合类型一起使用：">
-  <meta property="og:locale" content="en-us">
+  <meta property="og:description" content="TypeScript 基础用法：基础类型、变量、函数与对象、interface/type、可空处理与异常处理。">
+  <meta property="og:locale" content="zh-cn">
   <meta property="og:type" content="article">
     <meta property="article:section" content="posts">
     <meta property="article:published_time" content="2026-04-09T19:10:00+08:00">
@@ -172,57 +105,7 @@ undefined 更像“没提供” null 更像“有这个位置，但现在为空�
     <meta property="article:tag" content="类型系统">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="TypeScript基础用法">
-<meta name="twitter:description" content="TypeScript 是在 JavaScript 基础上增加了类型能力的语言。对初学者来说，先不用纠结太多概念，先把最常见的基础写法掌握住就够了。
-基础类型
-TypeScript 可以直接给变量标注类型：
-const name: string = &#34;Tom&#34;;
-const age: number = 18;
-const passed: boolean = true;
-常见基础类型有：
-
-string：字符串
-number：数字
-boolean：布尔值
-undefined
-null
-
-如果类型和赋值不一致，TypeScript 会直接报错。
-const age: number = &#34;18&#34;; // 报错
-1. 数组类型
-数组有两种常见写法：
-const ids: number[] = [1, 2, 3];
-const names: Array&lt;string&gt; = [&#34;Tom&#34;, &#34;Jerry&#34;];
-这两种写法都表示“数组中元素的类型是固定的”。
-例如：
-const scores: number[] = [95, 88, 76];
-const cities: string[] = [&#34;Shanghai&#34;, &#34;Beijing&#34;, &#34;Shenzhen&#34;];
-如果往 scores 里放字符串，TypeScript 会报错：
-const scores: number[] = [95, 88, &#34;76&#34;]; // 报错
-2. string 类型
-string 表示字符串类型，也就是文本内容。
-const username: string = &#34;Tom&#34;;
-const message: string = &#34;Hello TypeScript&#34;;
-一般只要变量里存的是一段文本，就可以考虑使用 string。
-例如下面这些值都属于字符串：
-const city: string = &#34;Shanghai&#34;;
-const phone: string = &#34;13800138000&#34;;
-const id: string = &#34;user_1001&#34;;
-注意：即使内容看起来像数字，只要你希望它按文本处理，也应该使用 string，例如手机号、订单号、身份证号。
-3. 理解 undefined 与 null
-undefined 和 null 都表示“没有值”，但它们的使用场景不完全一样。
-
-undefined：通常表示“还没有值”或“这个字段不存在”
-null：通常表示“这里明确是空值”
-
-例如：
-let nickname: string | undefined = undefined;
-let avatar: string | null = null;
-可以先这样理解：
-
-undefined 更像“没提供”
-null 更像“有这个位置，但现在为空”
-
-在 TypeScript 里，它们通常会和联合类型一起使用：">
+<meta name="twitter:description" content="TypeScript 基础用法：基础类型、变量、函数与对象、interface/type、可空处理与异常处理。">
 
 
 <script type="application/ld+json">
@@ -251,13 +134,13 @@ null 更像“有这个位置，但现在为空”
   "@type": "BlogPosting",
   "headline": "TypeScript基础用法",
   "name": "TypeScript基础用法",
-  "description": "TypeScript 是在 JavaScript 基础上增加了类型能力的语言。对初学者来说，先不用纠结太多概念，先把最常见的基础写法掌握住就够了。\n基础类型 TypeScript 可以直接给变量标注类型：\nconst name: string = \u0026#34;Tom\u0026#34;; const age: number = 18; const passed: boolean = true; 常见基础类型有：\nstring：字符串 number：数字 boolean：布尔值 undefined null 如果类型和赋值不一致，TypeScript 会直接报错。\nconst age: number = \u0026#34;18\u0026#34;; // 报错 1. 数组类型 数组有两种常见写法：\nconst ids: number[] = [1, 2, 3]; const names: Array\u0026lt;string\u0026gt; = [\u0026#34;Tom\u0026#34;, \u0026#34;Jerry\u0026#34;]; 这两种写法都表示“数组中元素的类型是固定的”。\n例如：\nconst scores: number[] = [95, 88, 76]; const cities: string[] = [\u0026#34;Shanghai\u0026#34;, \u0026#34;Beijing\u0026#34;, \u0026#34;Shenzhen\u0026#34;]; 如果往 scores 里放字符串，TypeScript 会报错：\nconst scores: number[] = [95, 88, \u0026#34;76\u0026#34;]; // 报错 2. string 类型 string 表示字符串类型，也就是文本内容。\nconst username: string = \u0026#34;Tom\u0026#34;; const message: string = \u0026#34;Hello TypeScript\u0026#34;; 一般只要变量里存的是一段文本，就可以考虑使用 string。\n例如下面这些值都属于字符串：\nconst city: string = \u0026#34;Shanghai\u0026#34;; const phone: string = \u0026#34;13800138000\u0026#34;; const id: string = \u0026#34;user_1001\u0026#34;; 注意：即使内容看起来像数字，只要你希望它按文本处理，也应该使用 string，例如手机号、订单号、身份证号。\n3. 理解 undefined 与 null undefined 和 null 都表示“没有值”，但它们的使用场景不完全一样。\nundefined：通常表示“还没有值”或“这个字段不存在” null：通常表示“这里明确是空值” 例如：\nlet nickname: string | undefined = undefined; let avatar: string | null = null; 可以先这样理解：\nundefined 更像“没提供” null 更像“有这个位置，但现在为空” 在 TypeScript 里，它们通常会和联合类型一起使用：\n",
+  "description": "TypeScript 基础用法：基础类型、变量、函数与对象、interface/type、可空处理与异常处理。",
   "keywords": [
     "TypeScript", "JavaScript", "类型系统"
   ],
-  "articleBody": "TypeScript 是在 JavaScript 基础上增加了类型能力的语言。对初学者来说，先不用纠结太多概念，先把最常见的基础写法掌握住就够了。\n基础类型 TypeScript 可以直接给变量标注类型：\nconst name: string = \"Tom\"; const age: number = 18; const passed: boolean = true; 常见基础类型有：\nstring：字符串 number：数字 boolean：布尔值 undefined null 如果类型和赋值不一致，TypeScript 会直接报错。\nconst age: number = \"18\"; // 报错 1. 数组类型 数组有两种常见写法：\nconst ids: number[] = [1, 2, 3]; const names: Array\u003cstring\u003e = [\"Tom\", \"Jerry\"]; 这两种写法都表示“数组中元素的类型是固定的”。\n例如：\nconst scores: number[] = [95, 88, 76]; const cities: string[] = [\"Shanghai\", \"Beijing\", \"Shenzhen\"]; 如果往 scores 里放字符串，TypeScript 会报错：\nconst scores: number[] = [95, 88, \"76\"]; // 报错 2. string 类型 string 表示字符串类型，也就是文本内容。\nconst username: string = \"Tom\"; const message: string = \"Hello TypeScript\"; 一般只要变量里存的是一段文本，就可以考虑使用 string。\n例如下面这些值都属于字符串：\nconst city: string = \"Shanghai\"; const phone: string = \"13800138000\"; const id: string = \"user_1001\"; 注意：即使内容看起来像数字，只要你希望它按文本处理，也应该使用 string，例如手机号、订单号、身份证号。\n3. 理解 undefined 与 null undefined 和 null 都表示“没有值”，但它们的使用场景不完全一样。\nundefined：通常表示“还没有值”或“这个字段不存在” null：通常表示“这里明确是空值” 例如：\nlet nickname: string | undefined = undefined; let avatar: string | null = null; 可以先这样理解：\nundefined 更像“没提供” null 更像“有这个位置，但现在为空” 在 TypeScript 里，它们通常会和联合类型一起使用：\nlet name: string | undefined = undefined; let email: string | null = null; 如果后面要访问这些变量，通常需要先判断它们是不是空值。\n变量说明 TypeScript 沿用了 JavaScript 的变量声明方式，所以变量不只有 const 一种写法。\nconst：声明后不能再次赋值 let：后续可以重新赋值 var：旧写法，现在通常不推荐 例如：\nconst siteName: string = \"TypeScript Guide\"; let count: number = 1; count = 2; // 可以 // siteName = \"New Name\"; // 报错 实际开发里可以这样理解：\n值不会变时，优先用 const 值会变化时，用 let 所以文章里很多示例使用 const，只是因为这些例子里的值本来就不需要修改，不是说 TypeScript 里所有变量都应该用 const。\n函数与对象 1. 函数参数和返回值 函数是 TypeScript 里最常见的使用场景。\nfunction add(a: number, b: number): number { return a + b; } 这里约束了：\na 和 b 必须是 number 返回值也必须是 number 如果函数没有返回值，可以写成：\nfunction logMessage(message: string): void { console.log(message); } 再看一个实际一点的例子：\nfunction getUserMessage(name: string, age: number): string { return `${name} is ${age} years old`; } const message = getUserMessage(\"Tom\", 18); 如果少传参数，或者参数类型不对，也会直接提示。\n2. 对象类型 对象可以直接写类型：\nconst user: { name: string; age: number } = { name: \"Tom\", age: 18 }; 但如果对象结构会重复使用，更推荐 interface。\n例如：\nconst book: { title: string; price: number } = { title: \"TypeScript Guide\", price: 59 }; 3. interface 基础用法 interface 可以理解成“对象结构定义”。\ninterface User { name: string; age: number; } const user: User = { name: \"Tom\", age: 18 } 如果某个字段不是必填，可以加 ?：\ninterface User { name: string; age: number; phone?: string; } 这表示 phone 可以有，也可以没有。\n再看一个更常见的接口例子：\ninterface Article { id: number; title: string; published: boolean; } const article: Article = { id: 1, title: \"TypeScript基础用法\", published: true }; 4. type 基础用法 除了 interface，也可以用 type 定义类型：\ntype User = { name: string; age: number; }; 基础场景下，type 和 interface 都能定义对象类型。初学阶段先会用就够了，不必过早纠结两者差异。\n例如也可以这样定义接口返回结果：\ntype ApiResponse = { code: number; message: string; }; const res: ApiResponse = { code: 200, message: \"success\" }; 常见类型能力 有时候一个值可能不止一种类型，这时可以用联合类型：\nlet id: string | number; id = \"1001\"; id = 1001; 表示 id 可以是字符串，也可以是数字。\n这种写法在接口字段里也很常见：\ninterface Result { data: string | null; } 有些值只允许固定几种取值：\nlet direction: \"left\" | \"right\"; direction = \"left\"; direction = \"right\"; // direction = \"top\"; // 报错 这类写法适合限制状态值、方向值、枚举值。\n例如按钮大小只能是下面三种之一：\nlet buttonSize: \"small\" | \"medium\" | \"large\"; buttonSize = \"small\"; buttonSize = \"large\"; 可选参数：\nfunction greet(name: string, title?: string) { if (title) { return `${title} ${name}`; } return name; } 默认参数：\nfunction greet(name: string, title: string = \"Mr.\") { return `${title} ${name}`; } 实际调用效果：\ngreet(\"Tom\"); // Mr. Tom greet(\"Tom\", \"Dr.\"); // Dr. Tom 泛型可以先简单理解成：让类型也能作为参数传进去。\nfunction getFirst\u003cT\u003e(list: T[]): T | undefined { return list[0]; } 调用时：\nconst n = getFirst\u003cnumber\u003e([1, 2, 3]); const s = getFirst\u003cstring\u003e([\"a\", \"b\", \"c\"]); 初学阶段只需要知道：泛型是为了让函数适配多种类型，同时保留类型信息。\n再看一个数组包装示例：\nfunction wrap\u003cT\u003e(value: T): T[] { return [value]; } const n = wrap(100); // number[] const s = wrap(\"hello\"); // string[] 很多时候，TypeScript 不写类型也能推断出来：\nconst name = \"Tom\"; // 推断为 string const age = 18; // 推断为 number 所以不是所有地方都要手动写类型。 一般在这几种场景更适合显式标注：\n函数参数 函数返回值 结构复杂的对象 公共接口类型 下面这两种写法都可以：\nconst username = \"Alice\"; let level: number = 3; 前者依赖类型推断，后者是显式标注。\n有时你比 TypeScript 更清楚一个值的类型，这时可以用断言：\nconst value: unknown = \"hello\"; const len = (value as string).length; 但断言不是类型检查的替代品，不能乱用。\n例如从页面元素中取值时，这类写法比较常见：\nconst input = document.getElementById(\"username\") as HTMLInputElement; console.log(input.value); 可空与安全访问 TypeScript 支持声明一个值可能为空，也支持在访问属性时做安全判断。\n1. 可空类型 如果一个值可能没有内容，可以显式写出来：\nlet name: string | null = null; let age: number | undefined = undefined; 这表示变量不一定总是有正常值。\n2. 可选属性 对象里的字段也可以是可选的：\ninterface Profile { nickname?: string; } 这表示 nickname 可以存在，也可以不存在。\n3. 可选链 访问可能为空的对象时，可以使用 ?.：\ntype User = { profile?: { name?: string; }; }; const user: User = {}; const username = user?.profile?.name; 如果某一层是 undefined 或 null，表达式会直接返回 undefined，不会继续报错。\n4. 空值兜底 如果希望为空时给默认值，可以用 ??：\nconst username = user?.profile?.name ?? \"匿名用户\"; 只有左边是 null 或 undefined 时，才会使用右边的默认值。\n异常处理 TypeScript 的异常处理方式和 JavaScript 一样，核心还是 try、catch、finally。\n1. try / catch 当一段代码可能抛出异常时，可以这样处理：\ntry { const result = JSON.parse('{\"name\":\"Tom\"}'); console.log(result.name); } catch (error) { console.log(\"解析失败\"); } 如果没有异常，代码会正常执行；一旦出现异常，就会进入 catch。\n2. 手动抛出异常 除了接收异常，也可以自己抛出异常：\nfunction divide(a: number, b: number): number { if (b === 0) { throw new Error(\"除数不能为 0\"); } return a / b; } 这类写法适合在参数非法、状态异常时主动终止执行。\n3. catch 中的 error 在 TypeScript 里，catch 里的 error 不一定默认就是 Error 对象，因此更稳妥的写法是先判断：\ntry { throw new Error(\"请求失败\"); } catch (error) { if (error instanceof Error) { console.log(error.message); } } 这样可以避免直接访问不存在的属性。\n4. finally 如果有无论成功还是失败都要执行的逻辑，可以放在 finally：\ntry { console.log(\"开始执行\"); } catch (error) { console.log(\"执行失败\"); } finally { console.log(\"结束清理\"); } 常见场景包括关闭资源、结束 loading、收尾日志等。\n小结 TypeScript 的基础用法，核心就是两件事：\n给数据加上明确的类型 让函数、对象、数组这些常见结构更清晰 先把最基础的类型标注写熟，再继续学习更复杂的类型系统，会更轻松。\n",
-  "wordCount" : "787",
-  "inLanguage": "en",
+  "articleBody": "TypeScript 是在 JavaScript 基础上增加了类型能力的语言。对初学者来说，先不用纠结太多概念，先把最常见的基础写法掌握住就够了。\n基础类型 TypeScript 可以直接给变量标注类型：\nconst name: string = \"Tom\"; const age: number = 18; const passed: boolean = true; 常见基础类型有：\nstring：字符串 number：数字 boolean：布尔值 undefined null 如果类型和赋值不一致，TypeScript 会直接报错。\nconst age: number = \"18\"; // 报错 1. 数组类型 数组有两种常见写法：\nconst ids: number[] = [1, 2, 3]; const names: Array\u003cstring\u003e = [\"Tom\", \"Jerry\"]; 这两种写法都表示“数组中元素的类型是固定的”。\n例如：\nconst scores: number[] = [95, 88, 76]; const cities: string[] = [\"Shanghai\", \"Beijing\", \"Shenzhen\"]; 如果往 scores 里放字符串，TypeScript 会报错：\nconst scores: number[] = [95, 88, \"76\"]; // 报错 2. string 类型 string 表示字符串类型，也就是文本内容。\nconst username: string = \"Tom\"; const message: string = \"Hello TypeScript\"; 一般只要变量里存的是一段文本，就可以考虑使用 string。\n例如下面这些值都属于字符串：\nconst city: string = \"Shanghai\"; const phone: string = \"13800138000\"; const id: string = \"user_1001\"; 注意：即使内容看起来像数字，只要你希望它按文本处理，也应该使用 string，例如手机号、订单号、身份证号。\n3. 理解 undefined 与 null undefined 和 null 都表示“没有值”，但它们的使用场景不完全一样。\nundefined：通常表示“还没有值”或“这个字段不存在” null：通常表示“这里明确是空值” 例如：\nlet nickname: string | undefined = undefined; let avatar: string | null = null; 可以先这样理解：\nundefined 更像“没提供” null 更像“有这个位置，但现在为空” 在 TypeScript 里，它们通常会和联合类型一起使用：\nlet name: string | undefined = undefined; let email: string | null = null; 如果后面要访问这些变量，通常需要先判断它们是不是空值。\n变量说明 TypeScript 沿用了 JavaScript 的变量声明方式，所以变量不只有 const 一种写法。\nconst：声明后不能再次赋值 let：后续可以重新赋值 var：旧写法，现在通常不推荐 例如：\nconst siteName: string = \"TypeScript Guide\"; let count: number = 1; count = 2; // 可以 // siteName = \"New Name\"; // 报错 实际开发里可以这样理解：\n值不会变时，优先用 const 值会变化时，用 let 所以文章里很多示例使用 const，只是因为这些例子里的值本来就不需要修改，不是说 TypeScript 里所有变量都应该用 const。\n函数与对象 1. 函数参数和返回值 函数是 TypeScript 里最常见的使用场景。\nfunction add(a: number, b: number): number { return a + b; } 这里约束了：\na 和 b 必须是 number 返回值也必须是 number 如果函数没有返回值，可以写成：\nfunction logMessage(message: string): void { console.log(message); } 再看一个实际一点的例子：\nfunction getUserMessage(name: string, age: number): string { return `${name} is ${age} years old`; } const message = getUserMessage(\"Tom\", 18); 如果少传参数，或者参数类型不对，也会直接提示。\n2. 对象类型 对象可以直接写类型：\nconst user: { name: string; age: number } = { name: \"Tom\", age: 18 }; 但如果对象结构会重复使用，更推荐 interface。\n例如：\ninterface Book { title: string; price: number; } const book: Book = { title: \"TypeScript Guide\", price: 59 }; 3. interface 基础用法 interface 可以理解成“对象结构定义”。\ninterface User { name: string; age: number; } const user: User = { name: \"Tom\", age: 18 } 如果某个字段不是必填，可以加 ?：\ninterface User { name: string; age: number; phone?: string; } 这表示 phone 可以有，也可以没有。\n再看一个更常见的接口例子：\ninterface Article { id: number; title: string; published: boolean; } const article: Article = { id: 1, title: \"TypeScript基础用法\", published: true }; 4. type 基础用法 除了 interface，也可以用 type 定义类型：\ntype User = { name: string; age: number; }; 基础场景下，type 和 interface 都能定义对象类型。初学阶段先会用就够了，不必过早纠结两者差异。\n例如也可以这样定义接口返回结果：\ntype ApiResponse = { code: number; message: string; }; const res: ApiResponse = { code: 200, message: \"success\" }; 常见类型能力 有时候一个值可能不止一种类型，这时可以用联合类型：\nlet id: string | number; id = \"1001\"; id = 1001; 表示 id 可以是字符串，也可以是数字。\n这种写法在接口字段里也很常见：\ninterface Result { data: string | null; } 有些值只允许固定几种取值：\nlet direction: \"left\" | \"right\"; direction = \"left\"; direction = \"right\"; // direction = \"top\"; // 报错 这类写法适合限制状态值、方向值、枚举值。\n例如按钮大小只能是下面三种之一：\nlet buttonSize: \"small\" | \"medium\" | \"large\"; buttonSize = \"small\"; buttonSize = \"large\"; 可选参数：\nfunction greet(name: string, title?: string) { if (title) { return `${title} ${name}`; } return name; } 默认参数：\nfunction greet(name: string, title: string = \"Mr.\") { return `${title} ${name}`; } 实际调用效果：\ngreet(\"Tom\"); // Mr. Tom greet(\"Tom\", \"Dr.\"); // Dr. Tom 泛型可以先简单理解成：让类型也能作为参数传进去。\nfunction getFirst\u003cT\u003e(list: T[]): T | undefined { return list[0]; } 调用时：\nconst n = getFirst\u003cnumber\u003e([1, 2, 3]); const s = getFirst\u003cstring\u003e([\"a\", \"b\", \"c\"]); 初学阶段只需要知道：泛型是为了让函数适配多种类型，同时保留类型信息。\n再看一个数组包装示例：\nfunction wrap\u003cT\u003e(value: T): T[] { return [value]; } const n = wrap(100); // number[] const s = wrap(\"hello\"); // string[] 很多时候，TypeScript 不写类型也能推断出来：\nconst name = \"Tom\"; // 推断为 string const age = 18; // 推断为 number 所以不是所有地方都要手动写类型。 一般在这几种场景更适合显式标注：\n函数参数 函数返回值 结构复杂的对象 公共接口类型 下面这两种写法都可以：\nconst username = \"Alice\"; let level: number = 3; 前者依赖类型推断，后者是显式标注。\n有时你比 TypeScript 更清楚一个值的类型，这时可以用断言：\nconst value: unknown = \"hello\"; const len = (value as string).length; 但断言不是类型检查的替代品，不能乱用。\n例如从页面元素中取值时，这类写法比较常见：\nconst input = document.getElementById(\"username\") as HTMLInputElement; console.log(input.value); 可空与安全访问 TypeScript 支持声明一个值可能为空，也支持在访问属性时做安全判断。\n1. 可空类型 如果一个值可能没有内容，可以显式写出来：\nlet name: string | null = null; let age: number | undefined = undefined; 这表示变量不一定总是有正常值。\n2. 可选属性 对象里的字段也可以是可选的：\ninterface Profile { nickname?: string; } 这表示 nickname 可以存在，也可以不存在。\n3. 可选链 访问可能为空的对象时，可以使用 ?.：\ntype User = { profile?: { name?: string; }; }; const user: User = {}; const username = user?.profile?.name; 如果某一层是 undefined 或 null，表达式会直接返回 undefined，不会继续报错。\n4. 空值兜底 如果希望为空时给默认值，可以用 ??：\nconst username = user?.profile?.name ?? \"匿名用户\"; 只有左边是 null 或 undefined 时，才会使用右边的默认值。\n异常处理 TypeScript 的异常处理方式和 JavaScript 一样，核心还是 try、catch、finally。\n1. try / catch 当一段代码可能抛出异常时，可以这样处理：\ntry { const result = JSON.parse('{\"name\":\"Tom\"}'); console.log(result.name); } catch (error) { console.log(\"解析失败\"); } 如果没有异常，代码会正常执行；一旦出现异常，就会进入 catch。\n2. 手动抛出异常 除了接收异常，也可以自己抛出异常：\nfunction divide(a: number, b: number): number { if (b === 0) { throw new Error(\"除数不能为 0\"); } return a / b; } 这类写法适合在参数非法、状态异常时主动终止执行。\n3. catch 中的 error 在 TypeScript 里，catch 里的 error 不一定默认就是 Error 对象，因此更稳妥的写法是先判断：\ntry { throw new Error(\"请求失败\"); } catch (error) { if (error instanceof Error) { console.log(error.message); } } 这样可以避免直接访问不存在的属性。\n4. finally 如果有无论成功还是失败都要执行的逻辑，可以放在 finally：\ntry { console.log(\"开始执行\"); } catch (error) { console.log(\"执行失败\"); } finally { console.log(\"结束清理\"); } 常见场景包括关闭资源、结束 loading、收尾日志等。\n小结 TypeScript 的基础用法，核心就是两件事：\n给数据加上明确的类型 让函数、对象、数组这些常见结构更清晰 先把最基础的类型标注写熟，再继续学习更复杂的类型系统，会更轻松。\n",
+  "wordCount" : "790",
+  "inLanguage": "zh-cn",
   "datePublished": "2026-04-09T19:10:00+08:00",
   "dateModified": "2026-04-09T19:10:00+08:00",
   "author":[{
@@ -366,7 +249,7 @@ null 更像“有这个位置，但现在为空”
     <h1 class="post-title entry-hint-parent">
       TypeScript基础用法
     </h1>
-    <div class="post-meta"><span title='2026-04-09 19:10:00 +0800 CST'>April 9, 2026</span>&nbsp;·&nbsp;4 min&nbsp;·&nbsp;787 words&nbsp;·&nbsp;夏天的小西瓜
+    <div class="post-meta"><span title='2026-04-09 19:10:00 +0800 CST'>April 9, 2026</span>&nbsp;·&nbsp;4 min&nbsp;·&nbsp;790 words&nbsp;·&nbsp;夏天的小西瓜
 
 </div>
   </header> <aside id="toc-container" class="toc-container wide">
@@ -598,7 +481,12 @@ null 更像“有这个位置，但现在为空”
 </span></span><span class="line"><span class="cl"><span class="p">};</span>
 </span></span></code></pre></div><p>但如果对象结构会重复使用，更推荐 <code>interface</code>。</p>
 <p>例如：</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">book</span><span class="o">:</span> <span class="p">{</span> <span class="nx">title</span>: <span class="kt">string</span><span class="p">;</span> <span class="nx">price</span>: <span class="kt">number</span> <span class="p">}</span> <span class="o">=</span> <span class="p">{</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ts" data-lang="ts"><span class="line"><span class="cl"><span class="kr">interface</span> <span class="nx">Book</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">title</span>: <span class="kt">string</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">price</span>: <span class="kt">number</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">book</span>: <span class="kt">Book</span> <span class="o">=</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">  <span class="nx">title</span><span class="o">:</span> <span class="s2">&#34;TypeScript Guide&#34;</span><span class="p">,</span>
 </span></span><span class="line"><span class="cl">  <span class="nx">price</span>: <span class="kt">59</span>
 </span></span><span class="line"><span class="cl"><span class="p">};</span>
@@ -810,12 +698,12 @@ null 更像“有这个位置，但现在为空”
     </ul>
 <nav class="paginav">
   <a class="prev" href="/posts/typescript/typescript_advanced/">
-    <span class="title">« Prev</span>
+    <span class="title">« </span>
     <br>
     <span>TypeScript进阶用法</span>
   </a>
   <a class="next" href="/posts/jvm/bytecode_guide/">
-    <span class="title">Next »</span>
+    <span class="title"> »</span>
     <br>
     <span>字节码技术入门</span>
   </a>

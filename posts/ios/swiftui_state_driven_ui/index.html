@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="auto">
+<html lang="zh-cn" dir="auto">
 
 <head><meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -7,39 +7,9 @@
 <meta name="robots" content="index, follow">
 <title>SwiftUI基础入门：从状态驱动界面开始 | 缥缈夏鸢</title>
 <meta name="keywords" content="SwiftUI, Swift, 状态管理, iOS">
-<meta name="description" content="SwiftUI 是 Apple 提供的声明式 UI 框架。和 UIKit 里手动创建控件、修改属性、维护页面层级不同，SwiftUI 更强调“界面是状态的函数”：状态变了，界面自动重新计算并刷新。
-如果已经有 Kotlin、Android 或 Compose 经验，可以把 SwiftUI 先理解为 Apple 平台上的声明式 UI 方案。它和 Jetpack Compose 很像，都不是简单的 XML 或 View 替代品，而是一套围绕状态、组合和数据流设计的 UI 编程模型。
-SwiftUI 解决什么问题
-在 UIKit 中，常见写法是先拿到控件，再手动更新控件状态。
-label.text = user.name
-button.isEnabled = !isLoading
-loadingView.isHidden = !isLoading
-这种方式本身没有问题，但页面复杂后，状态和 UI 很容易分散在多个地方。比如加载中、加载成功、加载失败、空列表、按钮是否可点，都需要开发者手动维护。
-SwiftUI 的思路是反过来：先描述不同状态下界面应该长什么样，然后让框架根据状态变化刷新界面。
-struct ContentView: View {
-    @State private var isLoading = false
-
-    var body: some View {
-        VStack {
-            if isLoading {
-                ProgressView()
-            } else {
-                Text(&#34;加载完成&#34;)
-            }
-
-            Button(&#34;加载&#34;) {
-                isLoading = true
-            }
-        }
-    }
-}
-这里没有手动隐藏 ProgressView，也没有手动修改 Text。只要 isLoading 变化，body 会重新计算，界面会随之更新。
-View 是什么
-SwiftUI 中的页面和组件通常是一个 struct，并且遵守 View 协议。">
+<meta name="description" content="SwiftUI 基础入门：从状态驱动界面出发，理解 View、布局、Modifier 与 @State/@Binding/ViewModel。">
 <meta name="author" content="夏天的小西瓜">
 <link rel="canonical" href="/posts/ios/swiftui_state_driven_ui/">
-<meta name="google-site-verification" content="XYZabc">
-<meta name="msvalidate.01" content="XYZabc">
 <link crossorigin="anonymous" href="/assets/css/stylesheet.44278f16c6e7e77192a15a0565fb5b0f220c56128442fcfa6937b4d84456ecf0.css" integrity="sha256-RCePFsbn53GSoVoFZftbDyIMVhKEQvz6aTe02ERW7PA=" rel="preload stylesheet" as="style">
 <link rel="icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -48,7 +18,7 @@ SwiftUI 中的页面和组件通常是一个 struct，并且遵守 View 协议�
 <link rel="mask-icon" href="/safari-pinned-tab.svg">
 <meta name="theme-color" content="#2e2e33">
 <meta name="msapplication-TileColor" content="#2e2e33">
-<link rel="alternate" hreflang="en" href="/posts/ios/swiftui_state_driven_ui/">
+<link rel="alternate" hreflang="zh-cn" href="/posts/ios/swiftui_state_driven_ui/">
 <noscript>
     <style>
         #theme-toggle,
@@ -85,11 +55,11 @@ SwiftUI 中的页面和组件通常是一个 struct，并且遵守 View 协议�
         }
 
     </style>
-</noscript><script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+</noscript><script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
 <script>
 
 const config = {
-    startOnLoad: true,
+    startOnLoad: false,
     theme: "base",
     themeVariables: {
         primaryColor: "#f8fafc",
@@ -115,23 +85,17 @@ const config = {
     }
 };
 mermaid.initialize(config);
-
-
-window.onload = () => {
-    window.mermaid.init(undefined, document.querySelectorAll('.language-mermaid'));
-}
+document.addEventListener('DOMContentLoaded', () => {
+    if (window.mermaid) {
+        window.mermaid.run({ querySelector: '.mermaid' });
+    }
+});
 </script>
 <meta property="og:url" content="/posts/ios/swiftui_state_driven_ui/">
   <meta property="og:site_name" content="缥缈夏鸢">
   <meta property="og:title" content="SwiftUI基础入门：从状态驱动界面开始">
-  <meta property="og:description" content="SwiftUI 是 Apple 提供的声明式 UI 框架。和 UIKit 里手动创建控件、修改属性、维护页面层级不同，SwiftUI 更强调“界面是状态的函数”：状态变了，界面自动重新计算并刷新。
-如果已经有 Kotlin、Android 或 Compose 经验，可以把 SwiftUI 先理解为 Apple 平台上的声明式 UI 方案。它和 Jetpack Compose 很像，都不是简单的 XML 或 View 替代品，而是一套围绕状态、组合和数据流设计的 UI 编程模型。
-SwiftUI 解决什么问题 在 UIKit 中，常见写法是先拿到控件，再手动更新控件状态。
-label.text = user.name button.isEnabled = !isLoading loadingView.isHidden = !isLoading 这种方式本身没有问题，但页面复杂后，状态和 UI 很容易分散在多个地方。比如加载中、加载成功、加载失败、空列表、按钮是否可点，都需要开发者手动维护。
-SwiftUI 的思路是反过来：先描述不同状态下界面应该长什么样，然后让框架根据状态变化刷新界面。
-struct ContentView: View { @State private var isLoading = false var body: some View { VStack { if isLoading { ProgressView() } else { Text(&#34;加载完成&#34;) } Button(&#34;加载&#34;) { isLoading = true } } } } 这里没有手动隐藏 ProgressView，也没有手动修改 Text。只要 isLoading 变化，body 会重新计算，界面会随之更新。
-View 是什么 SwiftUI 中的页面和组件通常是一个 struct，并且遵守 View 协议。">
-  <meta property="og:locale" content="en-us">
+  <meta property="og:description" content="SwiftUI 基础入门：从状态驱动界面出发，理解 View、布局、Modifier 与 @State/@Binding/ViewModel。">
+  <meta property="og:locale" content="zh-cn">
   <meta property="og:type" content="article">
     <meta property="article:section" content="posts">
     <meta property="article:published_time" content="2026-07-08T14:16:54+08:00">
@@ -142,35 +106,7 @@ View 是什么 SwiftUI 中的页面和组件通常是一个 struct，并且遵�
     <meta property="article:tag" content="IOS">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="SwiftUI基础入门：从状态驱动界面开始">
-<meta name="twitter:description" content="SwiftUI 是 Apple 提供的声明式 UI 框架。和 UIKit 里手动创建控件、修改属性、维护页面层级不同，SwiftUI 更强调“界面是状态的函数”：状态变了，界面自动重新计算并刷新。
-如果已经有 Kotlin、Android 或 Compose 经验，可以把 SwiftUI 先理解为 Apple 平台上的声明式 UI 方案。它和 Jetpack Compose 很像，都不是简单的 XML 或 View 替代品，而是一套围绕状态、组合和数据流设计的 UI 编程模型。
-SwiftUI 解决什么问题
-在 UIKit 中，常见写法是先拿到控件，再手动更新控件状态。
-label.text = user.name
-button.isEnabled = !isLoading
-loadingView.isHidden = !isLoading
-这种方式本身没有问题，但页面复杂后，状态和 UI 很容易分散在多个地方。比如加载中、加载成功、加载失败、空列表、按钮是否可点，都需要开发者手动维护。
-SwiftUI 的思路是反过来：先描述不同状态下界面应该长什么样，然后让框架根据状态变化刷新界面。
-struct ContentView: View {
-    @State private var isLoading = false
-
-    var body: some View {
-        VStack {
-            if isLoading {
-                ProgressView()
-            } else {
-                Text(&#34;加载完成&#34;)
-            }
-
-            Button(&#34;加载&#34;) {
-                isLoading = true
-            }
-        }
-    }
-}
-这里没有手动隐藏 ProgressView，也没有手动修改 Text。只要 isLoading 变化，body 会重新计算，界面会随之更新。
-View 是什么
-SwiftUI 中的页面和组件通常是一个 struct，并且遵守 View 协议。">
+<meta name="twitter:description" content="SwiftUI 基础入门：从状态驱动界面出发，理解 View、布局、Modifier 与 @State/@Binding/ViewModel。">
 
 
 <script type="application/ld+json">
@@ -199,13 +135,13 @@ SwiftUI 中的页面和组件通常是一个 struct，并且遵守 View 协议�
   "@type": "BlogPosting",
   "headline": "SwiftUI基础入门：从状态驱动界面开始",
   "name": "SwiftUI基础入门：从状态驱动界面开始",
-  "description": "SwiftUI 是 Apple 提供的声明式 UI 框架。和 UIKit 里手动创建控件、修改属性、维护页面层级不同，SwiftUI 更强调“界面是状态的函数”：状态变了，界面自动重新计算并刷新。\n如果已经有 Kotlin、Android 或 Compose 经验，可以把 SwiftUI 先理解为 Apple 平台上的声明式 UI 方案。它和 Jetpack Compose 很像，都不是简单的 XML 或 View 替代品，而是一套围绕状态、组合和数据流设计的 UI 编程模型。\nSwiftUI 解决什么问题 在 UIKit 中，常见写法是先拿到控件，再手动更新控件状态。\nlabel.text = user.name button.isEnabled = !isLoading loadingView.isHidden = !isLoading 这种方式本身没有问题，但页面复杂后，状态和 UI 很容易分散在多个地方。比如加载中、加载成功、加载失败、空列表、按钮是否可点，都需要开发者手动维护。\nSwiftUI 的思路是反过来：先描述不同状态下界面应该长什么样，然后让框架根据状态变化刷新界面。\nstruct ContentView: View { @State private var isLoading = false var body: some View { VStack { if isLoading { ProgressView() } else { Text(\u0026#34;加载完成\u0026#34;) } Button(\u0026#34;加载\u0026#34;) { isLoading = true } } } } 这里没有手动隐藏 ProgressView，也没有手动修改 Text。只要 isLoading 变化，body 会重新计算，界面会随之更新。\nView 是什么 SwiftUI 中的页面和组件通常是一个 struct，并且遵守 View 协议。\n",
+  "description": "SwiftUI 基础入门：从状态驱动界面出发，理解 View、布局、Modifier 与 @State/@Binding/ViewModel。",
   "keywords": [
     "SwiftUI", "Swift", "状态管理", "iOS"
   ],
-  "articleBody": "SwiftUI 是 Apple 提供的声明式 UI 框架。和 UIKit 里手动创建控件、修改属性、维护页面层级不同，SwiftUI 更强调“界面是状态的函数”：状态变了，界面自动重新计算并刷新。\n如果已经有 Kotlin、Android 或 Compose 经验，可以把 SwiftUI 先理解为 Apple 平台上的声明式 UI 方案。它和 Jetpack Compose 很像，都不是简单的 XML 或 View 替代品，而是一套围绕状态、组合和数据流设计的 UI 编程模型。\nSwiftUI 解决什么问题 在 UIKit 中，常见写法是先拿到控件，再手动更新控件状态。\nlabel.text = user.name button.isEnabled = !isLoading loadingView.isHidden = !isLoading 这种方式本身没有问题，但页面复杂后，状态和 UI 很容易分散在多个地方。比如加载中、加载成功、加载失败、空列表、按钮是否可点，都需要开发者手动维护。\nSwiftUI 的思路是反过来：先描述不同状态下界面应该长什么样，然后让框架根据状态变化刷新界面。\nstruct ContentView: View { @State private var isLoading = false var body: some View { VStack { if isLoading { ProgressView() } else { Text(\"加载完成\") } Button(\"加载\") { isLoading = true } } } } 这里没有手动隐藏 ProgressView，也没有手动修改 Text。只要 isLoading 变化，body 会重新计算，界面会随之更新。\nView 是什么 SwiftUI 中的页面和组件通常是一个 struct，并且遵守 View 协议。\nstruct ContentView: View { var body: some View { Text(\"Hello SwiftUI\") } } 这里有几个关键点：\nContentView 是结构体，不是类 View 是协议 body 描述界面内容 some View 表示返回某种具体的 View，但调用方不需要知道具体类型 对刚入门的人来说，不需要一开始深挖 some View 的类型系统细节。先记住：body 里写的是这个 View 当前状态下应该展示的界面。\n组合界面 SwiftUI 不是通过继承创建复杂页面，而是通过组合小 View。\nstruct UserHeaderView: View { let name: String let subtitle: String var body: some View { VStack(alignment: .leading) { Text(name) .font(.headline) Text(subtitle) .font(.subheadline) .foregroundStyle(.secondary) } } } 使用时直接组合：\nstruct ProfileView: View { var body: some View { UserHeaderView( name: \"Tom\", subtitle: \"iOS Developer\" ) } } 这种方式和 Compose 的 Composable 函数很接近：把界面拆成小块，再通过参数传入数据。\n常见布局容器 SwiftUI 中最常用的布局容器有三个：\nVStack：垂直排列 HStack：水平排列 ZStack：层叠排列 VStack(alignment: .leading, spacing: 12) { Text(\"标题\") .font(.title) HStack { Text(\"作者\") Spacer() Text(\"2026-07-08\") } Text(\"正文内容\") } .padding() Spacer() 用来占据剩余空间，常用于把内容推到两侧。\nHStack { Text(\"左侧\") Spacer() Text(\"右侧\") } SwiftUI 的布局不是直接设置 x、y 坐标，而是通过容器、对齐、间距和修饰符组合出来。\nModifier 是什么 SwiftUI 通过 modifier 修改 View 的样式或行为。\nText(\"Hello\") .font(.title) .foregroundStyle(.blue) .padding() .background(.gray.opacity(0.1)) .cornerRadius(8) 需要注意的是，modifier 通常会返回一个新的 View，而不是原地修改旧 View。这和 Swift 的值类型思想一致。\nmodifier 的顺序会影响结果：\nText(\"Hello\") .padding() .background(.yellow) 和下面这个效果不一样：\nText(\"Hello\") .background(.yellow) .padding() 第一种是先加内边距，再给整体加背景；第二种是先给文本区域加背景，再加外部间距。\n状态驱动界面 SwiftUI 最核心的概念是状态驱动界面。界面不是被手动修改出来的，而是由状态推导出来的。\nstruct CounterView: View { @State private var count = 0 var body: some View { VStack(spacing: 16) { Text(\"Count: \\(count)\") Button(\"加一\") { count += 1 } } } } @State 表示这个状态由当前 View 持有。当 count 改变时，SwiftUI 会重新计算 body，并更新界面。\n可以先记住一个判断：\n当前 View 自己使用、自己修改的小状态，用 @State 父 View 传给子 View，并希望子 View 修改，用 @Binding 页面级业务状态，通常放进 ViewModel @State：View 自己持有状态 @State 适合简单的本地状态，比如开关、输入框内容、选中状态。\nstruct LoginFormView: View { @State private var username = \"\" @State private var password = \"\" var body: some View { VStack(spacing: 12) { TextField(\"用户名\", text: $username) SecureField(\"密码\", text: $password) Button(\"登录\") { print(username, password) } .disabled(username.isEmpty || password.isEmpty) } .padding() } } 这里 $username 不是普通的字符串，而是一个绑定。TextField 可以通过它读取并修改 username。\n@Binding：把状态传给子 View 如果状态在父 View 中，但子 View 需要修改它，就使用 @Binding。\nstruct FavoriteButton: View { @Binding var isFavorite: Bool var body: some View { Button { isFavorite.toggle() } label: { Image(systemName: isFavorite ? \"star.fill\" : \"star\") } } } 父 View 中持有状态：\nstruct ArticleView: View { @State private var isFavorite = false var body: some View { FavoriteButton(isFavorite: $isFavorite) } } 这里的状态所有权在 ArticleView，FavoriteButton 只是拿到一个可读写的引用关系。\n列表与条件渲染 SwiftUI 中列表通常使用 List 和 ForEach。\nstruct Todo: Identifiable { let id: UUID let title: String var done: Bool } struct TodoListView: View { let todos: [Todo] var body: some View { List(todos) { todo in HStack { Image(systemName: todo.done ? \"checkmark.circle.fill\" : \"circle\") Text(todo.title) } } } } Identifiable 用来告诉 SwiftUI 每一项的唯一标识。列表刷新时，SwiftUI 需要根据 id 判断哪些元素新增、删除或变化。\n条件渲染也很常见：\nif todos.isEmpty { ContentUnavailableView(\"暂无任务\", systemImage: \"tray\") } else { TodoListView(todos: todos) } 不要把所有状态都塞进一个巨大 View。列表项、空状态、错误状态都可以拆成独立 View。\n页面级状态：ViewModel 简单状态可以放在 View 里，但真实页面通常会有网络请求、加载状态、错误信息和业务逻辑。这时更适合放到 ViewModel。\nstruct User: Identifiable { let id: Int let name: String } @MainActor final class UserListViewModel: ObservableObject { @Published var users: [User] = [] @Published var isLoading = false @Published var errorMessage: String? func loadUsers() async { isLoading = true errorMessage = nil do { users = [ User(id: 1, name: \"Tom\"), User(id: 2, name: \"Jerry\") ] } catch { errorMessage = \"加载用户失败\" } isLoading = false } } 在 View 中使用：\nstruct UserListPage: View { @StateObject private var viewModel = UserListViewModel() var body: some View { List(viewModel.users) { user in Text(user.name) } .overlay { if viewModel.isLoading { ProgressView() } } .task { await viewModel.loadUsers() } } } 这里有几个重点：\n@StateObject 表示当前 View 创建并持有 ViewModel @Published 的属性变化后，界面会刷新 .task 适合在 View 出现时启动异步任务 @MainActor 确保 UI 状态更新在主 actor 上执行 @StateObject 与 @ObservedObject 刚开始学 SwiftUI 时，@StateObject 和 @ObservedObject 很容易混淆。\n简单判断：\nView 自己创建对象，用 @StateObject 对象从外部传入，用 @ObservedObject 例如当前页面自己创建 ViewModel：\n@StateObject private var viewModel = UserListViewModel() 子 View 接收父 View 传入的对象：\nstruct UserListContentView: View { @ObservedObject var viewModel: UserListViewModel var body: some View { List(viewModel.users) { user in Text(user.name) } } } 如果把应该用 @StateObject 的地方写成 @ObservedObject，可能导致 View 重新计算时对象被重新创建，引发状态丢失或重复请求。\nSwiftUI 中的常见误区 1. 把 body 当成只执行一次 body 会随着状态变化重新计算。不要在 body 里写有副作用的代码，比如发网络请求、写数据库、修改全局状态。\n错误示例：\nvar body: some View { loadUsers() return Text(\"Users\") } 异步任务应该放到 .task、按钮事件或 ViewModel 方法里。\n2. 状态所有权不清楚 状态应该有明确归属。谁创建、谁持有、谁修改，要尽量清楚。\n本地 UI 状态：@State 父子双向传递：@Binding 页面业务状态：ViewModel 外部注入对象：@ObservedObject 3. 过早深挖复杂类型 SwiftUI 的类型系统很复杂，some View、泛型、ViewBuilder 会让错误信息看起来很长。入门阶段先把状态、布局、列表、导航和异步任务用熟，再回头理解底层类型会更稳。\n4. 用 UIKit 思维手动改 UI SwiftUI 中不要想着“找到某个控件然后改属性”。更好的思路是修改状态，让界面根据状态变化自动更新。\n和 Jetpack Compose 的类比 如果有 Android Compose 经验，可以先这样类比：\nJetpack Compose SwiftUI 说明 @Composable View.body 描述 UI remember @State View 本地状态 MutableState @State / @Binding 状态变化驱动刷新 Column VStack 垂直布局 Row HStack 水平布局 Box ZStack 层叠布局 LazyColumn List / LazyVStack 列表 LaunchedEffect .task 启动异步任务 ViewModel ViewModel + ObservableObject 页面状态承载 这个类比只用于建立直觉。SwiftUI 和 Compose 的生命周期、状态保存、导航和并发模型并不完全一样，不能机械迁移。\n小结 SwiftUI 入门的关键不是记住所有组件，而是先理解“状态驱动界面”这件事。\n可以按这个顺序学习：\n用 VStack、HStack、ZStack 组合布局 用 modifier 调整样式 用 @State 管理本地状态 用 @Binding 拆分可复用子 View 用 List 和 ForEach 展示集合数据 用 ViewModel 管理页面级状态 用 .task 和 async/await 处理异步加载 最后再深入导航、动画、环境值和生命周期 SwiftUI 的学习重点是转变思路：不要手动同步 UI，而是把状态设计清楚，让界面从状态自然推导出来。\n",
-  "wordCount" : "799",
-  "inLanguage": "en",
+  "articleBody": "SwiftUI 是 Apple 提供的声明式 UI 框架。和 UIKit 里手动创建控件、修改属性、维护页面层级不同，SwiftUI 更强调“界面是状态的函数”：状态变了，界面自动重新计算并刷新。\n如果已经有 Kotlin、Android 或 Compose 经验，可以把 SwiftUI 先理解为 Apple 平台上的声明式 UI 方案。它和 Jetpack Compose 很像，都不是简单的 XML 或 View 替代品，而是一套围绕状态、组合和数据流设计的 UI 编程模型。\nSwiftUI 解决什么问题 在 UIKit 中，常见写法是先拿到控件，再手动更新控件状态。\nlabel.text = user.name button.isEnabled = !isLoading loadingView.isHidden = !isLoading 这种方式本身没有问题，但页面复杂后，状态和 UI 很容易分散在多个地方。比如加载中、加载成功、加载失败、空列表、按钮是否可点，都需要开发者手动维护。\nSwiftUI 的思路是反过来：先描述不同状态下界面应该长什么样，然后让框架根据状态变化刷新界面。\nstruct ContentView: View { @State private var isLoading = false var body: some View { VStack { if isLoading { ProgressView() } else { Text(\"加载完成\") } Button(\"加载\") { isLoading = true } } } } 这里没有手动隐藏 ProgressView，也没有手动修改 Text。只要 isLoading 变化，body 会重新计算，界面会随之更新。\nView 是什么 SwiftUI 中的页面和组件通常是一个 struct，并且遵守 View 协议。\nstruct ContentView: View { var body: some View { Text(\"Hello SwiftUI\") } } 这里有几个关键点：\nContentView 是结构体，不是类 View 是协议 body 描述界面内容 some View 表示返回某种具体的 View，但调用方不需要知道具体类型 对刚入门的人来说，不需要一开始深挖 some View 的类型系统细节。先记住：body 里写的是这个 View 当前状态下应该展示的界面。\n组合界面 SwiftUI 不是通过继承创建复杂页面，而是通过组合小 View。\nstruct UserHeaderView: View { let name: String let subtitle: String var body: some View { VStack(alignment: .leading) { Text(name) .font(.headline) Text(subtitle) .font(.subheadline) .foregroundStyle(.secondary) } } } 使用时直接组合：\nstruct ProfileView: View { var body: some View { UserHeaderView( name: \"Tom\", subtitle: \"iOS Developer\" ) } } 这种方式和 Compose 的 Composable 函数很接近：把界面拆成小块，再通过参数传入数据。\n常见布局容器 SwiftUI 中最常用的布局容器有三个：\nVStack：垂直排列 HStack：水平排列 ZStack：层叠排列 VStack(alignment: .leading, spacing: 12) { Text(\"标题\") .font(.title) HStack { Text(\"作者\") Spacer() Text(\"2026-07-08\") } Text(\"正文内容\") } .padding() Spacer() 用来占据剩余空间，常用于把内容推到两侧。\nHStack { Text(\"左侧\") Spacer() Text(\"右侧\") } SwiftUI 的布局不是直接设置 x、y 坐标，而是通过容器、对齐、间距和修饰符组合出来。\nModifier 是什么 SwiftUI 通过 modifier 修改 View 的样式或行为。\nText(\"Hello\") .font(.title) .foregroundStyle(.blue) .padding() .background(.gray.opacity(0.1)) .clipShape(RoundedRectangle(cornerRadius: 8)) 需要注意的是，modifier 通常会返回一个新的 View，而不是原地修改旧 View。这和 Swift 的值类型思想一致。\nmodifier 的顺序会影响结果：\nText(\"Hello\") .padding() .background(.yellow) 和下面这个效果不一样：\nText(\"Hello\") .background(.yellow) .padding() 第一种是先加内边距，再给整体加背景；第二种是先给文本区域加背景，再加外部间距。\n状态驱动界面 SwiftUI 最核心的概念是状态驱动界面。界面不是被手动修改出来的，而是由状态推导出来的。\nstruct CounterView: View { @State private var count = 0 var body: some View { VStack(spacing: 16) { Text(\"Count: \\(count)\") Button(\"加一\") { count += 1 } } } } @State 表示这个状态由当前 View 持有。当 count 改变时，SwiftUI 会重新计算 body，并更新界面。\n可以先记住一个判断：\n当前 View 自己使用、自己修改的小状态，用 @State 父 View 传给子 View，并希望子 View 修改，用 @Binding 页面级业务状态，通常放进 ViewModel @State：View 自己持有状态 @State 适合简单的本地状态，比如开关、输入框内容、选中状态。\nstruct LoginFormView: View { @State private var username = \"\" @State private var password = \"\" var body: some View { VStack(spacing: 12) { TextField(\"用户名\", text: $username) SecureField(\"密码\", text: $password) Button(\"登录\") { print(username, password) } .disabled(username.isEmpty || password.isEmpty) } .padding() } } 这里 $username 不是普通的字符串，而是一个绑定。TextField 可以通过它读取并修改 username。\n@Binding：把状态传给子 View 如果状态在父 View 中，但子 View 需要修改它，就使用 @Binding。\nstruct FavoriteButton: View { @Binding var isFavorite: Bool var body: some View { Button { isFavorite.toggle() } label: { Image(systemName: isFavorite ? \"star.fill\" : \"star\") } } } 父 View 中持有状态：\nstruct ArticleView: View { @State private var isFavorite = false var body: some View { FavoriteButton(isFavorite: $isFavorite) } } 这里的状态所有权在 ArticleView，FavoriteButton 只是拿到一个可读写的引用关系。\n列表与条件渲染 SwiftUI 中列表通常使用 List 和 ForEach。\nstruct Todo: Identifiable { let id: UUID let title: String var done: Bool } struct TodoListView: View { let todos: [Todo] var body: some View { List(todos) { todo in HStack { Image(systemName: todo.done ? \"checkmark.circle.fill\" : \"circle\") Text(todo.title) } } } } Identifiable 用来告诉 SwiftUI 每一项的唯一标识。列表刷新时，SwiftUI 需要根据 id 判断哪些元素新增、删除或变化。\n条件渲染也很常见，通常会在外层页面根据是否有数据切换空状态和列表：\nstruct TodoPage: View { let todos: [Todo] var body: some View { if todos.isEmpty { ContentUnavailableView(\"暂无任务\", systemImage: \"tray\") } else { TodoListView(todos: todos) } } } 不要把所有状态都塞进一个巨大 View。列表项、空状态、错误状态都可以拆成独立 View。\n页面级状态：ViewModel 简单状态可以放在 View 里，但真实页面通常会有网络请求、加载状态、错误信息和业务逻辑。这时更适合放到 ViewModel。\nstruct User: Identifiable { let id: Int let name: String } @MainActor final class UserListViewModel: ObservableObject { @Published var users: [User] = [] @Published var isLoading = false @Published var errorMessage: String? func loadUsers() async { isLoading = true errorMessage = nil // 示例用直接赋值模拟加载成功；真实项目可在这里调用 async throws 网络方法并用 do-catch 处理错误 users = [ User(id: 1, name: \"Tom\"), User(id: 2, name: \"Jerry\") ] isLoading = false } } 在 View 中使用：\nstruct UserListPage: View { @StateObject private var viewModel = UserListViewModel() var body: some View { List(viewModel.users) { user in Text(user.name) } .overlay { if viewModel.isLoading { ProgressView() } } .task { await viewModel.loadUsers() } } } 这里有几个重点：\n@StateObject 表示当前 View 创建并持有 ViewModel @Published 的属性变化后，界面会刷新 .task 适合在 View 出现时启动异步任务 @MainActor 确保 UI 状态更新在主 actor 上执行 @StateObject 与 @ObservedObject 刚开始学 SwiftUI 时，@StateObject 和 @ObservedObject 很容易混淆。\n简单判断：\nView 自己创建对象，用 @StateObject 对象从外部传入，用 @ObservedObject 例如当前页面自己创建 ViewModel：\n@StateObject private var viewModel = UserListViewModel() 子 View 接收父 View 传入的对象：\nstruct UserListContentView: View { @ObservedObject var viewModel: UserListViewModel var body: some View { List(viewModel.users) { user in Text(user.name) } } } 如果把应该用 @StateObject 的地方写成 @ObservedObject，可能导致 View 重新计算时对象被重新创建，引发状态丢失或重复请求。\n兼容说明：本文示例使用 ObservableObject、@Published、@StateObject，适用于 iOS 14+。如果项目最低版本为 iOS 17+，也可以优先了解 Observation 框架的 @Observable，配合 @State 使用会更简洁。\nSwiftUI 中的常见误区 1. 把 body 当成只执行一次 body 会随着状态变化重新计算。不要在 body 里写有副作用的代码，比如发网络请求、写数据库、修改全局状态。\n错误示例：\nvar body: some View { loadUsers() return Text(\"Users\") } 异步任务应该放到 .task、按钮事件或 ViewModel 方法里。\n2. 状态所有权不清楚 状态应该有明确归属。谁创建、谁持有、谁修改，要尽量清楚。\n本地 UI 状态：@State 父子双向传递：@Binding 页面业务状态：ViewModel 外部注入对象：@ObservedObject 3. 过早深挖复杂类型 SwiftUI 的类型系统很复杂，some View、泛型、ViewBuilder 会让错误信息看起来很长。入门阶段先把状态、布局、列表、导航和异步任务用熟，再回头理解底层类型会更稳。\n4. 用 UIKit 思维手动改 UI SwiftUI 中不要想着“找到某个控件然后改属性”。更好的思路是修改状态，让界面根据状态变化自动更新。\n和 Jetpack Compose 的类比 如果有 Android Compose 经验，可以先这样类比：\nJetpack Compose SwiftUI 说明 @Composable View.body 描述 UI remember @State View 本地状态 MutableState @State / @Binding 状态变化驱动刷新 Column VStack 垂直布局 Row HStack 水平布局 Box ZStack 层叠布局 LazyColumn List / LazyVStack 列表 LaunchedEffect .task 启动异步任务 ViewModel ViewModel + ObservableObject 页面状态承载 这个类比只用于建立直觉。SwiftUI 和 Compose 的生命周期、状态保存、导航和并发模型并不完全一样，不能机械迁移。\n小结 SwiftUI 入门的关键不是记住所有组件，而是先理解“状态驱动界面”这件事。\n可以按这个顺序学习：\n用 VStack、HStack、ZStack 组合布局 用 modifier 调整样式 用 @State 管理本地状态 用 @Binding 拆分可复用子 View 用 List 和 ForEach 展示集合数据 用 ViewModel 管理页面级状态 用 .task 和 async/await 处理异步加载 最后再深入导航、动画、环境值和生命周期 SwiftUI 的学习重点是转变思路：不要手动同步 UI，而是把状态设计清楚，让界面从状态自然推导出来。\n",
+  "wordCount" : "823",
+  "inLanguage": "zh-cn",
   "datePublished": "2026-07-08T14:16:54+08:00",
   "dateModified": "2026-07-08T14:16:54+08:00",
   "author":[{
@@ -314,7 +250,7 @@ SwiftUI 中的页面和组件通常是一个 struct，并且遵守 View 协议�
     <h1 class="post-title entry-hint-parent">
       SwiftUI基础入门：从状态驱动界面开始
     </h1>
-    <div class="post-meta"><span title='2026-07-08 14:16:54 +0800 CST'>July 8, 2026</span>&nbsp;·&nbsp;4 min&nbsp;·&nbsp;799 words&nbsp;·&nbsp;夏天的小西瓜
+    <div class="post-meta"><span title='2026-07-08 14:16:54 +0800 CST'>July 8, 2026</span>&nbsp;·&nbsp;4 min&nbsp;·&nbsp;823 words&nbsp;·&nbsp;夏天的小西瓜
 
 </div>
   </header> <aside id="toc-container" class="toc-container wide">
@@ -532,7 +468,7 @@ SwiftUI 中的页面和组件通常是一个 struct，并且遵守 View 协议�
 </span></span><span class="line"><span class="cl">    <span class="p">.</span><span class="n">foregroundStyle</span><span class="p">(.</span><span class="n">blue</span><span class="p">)</span>
 </span></span><span class="line"><span class="cl">    <span class="p">.</span><span class="n">padding</span><span class="p">()</span>
 </span></span><span class="line"><span class="cl">    <span class="p">.</span><span class="n">background</span><span class="p">(.</span><span class="n">gray</span><span class="p">.</span><span class="n">opacity</span><span class="p">(</span><span class="mf">0.1</span><span class="p">))</span>
-</span></span><span class="line"><span class="cl">    <span class="p">.</span><span class="n">cornerRadius</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="p">.</span><span class="n">clipShape</span><span class="p">(</span><span class="n">RoundedRectangle</span><span class="p">(</span><span class="n">cornerRadius</span><span class="p">:</span> <span class="mi">8</span><span class="p">))</span>
 </span></span></code></pre></div><p>需要注意的是，modifier 通常会返回一个新的 View，而不是原地修改旧 View。这和 Swift 的值类型思想一致。</p>
 <p>modifier 的顺序会影响结果：</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-swift" data-lang="swift"><span class="line"><span class="cl"><span class="n">Text</span><span class="p">(</span><span class="s">&#34;Hello&#34;</span><span class="p">)</span>
@@ -628,11 +564,17 @@ SwiftUI 中的页面和组件通常是一个 struct，并且遵守 View 协议�
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></div><p><code>Identifiable</code> 用来告诉 SwiftUI 每一项的唯一标识。列表刷新时，SwiftUI 需要根据 <code>id</code> 判断哪些元素新增、删除或变化。</p>
-<p>条件渲染也很常见：</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-swift" data-lang="swift"><span class="line"><span class="cl"><span class="k">if</span> <span class="n">todos</span><span class="p">.</span><span class="bp">isEmpty</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="n">ContentUnavailableView</span><span class="p">(</span><span class="s">&#34;暂无任务&#34;</span><span class="p">,</span> <span class="n">systemImage</span><span class="p">:</span> <span class="s">&#34;tray&#34;</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="n">TodoListView</span><span class="p">(</span><span class="n">todos</span><span class="p">:</span> <span class="n">todos</span><span class="p">)</span>
+<p>条件渲染也很常见，通常会在外层页面根据是否有数据切换空状态和列表：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-swift" data-lang="swift"><span class="line"><span class="cl"><span class="kd">struct</span> <span class="nc">TodoPage</span><span class="p">:</span> <span class="n">View</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="kd">let</span> <span class="nv">todos</span><span class="p">:</span> <span class="p">[</span><span class="n">Todo</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="kd">var</span> <span class="nv">body</span><span class="p">:</span> <span class="n">some</span> <span class="n">View</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="n">todos</span><span class="p">.</span><span class="bp">isEmpty</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="n">ContentUnavailableView</span><span class="p">(</span><span class="s">&#34;暂无任务&#34;</span><span class="p">,</span> <span class="n">systemImage</span><span class="p">:</span> <span class="s">&#34;tray&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="n">TodoListView</span><span class="p">(</span><span class="n">todos</span><span class="p">:</span> <span class="n">todos</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></div><p>不要把所有状态都塞进一个巨大 View。列表项、空状态、错误状态都可以拆成独立 View。</p>
 <h2 id="页面级状态viewmodel">页面级状态：ViewModel<a hidden class="anchor" aria-hidden="true" href="#页面级状态viewmodel">#</a></h2>
@@ -652,14 +594,11 @@ SwiftUI 中的页面和组件通常是一个 struct，并且遵守 View 协议�
 </span></span><span class="line"><span class="cl">        <span class="n">isLoading</span> <span class="p">=</span> <span class="kc">true</span>
 </span></span><span class="line"><span class="cl">        <span class="n">errorMessage</span> <span class="p">=</span> <span class="kc">nil</span>
 </span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">        <span class="k">do</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">            <span class="n">users</span> <span class="p">=</span> <span class="p">[</span>
-</span></span><span class="line"><span class="cl">                <span class="n">User</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="s">&#34;Tom&#34;</span><span class="p">),</span>
-</span></span><span class="line"><span class="cl">                <span class="n">User</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="s">&#34;Jerry&#34;</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl">            <span class="p">]</span>
-</span></span><span class="line"><span class="cl">        <span class="p">}</span> <span class="k">catch</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">            <span class="n">errorMessage</span> <span class="p">=</span> <span class="s">&#34;加载用户失败&#34;</span>
-</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">        <span class="c1">// 示例用直接赋值模拟加载成功；真实项目可在这里调用 async throws 网络方法并用 do-catch 处理错误</span>
+</span></span><span class="line"><span class="cl">        <span class="n">users</span> <span class="p">=</span> <span class="p">[</span>
+</span></span><span class="line"><span class="cl">            <span class="n">User</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="s">&#34;Tom&#34;</span><span class="p">),</span>
+</span></span><span class="line"><span class="cl">            <span class="n">User</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="s">&#34;Jerry&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="p">]</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">        <span class="n">isLoading</span> <span class="p">=</span> <span class="kc">false</span>
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
@@ -709,6 +648,9 @@ SwiftUI 中的页面和组件通常是一个 struct，并且遵守 View 协议�
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></div><p>如果把应该用 <code>@StateObject</code> 的地方写成 <code>@ObservedObject</code>，可能导致 View 重新计算时对象被重新创建，引发状态丢失或重复请求。</p>
+<blockquote>
+<p>兼容说明：本文示例使用 <code>ObservableObject</code>、<code>@Published</code>、<code>@StateObject</code>，适用于 iOS 14+。如果项目最低版本为 iOS 17+，也可以优先了解 Observation 框架的 <code>@Observable</code>，配合 <code>@State</code> 使用会更简洁。</p>
+</blockquote>
 <h2 id="swiftui-中的常见误区">SwiftUI 中的常见误区<a hidden class="anchor" aria-hidden="true" href="#swiftui-中的常见误区">#</a></h2>
 <h3 id="1-把-body-当成只执行一次">1. 把 body 当成只执行一次<a hidden class="anchor" aria-hidden="true" href="#1-把-body-当成只执行一次">#</a></h3>
 <p><code>body</code> 会随着状态变化重新计算。不要在 <code>body</code> 里写有副作用的代码，比如发网络请求、写数据库、修改全局状态。</p>
@@ -816,12 +758,12 @@ SwiftUI 中的页面和组件通常是一个 struct，并且遵守 View 协议�
     </ul>
 <nav class="paginav">
   <a class="prev" href="/posts/ios/swiftui_list_navigation_basic/">
-    <span class="title">« Prev</span>
+    <span class="title">« </span>
     <br>
     <span>SwiftUI列表与导航基础</span>
   </a>
   <a class="next" href="/posts/ios/swift_basic_for_kotlin_developers/">
-    <span class="title">Next »</span>
+    <span class="title"> »</span>
     <br>
     <span>面向Kotlin开发者的Swift基础入门</span>
   </a>

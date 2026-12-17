@@ -5,7 +5,7 @@
     <link>/tags/agent/</link>
     <description>Recent content in Agent on 缥缈夏鸢</description>
     <generator>Hugo -- 0.138.0</generator>
-    <language>en-us</language>
+    <language>zh-cn</language>
     <lastBuildDate>Wed, 16 Sep 2026 17:56:42 +0800</lastBuildDate>
     <atom:link href="/tags/agent/index.xml" rel="self" type="application/rss+xml" />
     <item>
@@ -13,135 +13,14 @@
       <link>/posts/ai/ai_driven_automation_testing_methodology/</link>
       <pubDate>Wed, 16 Sep 2026 17:56:42 +0800</pubDate>
       <guid>/posts/ai/ai_driven_automation_testing_methodology/</guid>
-      <description>&lt;p&gt;自动化测试过去解决的主要问题是“如何让机器重复执行测试步骤”。AI 进入测试领域后，问题开始发生变化：系统不仅要执行步骤，还要理解需求、识别风险、组织用例、分析证据，并对下一步行动给出建议。&lt;/p&gt;
-&lt;p&gt;这意味着，AI 驱动自动化测试并不是在原有脚本外面增加一个自然语言入口，也不是让大模型代替测试人员操作界面。它更像一次测试体系的重新分层：&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;AI 负责理解、规划和解释。&lt;/li&gt;
-&lt;li&gt;确定性程序负责约束、执行和判定。&lt;/li&gt;
-&lt;li&gt;证据系统负责记录真实发生了什么。&lt;/li&gt;
-&lt;li&gt;人负责确认业务契约和高风险结论。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;真正值得期待的方向，不是“测试脚本全部由 AI 生成”，而是把测试从执行自动化推进到质量决策自动化。&lt;/p&gt;
-&lt;h2 id=&#34;从实践中重新认识自动化测试&#34;&gt;从实践中重新认识自动化测试&lt;/h2&gt;
-&lt;h3 id=&#34;1-自动执行不等于自动判定&#34;&gt;1. 自动执行不等于自动判定&lt;/h3&gt;
-&lt;p&gt;在一次复杂业务自动化实践中，我们遇到了几类很典型的问题：&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;操作链路已经结束，但业务目标没有真正完成。&lt;/li&gt;
-&lt;li&gt;返回结果看起来正常，实际没有产生任何有效动作。&lt;/li&gt;
-&lt;li&gt;执行端报告成功，目标端却没有观察到结果。&lt;/li&gt;
-&lt;li&gt;测试等待超时，但无法确认动作是否已经发生。&lt;/li&gt;
-&lt;li&gt;环境没有准备好，却被统计成业务失败。&lt;/li&gt;
-&lt;li&gt;重试解决了表面问题，同时产生了重复副作用。&lt;/li&gt;
-&lt;li&gt;AI 能解释日志，却可能把推测描述成已确认根因。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;这些问题说明，自动化测试至少包含三件不同的事：&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;执行了什么
-&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;观察到了什么
-&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;应该如何判定
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;传统脚本经常把三者写在同一个流程里。脚本点击按钮，然后检查某段文字，最后返回成功或失败。对于稳定、封闭的系统，这种方式足够有效。&lt;/p&gt;
-&lt;p&gt;但当测试对象涉及异步任务、跨系统链路、动态界面、外部状态和真实副作用时，执行者不能同时充当唯一观察者和裁判。&lt;/p&gt;
-&lt;p&gt;AI 的加入进一步放大了这个问题。模型擅长根据有限信息给出合理解释，却不天然具备事实完整性。如果没有清晰的系统边界，AI 很容易根据局部日志生成一个听起来正确、实际缺少证据的结论。&lt;/p&gt;
-&lt;h3 id=&#34;2-ai-驱动测试首先是一种架构而不是一种工具&#34;&gt;2. AI 驱动测试首先是一种架构，而不是一种工具&lt;/h3&gt;
-&lt;p&gt;AI 驱动测试更适合被理解为三个平面的协作。&lt;/p&gt;
-&lt;table&gt;
-  &lt;thead&gt;
-      &lt;tr&gt;
-          &lt;th&gt;平面&lt;/th&gt;
-          &lt;th&gt;主要职责&lt;/th&gt;
-          &lt;th&gt;关键要求&lt;/th&gt;
-      &lt;/tr&gt;
-  &lt;/thead&gt;
-  &lt;tbody&gt;
-      &lt;tr&gt;
-          &lt;td&gt;智能平面&lt;/td&gt;
-          &lt;td&gt;理解需求、识别风险、生成计划、辅助诊断&lt;/td&gt;
-          &lt;td&gt;允许不确定，但必须说明依据&lt;/td&gt;
-      &lt;/tr&gt;
-      &lt;tr&gt;
-          &lt;td&gt;控制平面&lt;/td&gt;
-          &lt;td&gt;校验计划、调度执行、控制权限、处理恢复&lt;/td&gt;
-          &lt;td&gt;行为确定、边界明确、可以复现&lt;/td&gt;
-      &lt;/tr&gt;
-      &lt;tr&gt;
-          &lt;td&gt;证据平面&lt;/td&gt;
-          &lt;td&gt;采集状态、事件、结果和原始产物&lt;/td&gt;
-          &lt;td&gt;来源可信、关联准确、可追溯&lt;/td&gt;
-      &lt;/tr&gt;
-  &lt;/tbody&gt;
-&lt;/table&gt;
-&lt;p&gt;三个平面形成完整闭环：&lt;/p&gt;
-&lt;pre class=&#34;mermaid&#34;&gt;flowchart LR
-    A[&#34;需求与变更&#34;] --&gt; B[&#34;AI理解与风险分析&#34;]
-    B --&gt; C[&#34;结构化测试计划&#34;]
-    C --&gt; D[&#34;规则与安全校验&#34;]
-    D --&gt; E[&#34;受控执行&#34;]
-    E --&gt; F[&#34;独立证据采集&#34;]
-    F --&gt; G[&#34;确定性判定&#34;]
-    G --&gt; H[&#34;AI辅助诊断&#34;]
-    H --&gt; I[&#34;人工复核与知识沉淀&#34;]
-    I --&gt; B
-&lt;/pre&gt;
-&lt;p&gt;其中最重要的设计不是如何调用模型，而是如何保证模型不会绕过控制平面直接影响事实和结论。&lt;/p&gt;</description>
+      <description>从执行自动化到质量决策闭环：AI 驱动自动化测试的架构边界、设计原则与落地路径。</description>
     </item>
     <item>
       <title>把 Android 交给 Agent：Google Android CLI 工程化实战指南</title>
       <link>/posts/android/android_cli_agent_deep_dive/</link>
       <pubDate>Tue, 30 Jun 2026 10:58:09 +0800</pubDate>
       <guid>/posts/android/android_cli_agent_deep_dive/</guid>
-      <description>&lt;p&gt;Android CLI 的重点不是“又多了一个 adb 替代品”，而是 Google 正在把 Android 工程能力整理成更适合 AI Agent 调用的命令入口。它把 SDK 管理、项目模板、模拟器、部署、UI 观察、截图定位、官方文档检索、Android skills、Android Studio 语义能力放到统一的 &lt;code&gt;android&lt;/code&gt; 命令下。&lt;/p&gt;
-&lt;p&gt;如果只做手工开发，Android Studio、Gradle 和 adb 已经能覆盖绝大多数工作。但 AI 工程的核心问题不是“人能不能做”，而是“Agent 能不能稳定观察、执行、验证，并留下可复盘证据”。Android CLI 的价值就在这里：它把原本分散在 IDE、终端、设备和文档里的动作，收敛成一组更清晰的命令协议。&lt;/p&gt;
-&lt;p&gt;Android CLI 可以按下面这几层理解。表格比关系图更适合放在文章开头，读者可以先建立全局印象，再按后文逐段展开。&lt;/p&gt;
-&lt;table&gt;
-  &lt;thead&gt;
-      &lt;tr&gt;
-          &lt;th&gt;层级&lt;/th&gt;
-          &lt;th&gt;能力&lt;/th&gt;
-          &lt;th&gt;常用命令&lt;/th&gt;
-          &lt;th&gt;Agent 拿到什么&lt;/th&gt;
-      &lt;/tr&gt;
-  &lt;/thead&gt;
-  &lt;tbody&gt;
-      &lt;tr&gt;
-          &lt;td&gt;环境与 SDK&lt;/td&gt;
-          &lt;td&gt;确认 CLI、SDK 和工具链状态&lt;/td&gt;
-          &lt;td&gt;&lt;code&gt;android info&lt;/code&gt;、&lt;code&gt;android sdk list/install/update&lt;/code&gt;&lt;/td&gt;
-          &lt;td&gt;当前 SDK 路径、可用平台包、工具链是否完整&lt;/td&gt;
-      &lt;/tr&gt;
-      &lt;tr&gt;
-          &lt;td&gt;工程创建与理解&lt;/td&gt;
-          &lt;td&gt;创建模板工程，分析现有项目&lt;/td&gt;
-          &lt;td&gt;&lt;code&gt;android create&lt;/code&gt;、&lt;code&gt;android describe&lt;/code&gt;、&lt;code&gt;./gradlew tasks&lt;/code&gt;&lt;/td&gt;
-          &lt;td&gt;module、构建目标、APK 产物路径&lt;/td&gt;
-      &lt;/tr&gt;
-      &lt;tr&gt;
-          &lt;td&gt;设备与运行&lt;/td&gt;
-          &lt;td&gt;管理模拟器并部署应用&lt;/td&gt;
-          &lt;td&gt;&lt;code&gt;android emulator list/start/stop/create&lt;/code&gt;、&lt;code&gt;android run&lt;/code&gt;&lt;/td&gt;
-          &lt;td&gt;可用设备、安装结果、运行入口&lt;/td&gt;
-      &lt;/tr&gt;
-      &lt;tr&gt;
-          &lt;td&gt;观察与验证&lt;/td&gt;
-          &lt;td&gt;读取 UI 树、截图、定位坐标&lt;/td&gt;
-          &lt;td&gt;&lt;code&gt;android layout&lt;/code&gt;、&lt;code&gt;android screen capture/resolve&lt;/code&gt;、&lt;code&gt;adb input&lt;/code&gt;&lt;/td&gt;
-          &lt;td&gt;页面结构、可点击元素、视觉证据、交互坐标&lt;/td&gt;
-      &lt;/tr&gt;
-      &lt;tr&gt;
-          &lt;td&gt;知识与实践&lt;/td&gt;
-          &lt;td&gt;查询官方资料，安装任务技能&lt;/td&gt;
-          &lt;td&gt;&lt;code&gt;android docs search/fetch&lt;/code&gt;、&lt;code&gt;android skills&lt;/code&gt;&lt;/td&gt;
-          &lt;td&gt;最新 API 建议、迁移指引、任务级操作规范&lt;/td&gt;
-      &lt;/tr&gt;
-      &lt;tr&gt;
-          &lt;td&gt;IDE 语义能力&lt;/td&gt;
-          &lt;td&gt;复用 Android Studio 索引和预览&lt;/td&gt;
-          &lt;td&gt;&lt;code&gt;android studio analyze-file/find-usages/render-compose-preview&lt;/code&gt;&lt;/td&gt;
-          &lt;td&gt;声明位置、引用点、静态分析、Compose Preview 结果&lt;/td&gt;
-      &lt;/tr&gt;
-  &lt;/tbody&gt;
-&lt;/table&gt;
-&lt;h2 id=&#34;工具边界&#34;&gt;工具边界&lt;/h2&gt;
-&lt;h3 id=&#34;1-android-cli-不是什么&#34;&gt;1. Android CLI 不是什么&lt;/h3&gt;
-&lt;p&gt;Android CLI 不是要替代所有 Android 工具。更准确地说，它是 Agent 友好的编排入口。&lt;/p&gt;</description>
+      <description>面向 AI Agent 的 Google Android CLI 工程化实战：安装、SDK 管理、部署、UI 观察与脚本化工作流。</description>
     </item>
   </channel>
 </rss>

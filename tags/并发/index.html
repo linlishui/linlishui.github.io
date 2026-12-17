@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="auto">
+<html lang="zh-cn" dir="auto">
 
 <head><meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -10,8 +10,6 @@
 <meta name="description" content="Android 开发工程师，持续探索 Agent 应用开发，长期关注全栈能力建设。">
 <meta name="author" content="夏天的小西瓜">
 <link rel="canonical" href="/tags/%E5%B9%B6%E5%8F%91/">
-<meta name="google-site-verification" content="XYZabc">
-<meta name="msvalidate.01" content="XYZabc">
 <link crossorigin="anonymous" href="/assets/css/stylesheet.44278f16c6e7e77192a15a0565fb5b0f220c56128442fcfa6937b4d84456ecf0.css" integrity="sha256-RCePFsbn53GSoVoFZftbDyIMVhKEQvz6aTe02ERW7PA=" rel="preload stylesheet" as="style">
 <link rel="icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -21,7 +19,7 @@
 <meta name="theme-color" content="#2e2e33">
 <meta name="msapplication-TileColor" content="#2e2e33">
 <link rel="alternate" type="application/rss+xml" href="/tags/%E5%B9%B6%E5%8F%91/index.xml">
-<link rel="alternate" hreflang="en" href="/tags/%E5%B9%B6%E5%8F%91/">
+<link rel="alternate" hreflang="zh-cn" href="/tags/%E5%B9%B6%E5%8F%91/">
 <noscript>
     <style>
         #theme-toggle,
@@ -58,11 +56,11 @@
         }
 
     </style>
-</noscript><script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+</noscript><script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
 <script>
 
 const config = {
-    startOnLoad: true,
+    startOnLoad: false,
     theme: "base",
     themeVariables: {
         primaryColor: "#f8fafc",
@@ -88,17 +86,17 @@ const config = {
     }
 };
 mermaid.initialize(config);
-
-
-window.onload = () => {
-    window.mermaid.init(undefined, document.querySelectorAll('.language-mermaid'));
-}
+document.addEventListener('DOMContentLoaded', () => {
+    if (window.mermaid) {
+        window.mermaid.run({ querySelector: '.mermaid' });
+    }
+});
 </script>
 <meta property="og:url" content="/tags/%E5%B9%B6%E5%8F%91/">
   <meta property="og:site_name" content="缥缈夏鸢">
   <meta property="og:title" content="并发">
   <meta property="og:description" content="Android 开发工程师，持续探索 Agent 应用开发，长期关注全栈能力建设。">
-  <meta property="og:locale" content="en-us">
+  <meta property="og:locale" content="zh-cn">
   <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="并发">
@@ -205,15 +203,7 @@ window.onload = () => {
     </h2>
   </header>
   <div class="entry-content">
-    <p>Swift 是 Apple 平台开发的主要语言，常用于 iOS、macOS、watchOS 和 visionOS 应用开发。对已经熟悉 Kotlin 的开发者来说，Swift 的入门难点通常不在“变量、函数、条件判断”这些基础语法，而在几组容易误判的概念：Optional、值类型、协议、闭包、错误处理和并发模型。
-这篇文章不按零基础教程展开，而是从 Kotlin 开发者的视角，梳理 Swift 中最值得优先掌握的基础能力。
-为什么 Kotlin 开发者学 Swift 不难 Kotlin 和 Swift 都是现代静态类型语言，很多设计目标相似：
-都支持类型推断 都强调空值安全 都有 lambda / closure 都支持泛型 都有扩展能力 都适合写简洁的业务代码 例如，Kotlin 中的 val、var：
-val name = &#34;Tom&#34; var age = 18 age = 19 Swift 中对应的是 let、var：
-let name = &#34;Tom&#34; var age = 18 age = 19 从语法观感上看，两者差异不大。但 Swift 更强调值类型、协议组合和编译期约束，这些地方需要单独适应。
-语法对照速查 下面这张表可以作为初学 Swift 时的快速参照。
-Kotlin Swift 说明 val let 不可重新赋值 var var 可以重新赋值 String? String? 可空 / 可选值 null nil 空值 ?: ?? 空值默认值 fun func 函数声明 interface protocol 能力约束 class class 引用类型 data class struct 只能粗略类比，语义不同 lambda closure 可传递代码块 suspend async 异步函数 try/catch do/try/catch 错误处理 Dispatchers.Main MainActor 只能类比，机制不同 这张表只能帮助建立直觉，不能完全等价迁移。Swift 中有些概念和 Kotlin 看起来相似，但底层语义不同。
-...</p>
+    <p>从 Kotlin 开发者视角梳理 Swift 基础：Optional、值语义、协议、闭包、错误处理与并发。</p>
   </div>
   <footer class="entry-footer"><span title='2026-07-08 11:58:58 +0800 CST'>July 8, 2026</span>&nbsp;·&nbsp;6 min&nbsp;·&nbsp;1149 words&nbsp;·&nbsp;夏天的小西瓜</footer>
   <a class="entry-link" aria-label="post link to 面向Kotlin开发者的Swift基础入门" href="/posts/ios/swift_basic_for_kotlin_developers/"></a>

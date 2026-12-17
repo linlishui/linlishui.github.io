@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="auto">
+<html lang="zh-cn" dir="auto">
 
 <head><meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -10,8 +10,6 @@
 <meta name="description" content="Android 开发工程师，持续探索 Agent 应用开发，长期关注全栈能力建设。">
 <meta name="author" content="夏天的小西瓜">
 <link rel="canonical" href="/tags/%E7%8A%B6%E6%80%81%E7%AE%A1%E7%90%86/">
-<meta name="google-site-verification" content="XYZabc">
-<meta name="msvalidate.01" content="XYZabc">
 <link crossorigin="anonymous" href="/assets/css/stylesheet.44278f16c6e7e77192a15a0565fb5b0f220c56128442fcfa6937b4d84456ecf0.css" integrity="sha256-RCePFsbn53GSoVoFZftbDyIMVhKEQvz6aTe02ERW7PA=" rel="preload stylesheet" as="style">
 <link rel="icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -21,7 +19,7 @@
 <meta name="theme-color" content="#2e2e33">
 <meta name="msapplication-TileColor" content="#2e2e33">
 <link rel="alternate" type="application/rss+xml" href="/tags/%E7%8A%B6%E6%80%81%E7%AE%A1%E7%90%86/index.xml">
-<link rel="alternate" hreflang="en" href="/tags/%E7%8A%B6%E6%80%81%E7%AE%A1%E7%90%86/">
+<link rel="alternate" hreflang="zh-cn" href="/tags/%E7%8A%B6%E6%80%81%E7%AE%A1%E7%90%86/">
 <noscript>
     <style>
         #theme-toggle,
@@ -58,11 +56,11 @@
         }
 
     </style>
-</noscript><script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+</noscript><script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
 <script>
 
 const config = {
-    startOnLoad: true,
+    startOnLoad: false,
     theme: "base",
     themeVariables: {
         primaryColor: "#f8fafc",
@@ -88,17 +86,17 @@ const config = {
     }
 };
 mermaid.initialize(config);
-
-
-window.onload = () => {
-    window.mermaid.init(undefined, document.querySelectorAll('.language-mermaid'));
-}
+document.addEventListener('DOMContentLoaded', () => {
+    if (window.mermaid) {
+        window.mermaid.run({ querySelector: '.mermaid' });
+    }
+});
 </script>
 <meta property="og:url" content="/tags/%E7%8A%B6%E6%80%81%E7%AE%A1%E7%90%86/">
   <meta property="og:site_name" content="缥缈夏鸢">
   <meta property="og:title" content="状态管理">
   <meta property="og:description" content="Android 开发工程师，持续探索 Agent 应用开发，长期关注全栈能力建设。">
-  <meta property="og:locale" content="en-us">
+  <meta property="og:locale" content="zh-cn">
   <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="状态管理">
@@ -205,16 +203,9 @@ window.onload = () => {
     </h2>
   </header>
   <div class="entry-content">
-    <p>SwiftUI 是 Apple 提供的声明式 UI 框架。和 UIKit 里手动创建控件、修改属性、维护页面层级不同，SwiftUI 更强调“界面是状态的函数”：状态变了，界面自动重新计算并刷新。
-如果已经有 Kotlin、Android 或 Compose 经验，可以把 SwiftUI 先理解为 Apple 平台上的声明式 UI 方案。它和 Jetpack Compose 很像，都不是简单的 XML 或 View 替代品，而是一套围绕状态、组合和数据流设计的 UI 编程模型。
-SwiftUI 解决什么问题 在 UIKit 中，常见写法是先拿到控件，再手动更新控件状态。
-label.text = user.name button.isEnabled = !isLoading loadingView.isHidden = !isLoading 这种方式本身没有问题，但页面复杂后，状态和 UI 很容易分散在多个地方。比如加载中、加载成功、加载失败、空列表、按钮是否可点，都需要开发者手动维护。
-SwiftUI 的思路是反过来：先描述不同状态下界面应该长什么样，然后让框架根据状态变化刷新界面。
-struct ContentView: View { @State private var isLoading = false var body: some View { VStack { if isLoading { ProgressView() } else { Text(&#34;加载完成&#34;) } Button(&#34;加载&#34;) { isLoading = true } } } } 这里没有手动隐藏 ProgressView，也没有手动修改 Text。只要 isLoading 变化，body 会重新计算，界面会随之更新。
-View 是什么 SwiftUI 中的页面和组件通常是一个 struct，并且遵守 View 协议。
-...</p>
+    <p>SwiftUI 基础入门：从状态驱动界面出发，理解 View、布局、Modifier 与 @State/@Binding/ViewModel。</p>
   </div>
-  <footer class="entry-footer"><span title='2026-07-08 14:16:54 +0800 CST'>July 8, 2026</span>&nbsp;·&nbsp;4 min&nbsp;·&nbsp;799 words&nbsp;·&nbsp;夏天的小西瓜</footer>
+  <footer class="entry-footer"><span title='2026-07-08 14:16:54 +0800 CST'>July 8, 2026</span>&nbsp;·&nbsp;4 min&nbsp;·&nbsp;823 words&nbsp;·&nbsp;夏天的小西瓜</footer>
   <a class="entry-link" aria-label="post link to SwiftUI基础入门：从状态驱动界面开始" href="/posts/ios/swiftui_state_driven_ui/"></a>
 </article>
     </main>
